@@ -1100,7 +1100,7 @@ def _cleanup_expired_digest_dirs(
                     logger.warning("清理過期 LLM 精簡目錄失敗（%s）：%s", entry, exc)
 
 
-_CRYPTO_SOURCES = {
+_CRYPTO_CORE_SOURCES = {
     "binance_spot",
     "coingecko",
     "hyperliquid",
@@ -1116,7 +1116,6 @@ _CRYPTO_SOURCES = {
     "mempool",
     "blockscout",
     "fear_greed",
-    "farside_etf",
 }
 _TW_SOURCES = {"twse", "finmind"}
 _MACRO_SOURCES = {"cboe", "sec_edgar", "frankfurter", "worldbank", "cftc_cot", "dukascopy", "pipatlas"}
@@ -1156,17 +1155,32 @@ def build_llm_daily_digests(
     prev_date, prev_crypto = _find_previous_crypto_digest(base_dir, date_str)
     ran_sources = set(outputs.keys())
 
-    has_crypto = bool(ran_sources & _CRYPTO_SOURCES)
+    has_crypto_core = bool(ran_sources & _CRYPTO_CORE_SOURCES)
+    has_etf_only = "farside_etf" in ran_sources and not has_crypto_core
+    has_crypto = has_crypto_core or has_etf_only
     has_tw = bool(ran_sources & _TW_SOURCES)
     has_macro = bool(ran_sources & _MACRO_SOURCES)
 
-    # 僅更新本次實際執行的領域，未執行的領域沿用既有最新快照（若完全無既有快照才建新空結構）
-    if has_crypto:
+    # 僅更新本次實際執行的領域，未執行的領域沿用既有最新快照（若僅跑共用來源則做欄位級局部合併）
+    existing_crypto = _load_existing_json(day_dir, latest_dir, "crypto_onchain_daily.json")
+    if has_crypto_core:
         crypto_digest = _build_crypto_onchain_digest(
             outputs, ts, focus_crypto_coins, prev_date, prev_crypto
         )
+    elif has_etf_only and existing_crypto:
+        crypto_digest = existing_crypto
+        etf_out = outputs.get("farside_etf")
+        if etf_out and etf_out.status != "failed" and isinstance(etf_out.data, dict):
+            flows = etf_out.data.get("etf_flows") or {}
+            crypto_digest.setdefault("module_b_institutional_liquidity", {})["us_spot_etf_flows"] = {
+                "status": "available",
+                "source": "farside_etf",
+                "unit": "USD_millions",
+                "BTC": flows.get("BTC"),
+                "ETH": flows.get("ETH"),
+            }
     else:
-        crypto_digest = _load_existing_json(day_dir, latest_dir, "crypto_onchain_daily.json") or _build_crypto_onchain_digest(
+        crypto_digest = existing_crypto or _build_crypto_onchain_digest(
             outputs, ts, focus_crypto_coins, prev_date, prev_crypto
         )
 
