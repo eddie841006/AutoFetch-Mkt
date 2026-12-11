@@ -1,0 +1,367 @@
+# AutoFetch-Mkt 爬蟲設定檔
+# 所有 14 個已測試通過的免費來源預設皆啟用，可透過 enabled 或執行時的 --group / --sources 彈性切換。
+
+global:
+  default_timeout_sec: 35.0
+  max_retries: 2
+  retry_delay_sec: 6.0
+  rate_limit_backoff_sec: 60.0
+  default_user_agent: "ball-crawler/1.0"
+  output_dir: "output/raw"
+  llm_daily_dir: "output/llm_daily"
+  build_llm_digest: true
+  log_dir: "logs"
+  use_run_subdir: true
+  retention_days: 30
+  write_failed_source_json: true
+  # 規格書核心監控五大幣種（供 LLM 精簡層聚焦整理）
+  focus_crypto_coins: ["BTC", "ETH", "SOL", "ADA", "DOGE"]
+
+sources:
+  binance_spot:
+    enabled: true
+    groups: ["all", "crypto_fast"]
+    params:
+      base_url: "https://data-api.binance.vision"
+      symbols: ["BTCUSDT", "ETHUSDT", "SOLUSDT", "ADAUSDT", "DOGEUSDT", "BNBUSDT", "XRPUSDT", "SUIUSDT", "AVAXUSDT"]
+      depth_symbols: ["BTCUSDT", "ETHUSDT", "SOLUSDT"]
+      depth_limit: 100
+      kline_symbols: ["BTCUSDT", "ETHUSDT", "SOLUSDT"]
+      kline_intervals: ["1h", "1d"]
+      kline_limit: 24
+      min_interval_sec: 0.2
+
+  coingecko:
+    enabled: true
+    groups: ["all", "crypto_fast"]
+    params:
+      base_url: "https://api.coingecko.com/api/v3"
+      coin_ids: ["bitcoin", "ethereum", "solana", "cardano", "dogecoin", "binancecoin", "ripple", "sui", "avalanche-2"]
+      vs_currency: "usd"
+      include_global: true
+      # 免 Key 約 5 req/min，設定安全間隔；有 Demo Key 時可大幅縮短
+      min_interval_sec: 13.0
+
+  hyperliquid:
+    enabled: true
+    groups: ["all", "crypto_fast"]
+    params:
+      base_url: "https://api.hyperliquid.xyz/info"
+      coins: ["BTC", "ETH", "SOL", "ADA", "DOGE", "SUI", "AVAX", "XRP"]
+      l2_book_coins: ["BTC", "ETH", "SOL"]
+      l2_book_levels: 20
+      candle_coins: ["BTC", "ETH", "SOL"]
+      candle_interval: "1h"
+      candle_lookback_hours: 24
+      min_interval_sec: 0.3
+
+  okx:
+    enabled: true
+    groups: ["all", "crypto_fast"]
+    params:
+      base_url: "https://www.okx.com"
+      inst_ids: ["BTC-USDT-SWAP", "ETH-USDT-SWAP", "SOL-USDT-SWAP", "ADA-USDT-SWAP", "DOGE-USDT-SWAP"]
+      deep_inst_ids: ["BTC-USDT-SWAP", "ETH-USDT-SWAP", "SOL-USDT-SWAP"]
+      book_depth: 20
+      candle_bar: "1H"
+      candle_limit: 24
+      include_long_short_ratio: true
+      min_interval_sec: 0.25
+
+  coinboss:
+    enabled: true
+    groups: ["all", "crypto_fast"]
+    params:
+      base_url: "https://www.coinboss.com"
+      coins: ["BTC", "ETH", "SOL", "ADA", "DOGE"]
+      include_funding: true
+      include_liquidations: true
+      min_interval_sec: 0.4
+
+  defillama:
+    enabled: true
+    groups: ["all", "defi_hourly"]
+    params:
+      # 避開 9.8MB /protocols 全表，改用輕量端點與精簡 Top N 欄位
+      chains_url: "https://api.llama.fi/v2/chains"
+      stablecoins_url: "https://stablecoins.llama.fi/stablecoins?includePrices=true"
+      fees_url: "https://api.llama.fi/overview/fees?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true"
+      protocol_tvl_base_url: "https://api.llama.fi/tvl"
+      focus_chains: ["Ethereum", "Solana", "Arbitrum", "Base", "Cardano"]
+      focus_stablecoins: ["USDT", "USDC", "DAI", "USDE"]
+      include_fees: true
+      top_fees_limit: 15
+      top_chains_limit: 30
+      top_stablecoins_limit: 20
+      protocols: ["aave", "lido", "uniswap", "eigenlayer", "hyperliquid"]
+      min_interval_sec: 0.3
+
+  dexscreener:
+    enabled: true
+    groups: ["all", "defi_hourly"]
+    params:
+      base_url: "https://api.dexscreener.com"
+      queries: ["SOL", "ETH", "WBTC"]
+      top_pairs_per_query: 10
+      min_liquidity_usd: 100000
+      min_interval_sec: 0.4
+
+  geckoterminal:
+    enabled: true
+    groups: ["all", "defi_hourly"]
+    params:
+      base_url: "https://api.geckoterminal.com/api/v2"
+      networks: ["solana", "eth", "arbitrum", "base"]
+      top_pools_per_network: 5
+      ohlcv_pools_per_network: 1
+      ohlcv_timeframe: "hour"
+      ohlcv_limit: 24
+      # 限額 30 req/min，設定安全最小間隔 3.0 秒以降低 429 機率
+      min_interval_sec: 3.0
+
+  twse:
+    enabled: true
+    groups: ["all", "tw_daily"]
+    params:
+      stock_day_all_url: "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL"
+      bwibbu_all_url: "https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL"
+      # 設為 ["ALL"] 可保留全市場 1,399 筆；預設依重點股過濾避免體積過大
+      watchlist: ["2330", "2317", "2454", "2308", "2881", "2882", "0050", "0056", "00878"]
+      min_interval_sec: 0.5
+
+  finmind:
+    enabled: true
+    groups: ["all", "tw_daily"]
+    params:
+      base_url: "https://api.finmindtrade.com/api/v4/data"
+      watchlist: ["2330", "2317", "2454", "0050"]
+      datasets: ["TaiwanStockPrice", "TaiwanStockInstitutionalInvestorsBuySell"]
+      lookback_days: 7
+      min_interval_sec: 0.5
+
+  frankfurter:
+    enabled: true
+    groups: ["all", "macro_daily"]
+    params:
+      # 必須使用 api.frankfurter.dev 與 base=EUR（舊版 .app 及 base=USD 會回 404）
+      base_url: "https://api.frankfurter.dev/v1/latest"
+      base_currency: "EUR"
+      symbols: ["USD", "TWD", "JPY", "CNY", "GBP"]
+      min_interval_sec: 0.3
+
+  worldbank:
+    enabled: true
+    groups: ["all", "macro_daily"]
+    params:
+      base_url: "https://api.worldbank.org/v2"
+      countries: ["USA", "JPN", "CHN"]
+      indicators:
+        - "NY.GDP.MKTP.CD"
+        - "FP.CPI.TOTL.ZG"
+        - "SL.UEM.TOTL.ZS"
+      per_page: 5
+      min_interval_sec: 0.3
+
+  sec_edgar:
+    enabled: true
+    groups: ["all", "macro_daily"]
+    params:
+      tickers_url: "https://www.sec.gov/files/company_tickers.json"
+      submissions_base_url: "https://data.sec.gov/submissions"
+      watchlist: ["AAPL", "NVDA", "MSFT", "AMZN", "GOOGL", "META", "TSM"]
+      fetch_recent_filings: true
+      recent_filings_limit: 5
+      # SEC 限額 10 req/sec，設定 0.15s 安全間隔
+      min_interval_sec: 0.15
+
+  cboe:
+    enabled: true
+    groups: ["all", "macro_daily"]
+    params:
+      base_url: "https://cdn.cboe.com/api/global/delayed_quotes/options"
+      symbols: ["_SPX"]
+      # 13.8MB 大檔案瘦身篩選：僅保留近 30 天到期、履約價 ±6% 且有 OI 或成交量的活躍合約
+      filter_enabled: true
+      max_dte_days: 30
+      strike_range_pct: 0.06
+      drop_zero_activity: true
+      browser_user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+      referer: "https://www.cboe.com/"
+      min_interval_sec: 1.0
+
+  # =====================================================================
+  # 第 4 節擴充來源：2026-12-11 本機實測 200 通過的 9 個免 Key 來源
+  # =====================================================================
+
+  bybit:
+    enabled: true
+    groups: ["all", "crypto_fast", "sec4_keyless"]
+    params:
+      base_url: "https://api.bybit.com"
+      category: "linear"
+      symbols: ["BTCUSDT", "ETHUSDT", "SOLUSDT", "ADAUSDT", "DOGEUSDT"]
+      kline_symbols: ["BTCUSDT", "ETHUSDT"]
+      kline_interval: "60"
+      kline_limit: 24
+      min_interval_sec: 0.25
+
+  kraken:
+    enabled: true
+    groups: ["all", "crypto_fast", "sec4_keyless"]
+    params:
+      base_url: "https://api.kraken.com"
+      pairs: ["XBTUSD", "ETHUSD", "SOLUSD"]
+      ohlc_pairs: ["XBTUSD", "ETHUSD"]
+      ohlc_interval_min: 60
+      ohlc_limit: 24
+      min_interval_sec: 0.5
+
+  deribit:
+    enabled: true
+    groups: ["all", "crypto_fast", "sec4_keyless"]
+    params:
+      base_url: "https://www.deribit.com/api/v2/public"
+      currencies: ["BTC", "ETH"]
+      top_active_options: 50
+      min_interval_sec: 0.3
+
+  coinpaprika:
+    enabled: true
+    groups: ["all", "crypto_fast", "sec4_keyless"]
+    params:
+      base_url: "https://api.coinpaprika.com/v1"
+      coin_ids: ["btc-bitcoin", "eth-ethereum", "sol-solana", "bnb-binance-coin", "xrp-xrp"]
+      min_interval_sec: 0.4
+
+  mempool:
+    enabled: true
+    groups: ["all", "onchain_hourly", "sec4_keyless"]
+    params:
+      base_url: "https://mempool.space/api"
+      min_interval_sec: 0.3
+
+  blockscout:
+    enabled: true
+    groups: ["all", "onchain_hourly", "sec4_keyless"]
+    params:
+      chains:
+        ethereum: "https://eth.blockscout.com/api/v2/stats"
+        # base / arbitrum 子站對非瀏覽器 UA 可能回 403，可視部署環境自行加入
+      min_interval_sec: 0.4
+
+  cftc_cot:
+    enabled: true
+    groups: ["all", "macro_daily", "sec4_keyless"]
+    params:
+      base_url: "https://publicreporting.cftc.gov/resource/6dca-aqww.json"
+      market_keywords:
+        - "E-MINI S&P 500"
+        - "GOLD - COMMODITY"
+        - "CRUDE OIL, LIGHT SWEET"
+        - "BITCOIN - CHICAGO"
+      rows_per_market: 2
+      min_interval_sec: 0.4
+
+  dukascopy:
+    enabled: true
+    groups: ["all", "macro_daily", "sec4_keyless"]
+    params:
+      base_url: "https://datafeed.dukascopy.com/datafeed"
+      symbols: ["EURUSD", "USDJPY"]
+      max_lookback_hours: 72
+      min_interval_sec: 0.3
+
+  pipatlas:
+    enabled: true
+    groups: ["all", "macro_daily", "sec4_keyless"]
+    params:
+      base_url: "https://pipatlas.com/api/calendar"
+      impacts: ["high", "medium"]
+      currencies: []
+      min_interval_sec: 0.5
+
+  fear_greed:
+    enabled: true
+    groups: ["all", "crypto_fast", "sec4_keyless"]
+    params:
+      base_url: "https://api.alternative.me/fng/"
+      limit: 7
+      min_interval_sec: 0.3
+
+  farside_etf:
+    enabled: true
+    groups: ["all", "crypto_fast", "macro_daily"]
+    params:
+      feeds:
+        BTC: "https://farside.co.uk/btc/"
+        ETH: "https://farside.co.uk/eth/"
+      recent_days: 7
+      browser_user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+      min_interval_sec: 0.5
+
+  # =====================================================================
+  # 第 4 節預備來源（預設停用：Coinbase 本機 SSL 受限；其餘需註冊免費 Key）
+  # =====================================================================
+
+  coinbase:
+    enabled: false
+    groups: ["all", "crypto_fast", "optional"]
+    params:
+      base_url: "https://api.exchange.coinbase.com"
+      products: ["BTC-USD", "ETH-USD", "SOL-USD"]
+      candle_granularity_sec: 3600
+      candle_limit: 24
+      min_interval_sec: 0.3
+
+  fred:
+    enabled: false
+    groups: ["all", "macro_daily", "optional_key"]
+    params:
+      base_url: "https://api.stlouisfed.org/fred/series/observations"
+      series_ids: ["FEDFUNDS", "DGS10", "CPIAUCSL", "UNRATE"]
+      limit_per_series: 12
+      min_interval_sec: 0.6
+
+  coinmarketcap:
+    enabled: false
+    groups: ["all", "crypto_fast", "optional_key"]
+    params:
+      base_url: "https://pro-api.coinmarketcap.com/v1/cryptocurrency/quotes/latest"
+      symbols: ["BTC", "ETH", "SOL", "BNB", "XRP"]
+      convert: "USD"
+      min_interval_sec: 1.0
+
+  finnhub:
+    enabled: false
+    groups: ["all", "macro_daily", "optional_key"]
+    params:
+      base_url: "https://finnhub.io/api/v1/quote"
+      symbols: ["AAPL", "NVDA", "MSFT", "SPY", "QQQ"]
+      min_interval_sec: 1.1
+
+  twelvedata:
+    enabled: false
+    groups: ["all", "macro_daily", "optional_key"]
+    params:
+      base_url: "https://api.twelvedata.com/time_series"
+      symbols: ["SPY", "QQQ", "USD/TWD"]
+      interval: "1day"
+      outputsize: 10
+      min_interval_sec: 8.0
+
+  tiingo:
+    enabled: false
+    groups: ["all", "macro_daily", "optional_key"]
+    params:
+      base_url: "https://api.tiingo.com/tiingo/daily"
+      symbols: ["AAPL", "NVDA", "SPY", "QQQ"]
+      lookback_days: 14
+      min_interval_sec: 0.5
+
+  etherscan:
+    enabled: false
+    groups: ["all", "onchain_hourly", "optional_key"]
+    params:
+      base_url: "https://api.etherscan.io/v2/api"
+      chain_id: 1
+      min_interval_sec: 0.3
