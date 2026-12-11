@@ -59,3 +59,4 @@ python3 run_crawler.py --group equities_tw
 - `risk_level`：`red`｜`yellow`｜`green`
 - `key_metrics`：該領域核心 KPI 鍵值對（供首頁數字卡片渲染）
 - `takeaways`：3 條一句話交易與風控重點（供首頁摘要條列渲染）
+- `top_news`：近 24–72 小時關鍵新聞精選陣列（含 `category`、`title`、`impact`、`source`，供儀表板頭條新聞卡片渲染）
