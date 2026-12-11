@@ -308,6 +308,16 @@ def _build_crypto_onchain_digest(
             if oi_weighted_8h_frac is not None
             else (round(okx_fund_frac * 100.0, 5) if okx_fund_frac is not None else None)
         )
+        funding_change_24h_bps = safe_float((ox.get("funding_history") or {}).get("change_24h_bps"))
+        funding_apr_pct = safe_float(fund_node.get("apr_pct"))
+
+        # 永續 vs 現貨基差（bps）：正值為期貨溢價，負值為期貨貼水
+        perp_px = safe_float((ox.get("ticker") or {}).get("last")) or safe_float(hl.get("mark_px"))
+        perp_spot_basis_bps = (
+            round((perp_px - spot_price) / spot_price * 10000.0, 2)
+            if perp_px is not None and spot_price is not None and spot_price > 0
+            else None
+        )
 
         # 24h 爆倉（CoinBoss 全網）
         liq_node = cb_liq.get(coin) if isinstance(cb_liq.get(coin), dict) else {}
@@ -345,6 +355,9 @@ def _build_crypto_onchain_digest(
             "volume_24h_usd": round(vol_24h_usd, 2) if vol_24h_usd is not None else None,
             "price_source": price_source,
             "funding_rate_8h_pct": primary_funding_8h_pct,
+            "funding_change_24h_bps": funding_change_24h_bps,
+            "funding_apr_pct": round(funding_apr_pct, 2) if funding_apr_pct is not None else None,
+            "perp_spot_basis_bps": perp_spot_basis_bps,
             "funding_breakdown_8h_pct": {
                 "coinboss_oi_weighted": round(oi_weighted_8h_frac * 100.0, 5) if oi_weighted_8h_frac is not None else None,
                 "coinboss_avg": round(avg_8h_frac * 100.0, 5) if avg_8h_frac is not None else None,
@@ -558,14 +571,16 @@ def _render_crypto_markdown(digest: dict[str, Any]) -> str:
         "",
         "## 模組 A：監控幣種微觀結構與衍生品",
         "",
-        "| 幣種 | 現貨價 (USD) | 24h 漲跌 | 8h 資金費率 (OI加權) | 全網 OI (USD) | 24h OI 變動 | 24h 爆倉 (多/空) | OKX 多空比 | 多空結構初判 |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---|",
+        "| 幣種 | 現貨價 (USD) | 24h 漲跌 | 8h 資費 (OI加權) | 24h 資費變化 | 永續基差 | 全網 OI | 24h OI 變動 | 24h 爆倉 (多/空) | OKX 多空比 | 結構初判 |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
 
     for coin, c in mod_a["coins"].items():
         price_str = _fmt_num(c.get("spot_price_usd"), prefix="$", digits=4 if (c.get("spot_price_usd") or 0) < 10 else 2)
         chg_str = f"{c['change_24h_pct']:+.2f}%" if c.get("change_24h_pct") is not None else "N/A"
         fund_str = f"{c['funding_rate_8h_pct']:+.4f}%" if c.get("funding_rate_8h_pct") is not None else "N/A"
+        f_chg_str = f"{c['funding_change_24h_bps']:+.2f} bps" if c.get("funding_change_24h_bps") is not None else "N/A"
+        basis_str = f"{c['perp_spot_basis_bps']:+.1f} bps" if c.get("perp_spot_basis_bps") is not None else "N/A"
         oi_str = _fmt_num(c.get("open_interest_usd"), prefix="$")
         if c.get("oi_change_24h_pct") is not None:
             src_tag = "OKX" if c.get("oi_change_24h_source") == "okx_1h_history" else (
@@ -588,7 +603,7 @@ def _render_crypto_markdown(digest: dict[str, Any]) -> str:
             ls_str = "N/A"
         quad = c.get("oi_price_quadrant") or "待補 CVD"
         lines.append(
-            f"| **{coin}** | {price_str} | {chg_str} | {fund_str} | {oi_str} | {oi_chg} | {liq_str} | {ls_str} | {quad} |"
+            f"| **{coin}** | {price_str} | {chg_str} | {fund_str} | {f_chg_str} | {basis_str} | {oi_str} | {oi_chg} | {liq_str} | {ls_str} | {quad} |"
         )
 
     opt_lines = []

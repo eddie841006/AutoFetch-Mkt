@@ -76,6 +76,37 @@ class OkxSource(BaseSource):
             except HttpFetchError as exc:
                 warnings.append(f"funding-rate({inst}) 失敗：{exc}")
 
+            # 2.5 資金費率歷史（近 4 期＝過去 24–32 小時，計算 24h 資費變化）
+            try:
+                fh_resp = client.get_json(
+                    f"{base_url}/api/v5/public/funding-rate-history",
+                    params={"instId": inst, "limit": 4},
+                    min_interval_sec=min_interval,
+                    throttle_key=self.name,
+                )
+                endpoints_called.append(fh_resp.url)
+                fh_list = fh_resp.data.get("data", []) if isinstance(fh_resp.data, dict) else []
+                if fh_list:
+                    rates_hist = [
+                        safe_float(x.get("realizedRate") or x.get("fundingRate"))
+                        for x in fh_list
+                        if isinstance(x, dict)
+                    ]
+                    cur_f = (entry.get("funding") or {}).get("funding_rate")
+                    rate_24h_ago = rates_hist[2] if len(rates_hist) >= 3 else rates_hist[-1]
+                    chg_24h_bps = (
+                        round((cur_f - rate_24h_ago) * 10000.0, 3)
+                        if cur_f is not None and rate_24h_ago is not None
+                        else None
+                    )
+                    entry["funding_history"] = {
+                        "recent_realized_rates": rates_hist,
+                        "rate_24h_ago": rate_24h_ago,
+                        "change_24h_bps": chg_24h_bps,
+                    }
+            except HttpFetchError as exc:
+                warnings.append(f"funding-rate-history({inst}) 失敗：{exc}")
+
             # 3. 未平倉量（OI）
             try:
                 oi_resp = client.get_json(

@@ -164,6 +164,12 @@ def test_okx_source() -> None:
     respx.get("https://www.okx.com/api/v5/public/funding-rate").mock(
         return_value=httpx.Response(200, json={"code": "0", "data": [{"fundingRate": "0.0001"}]})
     )
+    respx.get("https://www.okx.com/api/v5/public/funding-rate-history").mock(
+        return_value=httpx.Response(
+            200,
+            json={"code": "0", "data": [{"realizedRate": "0.00008"}, {"realizedRate": "0.00005"}, {"realizedRate": "0.00002"}]},
+        )
+    )
     respx.get("https://www.okx.com/api/v5/public/open-interest").mock(
         return_value=httpx.Response(200, json={"code": "0", "data": [{"oi": "50000", "oiUsd": "4750000000"}]})
     )
