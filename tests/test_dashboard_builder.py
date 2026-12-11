@@ -1,0 +1,233 @@
+"""儀表板資料編譯器與 Google Drive 唯讀同步器離線單元測試。"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import httpx
+import respx
+
+from autofetch_mkt.dashboard_builder import (
+    build_dashboard_data,
+    discover_available_dates,
+    parse_markdown_with_frontmatter,
+)
+from autofetch_mkt.gdrive_sync import (
+    DRIVE_API_BASE,
+    GOOGLE_DOC_MIME,
+    GOOGLE_FOLDER_MIME,
+    GDriveFolderConfig,
+    sync_from_gdrive,
+)
+
+
+def _write_sample_day(
+    llm_root: Path,
+    briefs_root: Path | None,
+    date_str: str,
+    *,
+    btc_price: float = 47000.0,
+    with_briefs: bool = True,
+) -> None:
+    day_llm = llm_root / date_str
+    day_llm.mkdir(parents=True, exist_ok=True)
+    (day_llm / "manifest.json").write_text(
+        json.dumps(
+            {
+                "date_taipei": date_str,
+                "generated_at_taipei": f"{date_str}T12:35:00+08:00",
+                "raw_total_human": "600 KB",
+                "llm_total_human": "60 KB",
+                "size_reduction_pct": 90.0,
+                "source_health": {
+                    "binance_spot": {"status": "success", "http_status": 200, "records": 10},
+                    "sec_edgar": {"status": "partial", "http_status": 200, "records": 5},
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    (day_llm / "crypto_onchain_daily.json").write_text(
+        json.dumps(
+            {
+                "risk_level": "red",
+                "risk_label": "🔴 紅燈",
+                "module_a_market_derivatives": {
+                    "coins": {
+                        "BTC": {"spot_price_usd": btc_price, "change_24h_pct": -4.1},
+                        "ETH": {"spot_price_usd": 1460.0, "change_24h_pct": -1.6},
+                    }
+                },
+                "module_b_institutional_liquidity": {
+                    "fear_and_greed": {"latest": {"value": 5, "classification": "Extreme Fear"}},
+                    "us_spot_etf_flows": {
+                        "BTC": {"latest": {"date": date_str, "total_net_flow_m": -86.3}},
+                        "ETH": {"latest": {"date": date_str, "total_net_flow_m": -67.3}},
+                    },
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    (day_llm / "macro_us_fx_daily.json").write_text(
+        json.dumps(
+            {
+                "cboe_options_sentiment": {
+                    "_SPX": {
+                        "current_price": 7046.5,
+                        "iv30": 21.5,
+                        "full_chain_stats": {"put_call_oi_ratio": 1.35},
+                    }
+                },
+                "ecb_fx_rates": {"cross_rates": {"USD_JPY": 161.2, "USD_CNY": 6.67}},
+            }
+        ),
+        encoding="utf-8",
+    )
+    (day_llm / "equities_tw_daily.json").write_text(
+        json.dumps(
+            {
+                "twse_market_date": date_str,
+                "twse_watchlist": [{"code": "2330", "name": "台積電", "close": 2110.0, "change": 0.0}],
+                "finmind_latest_institutional": {},
+            }
+        ),
+        encoding="utf-8",
+    )
+    (day_llm / "daily_overview.md").write_text(
+        f"---\nreport_type: daily_overview\ndate: '{date_str}'\ncrypto_risk_level: red\n---\n\n# Muse Overview {date_str}\n",
+        encoding="utf-8",
+    )
+    (day_llm / "crypto_onchain_daily.md").write_text(
+        f"---\ndomain: crypto_onchain\ndate: '{date_str}'\n---\n\n# Muse Crypto {date_str}\n",
+        encoding="utf-8",
+    )
+
+    if with_briefs and briefs_root is not None:
+        day_briefs = briefs_root / date_str
+        day_briefs.mkdir(parents=True, exist_ok=True)
+        (day_briefs / "daily_overview_brief.md").write_text(
+            f"---\nreport_type: daily_brief\ndomain: all\ndate: '{date_str}'\nrisk_level: red\n"
+            f"risk_label: '🔴 紅燈'\ndomain_risks:\n  crypto_onchain: red\n  macro_us_fx: yellow\n  equities_tw: green\n"
+            f"takeaways:\n  - '重點一'\n---\n\n# Gemini Overview {date_str}\n",
+            encoding="utf-8",
+        )
+
+
+def test_parse_markdown_with_frontmatter_handles_bom_and_plain_md() -> None:
+    fm, body = parse_markdown_with_frontmatter(
+        "\ufeff---\ntitle: 測試簡報\nrisk_level: green\n---\n\n# 標題\n內容"
+    )
+    assert fm["title"] == "測試簡報"
+    assert fm["risk_level"] == "green"
+    assert body.startswith("# 標題")
+
+    fm2, body2 = parse_markdown_with_frontmatter("# 純 Markdown\n無 Frontmatter")
+    assert fm2 == {}
+    assert body2.startswith("# 純 Markdown")
+
+
+def test_build_dashboard_data_with_fallback_and_incremental_merge(tmp_path: Path) -> None:
+    llm_root = tmp_path / "llm_daily"
+    briefs_root = tmp_path / "briefs"
+    out_dir = tmp_path / "public_data"
+
+    # 第一天：完整（含 Gemini 簡報）
+    _write_sample_day(llm_root, briefs_root, "2026-12-10", btc_price=49000.0, with_briefs=True)
+    res1 = build_dashboard_data(llm_daily_dir=llm_root, briefs_dir=briefs_root, out_dir=out_dir)
+    assert res1["latest_date"] == "2026-12-10"
+    assert res1["total_dates"] == 1
+
+    day10 = json.loads((out_dir / "dates" / "2026-12-10.json").read_text(encoding="utf-8"))
+    assert day10["briefs"]["all"]["source_type"] == "gemini_brief"
+    assert day10["briefs"]["crypto_onchain"]["source_type"] == "muse_fallback"
+    assert day10["summary"]["domain_risks"]["macro_us_fx"] == "yellow"
+    assert day10["summary"]["source_health_summary"] == {
+        "total": 2,
+        "success": 1,
+        "partial": 1,
+        "failed": 0,
+    }
+
+    # 第二天：僅傳新一天進行增量同步，且尚無 Gemini 簡報（測試平滑降級）
+    llm_root_day2 = tmp_path / "llm_daily_day2"
+    _write_sample_day(llm_root_day2, None, "2026-12-11", btc_price=46953.5, with_briefs=False)
+    res2 = build_dashboard_data(
+        llm_daily_dir=llm_root_day2,
+        briefs_dir=tmp_path / "empty_briefs",
+        out_dir=out_dir,
+    )
+    assert res2["latest_date"] == "2026-12-11"
+    assert res2["total_dates"] == 2
+
+    index = json.loads((out_dir / "index.json").read_text(encoding="utf-8"))
+    assert [d["date"] for d in index["dates"]] == ["2026-12-11", "2026-12-10"]
+    assert [h["date"] for h in index["history_series"]] == ["2026-12-10", "2026-12-11"]
+
+    day11 = json.loads((out_dir / "dates" / "2026-12-11.json").read_text(encoding="utf-8"))
+    assert day11["briefs"]["all"]["source_type"] == "muse_fallback"
+    assert day11["briefs"]["equities_tw"]["source_type"] == "missing"
+
+
+def test_discover_dates_includes_latest_only_folder(tmp_path: Path) -> None:
+    llm_latest = tmp_path / "llm_daily" / "latest"
+    llm_latest.mkdir(parents=True)
+    (llm_latest / "manifest.json").write_text(
+        json.dumps({"date_taipei": "2026-12-12"}), encoding="utf-8"
+    )
+    assert discover_available_dates(tmp_path / "llm_daily", None) == ["2026-12-12"]
+
+
+@respx.mock
+def test_sync_from_gdrive_downloads_latest_and_archive(tmp_path: Path) -> None:
+    cfg = GDriveFolderConfig(
+        llm_latest_id="f_llm_latest",
+        llm_archive_id="f_llm_arch",
+        briefs_latest_id="f_briefs_latest",
+        briefs_archive_id="f_briefs_arch",
+    )
+
+    def _list_route(folder_id: str, files: list[dict[str, str]]) -> None:
+        respx.get(
+            f"{DRIVE_API_BASE}/files",
+            params__contains={"q": f"'{folder_id}' in parents and trashed = false"},
+        ).mock(return_value=httpx.Response(200, json={"files": files}))
+
+    _list_route(
+        "f_llm_latest",
+        [{"id": "id_manifest", "name": "manifest.json", "mimeType": "application/json"}],
+    )
+    _list_route(
+        "f_llm_arch",
+        [{"id": "id_d1", "name": "2026-12-10", "mimeType": GOOGLE_FOLDER_MIME}],
+    )
+    _list_route(
+        "id_d1",
+        [{"id": "id_m10", "name": "manifest.json", "mimeType": "application/json"}],
+    )
+    _list_route(
+        "f_briefs_latest",
+        [{"id": "id_doc", "name": "daily_overview_brief", "mimeType": GOOGLE_DOC_MIME}],
+    )
+    _list_route("f_briefs_arch", [])
+
+    respx.get(f"{DRIVE_API_BASE}/files/id_manifest").mock(
+        return_value=httpx.Response(200, content=b'{"date_taipei":"2026-12-11"}')
+    )
+    respx.get(f"{DRIVE_API_BASE}/files/id_m10").mock(
+        return_value=httpx.Response(200, content=b'{"date_taipei":"2026-12-10"}')
+    )
+    respx.get(
+        f"{DRIVE_API_BASE}/files/id_doc/export",
+        params={"mimeType": "text/markdown"},
+    ).mock(return_value=httpx.Response(200, content=b"# Exported Brief"))
+
+    summary = sync_from_gdrive(tmp_path, folder_config=cfg, access_token="fake-token")
+    assert summary["files_downloaded"] == 3
+    assert summary["llm_archive_dates"] == ["2026-12-10"]
+    assert (tmp_path / "llm_daily" / "latest" / "manifest.json").exists()
+    assert (tmp_path / "llm_daily" / "archive" / "2026-12-10" / "manifest.json").exists()
+    assert (tmp_path / "briefs" / "latest" / "daily_overview_brief.md").read_text(
+        encoding="utf-8"
+    ) == "# Exported Brief"

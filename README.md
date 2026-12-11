@@ -81,3 +81,31 @@ python3 run_crawler.py --sources binance_spot,okx,twse --verbose
 - **本機輸出路徑**：`<muse工作區>/AutoFetch-Mkt/output/`（每次產出獨立時間資料夾與一來源一 JSON 檔）
 - **摘要確認方式**：直接讀取指令 `stdout` 單行回報與 Exit Code（`0` 代表至少有來源成功，`1` 代表全面失敗或啟動錯誤），詳細狀態見 `logs/latest_summary.json`。
 - **雲端空間與目標資料夾**：由你向 `ball` 指定（例如 Google Drive 對應資料夾）。
+
+---
+
+## 跨市場每日情報儀表板（`dashboard/` → GitHub Pages）
+
+本專案內建獨立的唯讀型市場情報網站（與 `quant-agent-platform` 交易控制面完全實體隔離），採用 **Python 資料編譯管線 ＋ Vite / React / TypeScript / Tailwind / ECharts** 靜態架構，全站統一國際慣例「綠漲紅跌」，並加入 `noindex` 避免搜尋引擎收錄。
+
+### 1. 本機同步排程檔案與即時預覽
+
+```powershell
+# 1. 將本機 output/llm_daily/ 與 output/briefs/ 編譯至輕量發布區 dashboard/public/data/
+uv run python scripts/sync_dashboard_data.py
+
+# 2. 安裝前端依賴並啟動本機預覽
+Set-Location dashboard
+npm install
+npm run dev
+```
+
+### 2. 免開本機全自動每日更新（Google Drive → GitHub Actions → GitHub Pages）
+
+[.github/workflows/deploy-dashboard.yml](.github/workflows/deploy-dashboard.yml) 已內建每日台北時間 **`08:40`** 與 **`16:40`** 定時排程（亦可手動一鍵觸發）：
+
+1. 在 Google Cloud Console 建立一個僅用於讀取的 **Service Account**，下載其 JSON 金鑰（切勿提交至 Git）。
+2. 在 Google Drive 將 `AI_Daily_Financial_Analysis` 資料夾以「檢視者（Viewer）」唯讀權限分享給該 Service Account 的 Email。
+3. 前往本 GitHub Repo 的 **Settings → Secrets and variables → Actions**，新增 Secret：`GDRIVE_SERVICE_ACCOUNT_JSON`（貼上完整 JSON 內容）；並於 **Settings → Pages** 確認 Source 為 **GitHub Actions**。
+
+設定完成後，每天 Muse 與 Gemini 排程寫入 Google Drive 後，GitHub Actions 即自動拉取最新精簡檔與簡報並重建部署至 `https://eddie841006.github.io/AutoFetch-Mkt/`。

@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Inter", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f4f6fa;
+    color: #0f172a;
+  }
+
+  .dark body {
+    background-color: #080c14;
+    color: #e2e8f0;
+  }
+}
+
+.font-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.45);
+}
+
+/* Markdown brief typography */
+.brief-markdown h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 0.25rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.brief-markdown h2 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.brief-markdown h3 {
+  font-size: 0.96rem;
+  font-weight: 600;
+  margin-top: 1.1rem;
+  margin-bottom: 0.45rem;
+}
+
+.brief-markdown p {
+  line-height: 1.75;
+  margin-bottom: 0.75rem;
+  font-size: 0.92rem;
+}
+
+.brief-markdown ul,
+.brief-markdown ol {
+  padding-left: 1.35rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.91rem;
+  line-height: 1.7;
+}
+
+.brief-markdown ul {
+  list-style-type: disc;
+}
+
+.brief-markdown ol {
+  list-style-type: decimal;
+}
+
+.brief-markdown li {
+  margin-bottom: 0.38rem;
+}
+
+.brief-markdown blockquote {
+  border-left: 3px solid #38bdf8;
+  padding: 0.5rem 0.9rem;
+  margin: 0.85rem 0;
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: rgba(56, 189, 248, 0.08);
+  font-size: 0.88rem;
+}
+
+.brief-markdown hr {
+  border-color: rgba(148, 163, 184, 0.2);
+  margin: 1.25rem 0;
+}
+
+.brief-markdown code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.25rem;
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.brief-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+  margin: 0.85rem 0 1rem 0;
+}
+
+.brief-markdown th {
+  text-align: left;
+  font-weight: 600;
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(148, 163, 184, 0.1);
+  white-space: nowrap;
+}
+
+.brief-markdown td {
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}

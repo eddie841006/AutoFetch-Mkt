@@ -1,0 +1,2268 @@
+{
+  "schema_version": "1.0",
+  "date_taipei": "2026-12-11",
+  "built_at_taipei": "2026-12-11T14:24:03+08:00",
+  "summary": {
+    "date": "2026-12-11",
+    "generated_at_taipei": "2026-12-11T12:48:00+08:00",
+    "muse_data_timestamp": "2026-12-11T12:35:07+08:00",
+    "risk_level": "red",
+    "risk_label": "🔴 紅燈（全球同步 Risk-Off：鷹派利率＋AI 融資雜音引發股、幣雙殺）",
+    "domain_risks": {
+      "crypto_onchain": "red",
+      "macro_us_fx": "red",
+      "equities_tw": "red"
+    },
+    "key_metrics": {
+      "btc_price_usd": 46953.56,
+      "btc_change_24h_pct": -4.12,
+      "eth_price_usd": 1459.11,
+      "eth_change_24h_pct": -1.65,
+      "fear_greed_index": 5,
+      "fear_greed_label": "Extreme Fear",
+      "btc_etf_latest_m": -86.3,
+      "eth_etf_latest_m": -67.3,
+      "spx_price": 7046.5698,
+      "spx_iv30": 21.496,
+      "spx_put_call_oi_ratio": 1.3533,
+      "us10y_yield_pct": 4.92,
+      "dxy_index": 104.81,
+      "usd_jpy": 161.197605,
+      "usd_cny": 6.672225,
+      "tsmc_2330_close": 2110.0,
+      "tsmc_2330_change": 0.0,
+      "taiex_close": 38880.12,
+      "taiex_change_pct": 0.64,
+      "foreign_net_twd_bn": -8.3
+    },
+    "has_gemini_briefs": {
+      "all": true,
+      "crypto_onchain": true,
+      "macro_us_fx": true,
+      "equities_tw": true
+    },
+    "source_health_summary": {
+      "total": 25,
+      "success": 24,
+      "partial": 1,
+      "failed": 0
+    }
+  },
+  "manifest": {
+    "schema_version": "1.1",
+    "frontmatter_schema": "v1",
+    "date_taipei": "2026-12-11",
+    "generated_at_utc": "2026-12-11T04:35:07Z",
+    "generated_at_taipei": "2026-12-11T12:35:07+08:00",
+    "raw_source_dir": "output\\raw\\2026-12-11_1235",
+    "raw_total_bytes": 622396,
+    "raw_total_human": "607.8 KB",
+    "llm_daily_dir": "output\\llm_daily\\2026-12-11",
+    "llm_latest_dir": "output\\llm_daily\\latest",
+    "llm_total_bytes": 60680,
+    "llm_total_human": "59.3 KB",
+    "size_reduction_pct": 90.3,
+    "comparison_baseline_date": null,
+    "domains_updated_this_run": [
+      "crypto_onchain",
+      "macro_us_fx"
+    ],
+    "overview_markdown": "daily_overview.md",
+    "domains": {
+      "crypto_onchain": {
+        "json": "crypto_onchain_daily.json",
+        "markdown": "crypto_onchain_daily.md",
+        "risk_level": "red",
+        "focus_coins": [
+          "BTC",
+          "ETH",
+          "SOL",
+          "ADA",
+          "DOGE"
+        ]
+      },
+      "equities_tw": {
+        "json": "equities_tw_daily.json",
+        "markdown": "equities_tw_daily.md"
+      },
+      "macro_us_fx": {
+        "json": "macro_us_fx_daily.json",
+        "markdown": "macro_us_fx_daily.md"
+      }
+    },
+    "source_health": {
+      "binance_spot": {
+        "status": "success",
+        "http_status": 200,
+        "records": 156,
+        "updated_at_taipei": "2026-12-11T12:35:07+08:00"
+      },
+      "coingecko": {
+        "status": "success",
+        "http_status": 200,
+        "records": 10,
+        "updated_at_taipei": "2026-12-11T12:35:07+08:00"
+      },
+      "okx": {
+        "status": "success",
+        "http_status": 200,
+        "records": 77,
+        "updated_at_taipei": "2026-12-11T12:35:07+08:00"
+      },
+      "hyperliquid": {
+        "status": "success",
+        "http_status": 200,
+        "records": 86,
+        "updated_at_taipei": "2026-12-11T12:35:07+08:00"
+      },
+      "bybit": {
+        "status": "success",
+        "http_status": 200,
+        "records": 53,
+        "updated_at_taipei": "2026-12-11T12:24:06+08:00"
+      },
+      "coinboss": {
+        "status": "success",
+        "http_status": 200,
+        "records": 15,
+        "updated_at_taipei": "2026-12-11T12:35:07+08:00"
+      },
+      "deribit": {
+        "status": "success",
+        "http_status": 200,
+        "records": 100,
+        "updated_at_taipei": "2026-12-11T12:35:07+08:00"
+      },
+      "defillama": {
+        "status": "success",
+        "http_status": 200,
+        "records": 70,
+        "updated_at_taipei": "2026-12-11T12:35:07+08:00"
+      },
+      "fear_greed": {
+        "status": "success",
+        "http_status": 200,
+        "records": 7,
+        "updated_at_taipei": "2026-12-11T12:35:07+08:00"
+      },
+      "farside_etf": {
+        "status": "success",
+        "http_status": 200,
+        "records": 14,
+        "updated_at_taipei": "2026-12-11T12:35:07+08:00"
+      },
+      "mempool": {
+        "status": "success",
+        "http_status": 200,
+        "records": 4,
+        "updated_at_taipei": "2026-12-11T12:35:07+08:00"
+      },
+      "blockscout": {
+        "status": "success",
+        "http_status": 200,
+        "records": 1,
+        "updated_at_taipei": "2026-12-11T12:35:07+08:00"
+      },
+      "twse": {
+        "status": "success",
+        "http_status": 200,
+        "records": 9,
+        "updated_at_taipei": "2026-12-11T12:18:39+08:00"
+      },
+      "finmind": {
+        "status": "success",
+        "http_status": 200,
+        "records": 120,
+        "updated_at_taipei": "2026-12-11T12:18:39+08:00"
+      },
+      "frankfurter": {
+        "status": "success",
+        "http_status": 200,
+        "records": 7,
+        "updated_at_taipei": "2026-12-11T12:22:36+08:00"
+      },
+      "worldbank": {
+        "status": "success",
+        "http_status": 200,
+        "records": 45,
+        "updated_at_taipei": "2026-12-11T12:22:36+08:00"
+      },
+      "sec_edgar": {
+        "status": "partial",
+        "http_status": 200,
+        "records": 7,
+        "updated_at_taipei": "2026-12-11T12:22:36+08:00"
+      },
+      "cboe": {
+        "status": "success",
+        "http_status": 200,
+        "records": 4821,
+        "updated_at_taipei": "2026-12-11T12:22:36+08:00"
+      },
+      "cftc_cot": {
+        "status": "success",
+        "http_status": 200,
+        "records": 8,
+        "updated_at_taipei": "2026-12-11T12:22:36+08:00"
+      },
+      "pipatlas": {
+        "status": "success",
+        "http_status": 200,
+        "records": 27,
+        "updated_at_taipei": "2026-12-11T12:35:07+08:00"
+      },
+      "dukascopy": {
+        "status": "success",
+        "http_status": 200,
+        "records": 2,
+        "updated_at_taipei": "2026-12-11T12:22:36+08:00"
+      },
+      "dexscreener": {
+        "status": "success",
+        "http_status": 200,
+        "records": 30,
+        "updated_at_taipei": "2026-12-11T12:19:18+08:00"
+      },
+      "geckoterminal": {
+        "status": "success",
+        "http_status": 200,
+        "records": 116,
+        "updated_at_taipei": "2026-12-11T12:19:18+08:00"
+      },
+      "kraken": {
+        "status": "success",
+        "http_status": 200,
+        "records": 51,
+        "updated_at_taipei": "2026-12-11T12:19:18+08:00"
+      },
+      "coinpaprika": {
+        "status": "success",
+        "http_status": 200,
+        "records": 5,
+        "updated_at_taipei": "2026-12-11T12:19:18+08:00"
+      }
+    },
+    "files": {
+      "daily_overview.md": {
+        "bytes": 1618,
+        "human": "1.6 KB"
+      },
+      "crypto_onchain_daily.json": {
+        "bytes": 27519,
+        "human": "26.9 KB"
+      },
+      "crypto_onchain_daily.md": {
+        "bytes": 5529,
+        "human": "5.4 KB"
+      },
+      "equities_tw_daily.json": {
+        "bytes": 5128,
+        "human": "5.0 KB"
+      },
+      "equities_tw_daily.md": {
+        "bytes": 1815,
+        "human": "1.8 KB"
+      },
+      "macro_us_fx_daily.json": {
+        "bytes": 16702,
+        "human": "16.3 KB"
+      },
+      "macro_us_fx_daily.md": {
+        "bytes": 2369,
+        "human": "2.3 KB"
+      }
+    }
+  },
+  "domains": {
+    "crypto_onchain": {
+      "schema_version": "1.1",
+      "domain": "crypto_onchain",
+      "date_taipei": "2026-12-11",
+      "generated_at_utc": "2026-12-11T04:35:07Z",
+      "generated_at_taipei": "2026-12-11T12:35:07+08:00",
+      "comparison_baseline_date": null,
+      "risk_level": "red",
+      "risk_label": "🔴 紅燈（高壓去槓桿／極度恐懼）",
+      "module_a_market_derivatives": {
+        "focus_coins": [
+          "BTC",
+          "ETH",
+          "SOL",
+          "ADA",
+          "DOGE"
+        ],
+        "tracked_5coins_liq_24h_usd": {
+          "total_usd": 326053454.01,
+          "long_usd": 252941037.81,
+          "short_usd": 73112416.2,
+          "source": "coinboss"
+        },
+        "coins": {
+          "BTC": {
+            "spot_price_usd": 46953.56,
+            "change_24h_pct": -4.12,
+            "volume_24h_usd": 1468660872.23,
+            "price_source": "binance_spot",
+            "funding_rate_8h_pct": 0.00628,
+            "funding_change_24h_bps": 0.628,
+            "funding_apr_pct": 6.88,
+            "perp_spot_basis_bps": -3.65,
+            "funding_breakdown_8h_pct": {
+              "coinboss_oi_weighted": 0.00628,
+              "coinboss_avg": 0.0082,
+              "okx": 0.00691,
+              "bybit": null,
+              "hyperliquid_8h_equiv": 0.00513
+            },
+            "open_interest_usd": 32186449299.37,
+            "oi_exchanges_count": 22,
+            "oi_source": "coinboss",
+            "oi_change_24h_pct": -2.68,
+            "oi_change_24h_source": "okx_1h_history",
+            "oi_change_24h_breakdown": {
+              "okx_1h_history": -2.68,
+              "bybit_1h_history": null
+            },
+            "liquidations_24h": {
+              "total_usd": 244810312.87,
+              "long_usd": 192896780.72,
+              "short_usd": 51913532.15,
+              "long_pct": 78.79,
+              "max_single_order_usd": 7260675.0,
+              "source": "coinboss"
+            },
+            "okx_long_short_account_ratio": {
+              "latest": 1.95,
+              "ratio_24h_ago": 1.62,
+              "ts": "1796961600000"
+            },
+            "deribit_options": {
+              "index_price_usd": 46936.13,
+              "total_call_oi": 275631.9,
+              "total_put_oi": 217689.7,
+              "put_call_oi_ratio": 0.7898,
+              "total_volume_24h": 35257.9,
+              "source": "deribit"
+            },
+            "oi_price_quadrant": "價跌OI降（多頭停損／去槓桿出清，留意超賣反彈）",
+            "needs_web_search": [
+              "spot_vs_perp_cvd",
+              "liquidation_heatmap_levels"
+            ]
+          },
+          "ETH": {
+            "spot_price_usd": 1459.11,
+            "change_24h_pct": -1.65,
+            "volume_24h_usd": 449937004.7,
+            "price_source": "binance_spot",
+            "funding_rate_8h_pct": 0.00293,
+            "funding_change_24h_bps": 0.028,
+            "funding_apr_pct": 3.21,
+            "perp_spot_basis_bps": -3.29,
+            "funding_breakdown_8h_pct": {
+              "coinboss_oi_weighted": 0.00293,
+              "coinboss_avg": 0.00428,
+              "okx": 0.00024,
+              "bybit": null,
+              "hyperliquid_8h_equiv": 0.01
+            },
+            "open_interest_usd": 16046680641.04,
+            "oi_exchanges_count": 22,
+            "oi_source": "coinboss",
+            "oi_change_24h_pct": -1.19,
+            "oi_change_24h_source": "okx_1h_history",
+            "oi_change_24h_breakdown": {
+              "okx_1h_history": -1.19,
+              "bybit_1h_history": null
+            },
+            "liquidations_24h": {
+              "total_usd": 64103074.64,
+              "long_usd": 44805546.64,
+              "short_usd": 19297528.0,
+              "long_pct": 69.9,
+              "max_single_order_usd": 2425361.9,
+              "source": "coinboss"
+            },
+            "okx_long_short_account_ratio": {
+              "latest": 2.61,
+              "ratio_24h_ago": 2.34,
+              "ts": "1796961600000"
+            },
+            "deribit_options": {
+              "index_price_usd": 1458.46,
+              "total_call_oi": 1159653.0,
+              "total_put_oi": 700959.0,
+              "put_call_oi_ratio": 0.6045,
+              "total_volume_24h": 118851.0,
+              "source": "deribit"
+            },
+            "oi_price_quadrant": "價跌OI降（多頭停損／去槓桿出清，留意超賣反彈）",
+            "needs_web_search": [
+              "spot_vs_perp_cvd",
+              "liquidation_heatmap_levels"
+            ]
+          },
+          "SOL": {
+            "spot_price_usd": 58.24,
+            "change_24h_pct": -4.65,
+            "volume_24h_usd": 179361067.87,
+            "price_source": "binance_spot",
+            "funding_rate_8h_pct": -0.00171,
+            "funding_change_24h_bps": -0.505,
+            "funding_apr_pct": -1.87,
+            "perp_spot_basis_bps": -6.87,
+            "funding_breakdown_8h_pct": {
+              "coinboss_oi_weighted": -0.00171,
+              "coinboss_avg": 0.00012,
+              "okx": 0.00495,
+              "bybit": null,
+              "hyperliquid_8h_equiv": -0.00372
+            },
+            "open_interest_usd": 2827185703.72,
+            "oi_exchanges_count": 21,
+            "oi_source": "coinboss",
+            "oi_change_24h_pct": 2.6,
+            "oi_change_24h_source": "okx_1h_history",
+            "oi_change_24h_breakdown": {
+              "okx_1h_history": 2.6,
+              "bybit_1h_history": null
+            },
+            "liquidations_24h": {
+              "total_usd": 14367707.31,
+              "long_usd": 12839685.68,
+              "short_usd": 1528021.63,
+              "long_pct": 89.36,
+              "max_single_order_usd": 366001.96,
+              "source": "coinboss"
+            },
+            "okx_long_short_account_ratio": {
+              "latest": 3.2,
+              "ratio_24h_ago": 2.88,
+              "ts": "1796961600000"
+            },
+            "deribit_options": null,
+            "oi_price_quadrant": "價跌OI升（空頭主動加倉／下行動能增強）",
+            "needs_web_search": [
+              "spot_vs_perp_cvd",
+              "liquidation_heatmap_levels"
+            ]
+          },
+          "ADA": {
+            "spot_price_usd": 0.1262,
+            "change_24h_pct": -3.0,
+            "volume_24h_usd": 9570235.52,
+            "price_source": "binance_spot",
+            "funding_rate_8h_pct": -0.01334,
+            "funding_change_24h_bps": -1.715,
+            "funding_apr_pct": -14.61,
+            "perp_spot_basis_bps": -15.85,
+            "funding_breakdown_8h_pct": {
+              "coinboss_oi_weighted": -0.01334,
+              "coinboss_avg": -0.01109,
+              "okx": -0.00715,
+              "bybit": null,
+              "hyperliquid_8h_equiv": 0.00307
+            },
+            "open_interest_usd": 241470885.87,
+            "oi_exchanges_count": 21,
+            "oi_source": "coinboss",
+            "oi_change_24h_pct": 2.39,
+            "oi_change_24h_source": "okx_1h_history",
+            "oi_change_24h_breakdown": {
+              "okx_1h_history": 2.39,
+              "bybit_1h_history": null
+            },
+            "liquidations_24h": {
+              "total_usd": 524090.4,
+              "long_usd": 504138.05,
+              "short_usd": 19952.35,
+              "long_pct": 96.19,
+              "max_single_order_usd": 51986.9,
+              "source": "coinboss"
+            },
+            "okx_long_short_account_ratio": {
+              "latest": 2.3,
+              "ratio_24h_ago": 2.45,
+              "ts": "1796961600000"
+            },
+            "deribit_options": null,
+            "oi_price_quadrant": "價跌OI升（空頭主動加倉／下行動能增強）",
+            "needs_web_search": [
+              "spot_vs_perp_cvd",
+              "liquidation_heatmap_levels"
+            ]
+          },
+          "DOGE": {
+            "spot_price_usd": 0.04765,
+            "change_24h_pct": -1.96,
+            "volume_24h_usd": 25813505.86,
+            "price_source": "binance_spot",
+            "funding_rate_8h_pct": 0.00326,
+            "funding_change_24h_bps": -0.23,
+            "funding_apr_pct": 3.57,
+            "perp_spot_basis_bps": -8.39,
+            "funding_breakdown_8h_pct": {
+              "coinboss_oi_weighted": 0.00326,
+              "coinboss_avg": 0.00023,
+              "okx": 0.00185,
+              "bybit": null,
+              "hyperliquid_8h_equiv": 0.00117
+            },
+            "open_interest_usd": 455056701.67,
+            "oi_exchanges_count": 21,
+            "oi_source": "coinboss",
+            "oi_change_24h_pct": -3.98,
+            "oi_change_24h_source": "okx_1h_history",
+            "oi_change_24h_breakdown": {
+              "okx_1h_history": -3.98,
+              "bybit_1h_history": null
+            },
+            "liquidations_24h": {
+              "total_usd": 2248268.79,
+              "long_usd": 1894886.72,
+              "short_usd": 353382.07,
+              "long_pct": 84.28,
+              "max_single_order_usd": 208348.94,
+              "source": "coinboss"
+            },
+            "okx_long_short_account_ratio": {
+              "latest": 2.87,
+              "ratio_24h_ago": 3.0,
+              "ts": "1796961600000"
+            },
+            "deribit_options": null,
+            "oi_price_quadrant": "價跌OI降（多頭停損／去槓桿出清，留意超賣反彈）",
+            "needs_web_search": [
+              "spot_vs_perp_cvd",
+              "liquidation_heatmap_levels"
+            ]
+          }
+        }
+      },
+      "module_b_institutional_liquidity": {
+        "fear_and_greed": {
+          "latest": {
+            "value": 5,
+            "classification": "Extreme Fear",
+            "timestamp": "1796947200"
+          },
+          "change_1d": 0,
+          "history_7d": [
+            {
+              "value": 5,
+              "classification": "Extreme Fear",
+              "timestamp": "1796947200"
+            },
+            {
+              "value": 5,
+              "classification": "Extreme Fear",
+              "timestamp": "1796860800"
+            },
+            {
+              "value": 5,
+              "classification": "Extreme Fear",
+              "timestamp": "1796774400"
+            },
+            {
+              "value": 7,
+              "classification": "Extreme Fear",
+              "timestamp": "1796688000"
+            },
+            {
+              "value": 6,
+              "classification": "Extreme Fear",
+              "timestamp": "1796601600"
+            },
+            {
+              "value": 8,
+              "classification": "Extreme Fear",
+              "timestamp": "1796515200"
+            },
+            {
+              "value": 9,
+              "classification": "Extreme Fear",
+              "timestamp": "1796428800"
+            }
+          ],
+          "source": "alternative.me"
+        },
+        "global_market": {
+          "total_market_cap_usd": 1742795018499.9175,
+          "total_volume_24h_usd": 68184061391.47616,
+          "market_cap_change_pct_24h_usd": -5.610732719131536,
+          "btc_dominance_pct": 54.091,
+          "eth_dominance_pct": 10.207,
+          "usdt_dominance_pct": 9.844,
+          "updated_at": 1796963359,
+          "source": "coingecko"
+        },
+        "stablecoins": {
+          "total_mcap_usd": 282575642542.85,
+          "change_24h_usd": null,
+          "change_24h_pct": null,
+          "any_depeg_alert": false,
+          "focus_checks": [
+            {
+              "name": "Tether",
+              "symbol": "USDT",
+              "peg_type": "peggedUSD",
+              "peg_mechanism": "fiat-backed",
+              "price": 0.9991,
+              "depeg_bps": -9.0,
+              "is_depegged": false,
+              "circulating_usd": 172183651422.44
+            },
+            {
+              "name": "USD Coin",
+              "symbol": "USDC",
+              "peg_type": "peggedUSD",
+              "peg_mechanism": "fiat-backed",
+              "price": 0.9998093690250001,
+              "depeg_bps": -1.91,
+              "is_depegged": false,
+              "circulating_usd": 69614692786.24
+            },
+            {
+              "name": "Ethena USDe",
+              "symbol": "USDe",
+              "peg_type": "peggedUSD",
+              "peg_mechanism": "crypto-backed",
+              "price": 0.999504642,
+              "depeg_bps": -4.95,
+              "is_depegged": false,
+              "circulating_usd": 4602191686.45
+            },
+            {
+              "name": "Dai",
+              "symbol": "DAI",
+              "peg_type": "peggedUSD",
+              "peg_mechanism": "crypto-backed",
+              "price": 0.9999739662104562,
+              "depeg_bps": -0.26,
+              "is_depegged": false,
+              "circulating_usd": 3574244570.41
+            }
+          ],
+          "source": "defillama"
+        },
+        "us_spot_etf_flows": {
+          "status": "available",
+          "source": "farside_etf",
+          "unit": "USD_millions",
+          "BTC": {
+            "unit": "USD_millions",
+            "issuers": [
+              "IBIT",
+              "FBTC",
+              "BITB",
+              "ARKB",
+              "BTCO",
+              "EZBC",
+              "BRRR",
+              "HODL",
+              "BTCW",
+              "MSBT",
+              "GBTC",
+              "BTC"
+            ],
+            "latest": {
+              "date": "2026-12-10",
+              "total_net_flow_m": -86.3,
+              "by_issuer_m": {
+                "IBIT": null,
+                "FBTC": -41.2,
+                "BITB": -8.7,
+                "ARKB": 0.0,
+                "BTCO": 0.0,
+                "EZBC": 5.5,
+                "BRRR": null,
+                "HODL": -3.7,
+                "BTCW": 0.8,
+                "MSBT": -7.7,
+                "GBTC": -31.3,
+                "BTC": 0.0
+              },
+              "pending_issuers": [
+                "IBIT",
+                "BRRR"
+              ]
+            },
+            "sum_last_5_sessions_m": 187.3,
+            "cumulative_total_m": 50192.0,
+            "recent_sessions": [
+              {
+                "date": "2026-12-02",
+                "total_net_flow_m": 190.2,
+                "by_issuer_m": {
+                  "IBIT": 221.5,
+                  "FBTC": -16.9,
+                  "BITB": -6.5,
+                  "ARKB": 0.0,
+                  "BTCO": 0.0,
+                  "EZBC": 0.0,
+                  "BRRR": 0.0,
+                  "HODL": 0.0,
+                  "BTCW": 0.0,
+                  "MSBT": 0.0,
+                  "GBTC": 0.0,
+                  "BTC": -7.9
+                },
+                "pending_issuers": []
+              },
+              {
+                "date": "2026-12-03",
+                "total_net_flow_m": -715.6,
+                "by_issuer_m": {
+                  "IBIT": -420.4,
+                  "FBTC": -203.6,
+                  "BITB": -17.8,
+                  "ARKB": -4.8,
+                  "BTCO": 0.0,
+                  "EZBC": -3.0,
+                  "BRRR": 0.0,
+                  "HODL": 0.0,
+                  "BTCW": 0.0,
+                  "MSBT": 4.5,
+                  "GBTC": -59.4,
+                  "BTC": -11.1
+                },
+                "pending_issuers": []
+              },
+              {
+                "date": "2026-12-04",
+                "total_net_flow_m": -535.7,
+                "by_issuer_m": {
+                  "IBIT": -528.4,
+                  "FBTC": 0.0,
+                  "BITB": -10.5,
+                  "ARKB": 6.7,
+                  "BTCO": 0.0,
+                  "EZBC": 0.0,
+                  "BRRR": 0.0,
+                  "HODL": 0.0,
+                  "BTCW": 0.0,
+                  "MSBT": 3.5,
+                  "GBTC": -11.3,
+                  "BTC": 4.3
+                },
+                "pending_issuers": []
+              },
+              {
+                "date": "2026-12-07",
+                "total_net_flow_m": 214.0,
+                "by_issuer_m": {
+                  "IBIT": -119.6,
+                  "FBTC": 340.4,
+                  "BITB": 0.0,
+                  "ARKB": 30.0,
+                  "BTCO": 0.0,
+                  "EZBC": 0.0,
+                  "BRRR": 0.0,
+                  "HODL": 3.4,
+                  "BTCW": 0.0,
+                  "MSBT": -40.2,
+                  "GBTC": 0.0,
+                  "BTC": 0.0
+                },
+                "pending_issuers": []
+              },
+              {
+                "date": "2026-12-08",
+                "total_net_flow_m": 418.2,
+                "by_issuer_m": {
+                  "IBIT": 135.9,
+                  "FBTC": 298.2,
+                  "BITB": -1.8,
+                  "ARKB": 0.0,
+                  "BTCO": 0.0,
+                  "EZBC": 0.0,
+                  "BRRR": 0.0,
+                  "HODL": 0.0,
+                  "BTCW": 0.0,
+                  "MSBT": 0.0,
+                  "GBTC": -11.0,
+                  "BTC": -3.1
+                },
+                "pending_issuers": []
+              },
+              {
+                "date": "2026-12-09",
+                "total_net_flow_m": 177.1,
+                "by_issuer_m": {
+                  "IBIT": 60.9,
+                  "FBTC": 130.1,
+                  "BITB": -6.2,
+                  "ARKB": 0.0,
+                  "BTCO": 0.0,
+                  "EZBC": 0.0,
+                  "BRRR": 0.0,
+                  "HODL": -3.5,
+                  "BTCW": 0.0,
+                  "MSBT": 0.0,
+                  "GBTC": 0.0,
+                  "BTC": -4.2
+                },
+                "pending_issuers": []
+              },
+              {
+                "date": "2026-12-10",
+                "total_net_flow_m": -86.3,
+                "by_issuer_m": {
+                  "IBIT": null,
+                  "FBTC": -41.2,
+                  "BITB": -8.7,
+                  "ARKB": 0.0,
+                  "BTCO": 0.0,
+                  "EZBC": 5.5,
+                  "BRRR": null,
+                  "HODL": -3.7,
+                  "BTCW": 0.8,
+                  "MSBT": -7.7,
+                  "GBTC": -31.3,
+                  "BTC": 0.0
+                },
+                "pending_issuers": [
+                  "IBIT",
+                  "BRRR"
+                ]
+              }
+            ]
+          },
+          "ETH": {
+            "unit": "USD_millions",
+            "issuers": [
+              "ETHA",
+              "ETHB",
+              "FETH",
+              "ETHW",
+              "TETH",
+              "ETHV",
+              "QETH",
+              "EZET",
+              "MSSE",
+              "ETHE",
+              "ETH"
+            ],
+            "latest": {
+              "date": "2026-12-10",
+              "total_net_flow_m": -67.3,
+              "by_issuer_m": {
+                "ETHA": null,
+                "ETHB": null,
+                "FETH": -48.4,
+                "ETHW": -2.7,
+                "TETH": 0.0,
+                "ETHV": 0.0,
+                "QETH": 0.0,
+                "EZET": 0.0,
+                "MSSE": 0.0,
+                "ETHE": -12.6,
+                "ETH": -3.6
+              },
+              "pending_issuers": [
+                "ETHA",
+                "ETHB"
+              ]
+            },
+            "sum_last_5_sessions_m": -175.1,
+            "cumulative_total_m": 10490.0,
+            "recent_sessions": [
+              {
+                "date": "2026-12-02",
+                "total_net_flow_m": -8.2,
+                "by_issuer_m": {
+                  "ETHA": 13.6,
+                  "ETHB": -13.8,
+                  "FETH": 0.0,
+                  "ETHW": 0.0,
+                  "TETH": 0.0,
+                  "ETHV": 0.0,
+                  "QETH": 0.0,
+                  "EZET": 0.0,
+                  "MSSE": 0.0,
+                  "ETHE": 0.0,
+                  "ETH": -8.0
+                },
+                "pending_issuers": []
+              },
+              {
+                "date": "2026-12-03",
+                "total_net_flow_m": -155.3,
+                "by_issuer_m": {
+                  "ETHA": -101.2,
+                  "ETHB": 0.0,
+                  "FETH": -41.6,
+                  "ETHW": 0.0,
+                  "TETH": -0.3,
+                  "ETHV": -0.6,
+                  "QETH": 1.4,
+                  "EZET": null,
+                  "MSSE": -0.7,
+                  "ETHE": 30.3,
+                  "ETH": -42.6
+                },
+                "pending_issuers": [
+                  "EZET"
+                ]
+              },
+              {
+                "date": "2026-12-04",
+                "total_net_flow_m": -70.0,
+                "by_issuer_m": {
+                  "ETHA": -63.7,
+                  "ETHB": -6.3,
+                  "FETH": 0.0,
+                  "ETHW": 0.0,
+                  "TETH": 0.0,
+                  "ETHV": 0.0,
+                  "QETH": 0.0,
+                  "EZET": 0.0,
+                  "MSSE": 0.0,
+                  "ETHE": 0.0,
+                  "ETH": 0.0
+                },
+                "pending_issuers": []
+              },
+              {
+                "date": "2026-12-07",
+                "total_net_flow_m": -33.6,
+                "by_issuer_m": {
+                  "ETHA": 27.7,
+                  "ETHB": -30.8,
+                  "FETH": -11.2,
+                  "ETHW": 1.0,
+                  "TETH": -3.6,
+                  "ETHV": 0.0,
+                  "QETH": 0.0,
+                  "EZET": 0.0,
+                  "MSSE": -7.4,
+                  "ETHE": 19.9,
+                  "ETH": -29.2
+                },
+                "pending_issuers": []
+              },
+              {
+                "date": "2026-12-08",
+                "total_net_flow_m": -10.3,
+                "by_issuer_m": {
+                  "ETHA": 52.0,
+                  "ETHB": 0.0,
+                  "FETH": -39.7,
+                  "ETHW": -1.5,
+                  "TETH": 0.0,
+                  "ETHV": 0.0,
+                  "QETH": -1.1,
+                  "EZET": 0.0,
+                  "MSSE": 0.0,
+                  "ETHE": -2.9,
+                  "ETH": -17.1
+                },
+                "pending_issuers": []
+              },
+              {
+                "date": "2026-12-09",
+                "total_net_flow_m": 6.1,
+                "by_issuer_m": {
+                  "ETHA": 33.7,
+                  "ETHB": -13.8,
+                  "FETH": -13.8,
+                  "ETHW": 0.0,
+                  "TETH": 0.0,
+                  "ETHV": 0.0,
+                  "QETH": 0.0,
+                  "EZET": 0.0,
+                  "MSSE": 0.0,
+                  "ETHE": 0.0,
+                  "ETH": 0.0
+                },
+                "pending_issuers": []
+              },
+              {
+                "date": "2026-12-10",
+                "total_net_flow_m": -67.3,
+                "by_issuer_m": {
+                  "ETHA": null,
+                  "ETHB": null,
+                  "FETH": -48.4,
+                  "ETHW": -2.7,
+                  "TETH": 0.0,
+                  "ETHV": 0.0,
+                  "QETH": 0.0,
+                  "EZET": 0.0,
+                  "MSSE": 0.0,
+                  "ETHE": -12.6,
+                  "ETH": -3.6
+                },
+                "pending_issuers": [
+                  "ETHA",
+                  "ETHB"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "module_c_onchain_defi": {
+        "focus_chains_tvl": [
+          {
+            "name": "Ethereum",
+            "tvl_usd": 32098344162.12,
+            "tvl_change_24h_pct": -2.6,
+            "tvl_change_7d_pct": -8.25
+          },
+          {
+            "name": "Solana",
+            "tvl_usd": 4050810377.61,
+            "tvl_change_24h_pct": -4.82,
+            "tvl_change_7d_pct": -9.79
+          },
+          {
+            "name": "Base",
+            "tvl_usd": 3702589885.87,
+            "tvl_change_24h_pct": -3.28,
+            "tvl_change_7d_pct": -12.74
+          },
+          {
+            "name": "Arbitrum",
+            "tvl_usd": 1054370626.77,
+            "tvl_change_24h_pct": -2.55,
+            "tvl_change_7d_pct": -6.96
+          },
+          {
+            "name": "Cardano",
+            "tvl_usd": 37398327.73,
+            "tvl_change_24h_pct": -4.6,
+            "tvl_change_7d_pct": -12.78
+          }
+        ],
+        "total_defi_tvl_usd": 58947188632.53,
+        "total_protocol_fees_24h_usd": 62208477.39,
+        "top_protocol_fees_24h": [
+          {
+            "name": "Tether",
+            "category": "Stablecoin Issuer",
+            "chains": [
+              "Off Chain"
+            ],
+            "fees_24h_usd": 16849401.0,
+            "fees_7d_usd": 118454771.0,
+            "change_1d_pct": 0.0
+          },
+          {
+            "name": "Circle USDC",
+            "category": "Stablecoin Issuer",
+            "chains": [
+              "Ethereum",
+              "Off Chain"
+            ],
+            "fees_24h_usd": 6908984.0,
+            "fees_7d_usd": 47819735.0,
+            "change_1d_pct": 0.78
+          },
+          {
+            "name": "Ethena USDe",
+            "category": "Basis Trading",
+            "chains": [
+              "Ethereum"
+            ],
+            "fees_24h_usd": 4283871.0,
+            "fees_7d_usd": 4438737.0,
+            "change_1d_pct": 18549.85
+          },
+          {
+            "name": "Hyperliquid Perps",
+            "category": "Derivatives",
+            "chains": [
+              "Hyperliquid L1"
+            ],
+            "fees_24h_usd": 3056872.0,
+            "fees_7d_usd": 33937180.0,
+            "change_1d_pct": -29.1
+          },
+          {
+            "name": "Polymarket US",
+            "category": "Prediction Market",
+            "chains": [
+              "Off Chain"
+            ],
+            "fees_24h_usd": 2065158.0,
+            "fees_7d_usd": 21469207.0,
+            "change_1d_pct": -11.76
+          },
+          {
+            "name": "Fragment",
+            "category": "NFT Marketplace",
+            "chains": [
+              "TON"
+            ],
+            "fees_24h_usd": 1247560.0,
+            "fees_7d_usd": 7071312.0,
+            "change_1d_pct": 0.0
+          },
+          {
+            "name": "Aave V3",
+            "category": "Lending",
+            "chains": [
+              "Polygon",
+              "Fantom",
+              "Arbitrum",
+              "Avalanche",
+              "OP Mainnet"
+            ],
+            "fees_24h_usd": 1207879.0,
+            "fees_7d_usd": 42528383.0,
+            "change_1d_pct": 29.71
+          },
+          {
+            "name": "pump.fun",
+            "category": "Launchpad",
+            "chains": [
+              "Solana"
+            ],
+            "fees_24h_usd": 1171420.0,
+            "fees_7d_usd": 7138610.0,
+            "change_1d_pct": 7.48
+          },
+          {
+            "name": "PumpSwap",
+            "category": "Dexs",
+            "chains": [
+              "Solana"
+            ],
+            "fees_24h_usd": 1159948.0,
+            "fees_7d_usd": 8219616.0,
+            "change_1d_pct": -4.4
+          },
+          {
+            "name": "OKX Swap",
+            "category": "DEX Aggregator",
+            "chains": [
+              "Mantle",
+              "Blast",
+              "Sonic",
+              "Unichain",
+              "Metis"
+            ],
+            "fees_24h_usd": 1131159.0,
+            "fees_7d_usd": 1330834.0,
+            "change_1d_pct": 2781.13
+          }
+        ],
+        "protocol_tvls": {
+          "aave": 13686132141.73108,
+          "lido": 14002780731.819483,
+          "uniswap": 2579120161.358905,
+          "eigenlayer": 3317214780.9214373,
+          "hyperliquid": 7029002064.587713
+        },
+        "btc_onchain_mempool": {
+          "tip_height": 979642,
+          "recommended_fees": {
+            "fastestFee": 2,
+            "halfHourFee": 1,
+            "hourFee": 1,
+            "economyFee": 1,
+            "minimumFee": 1
+          },
+          "mempool": {
+            "count": 82140,
+            "vsize": 34145530,
+            "total_fee": 6809845
+          },
+          "difficulty_adjustment": {
+            "progressPercent": 93.35317460317461,
+            "difficultyChange": -6.404320412357811,
+            "estimatedRetargetDate": 1797049693930,
+            "remainingBlocks": 134,
+            "remainingTime": 85946930,
+            "previousRetarget": 7.61371412391162,
+            "previousTime": 1795756640,
+            "nextRetargetHeight": 979776,
+            "timeAvg": 641395,
+            "adjustedTimeAvg": 641395,
+            "timeOffset": 0,
+            "expectedBlocks": 2011.845
+          }
+        },
+        "eth_onchain_blockscout": {
+          "coin_price_usd": 1457.94,
+          "coin_price_change_pct": 0.65,
+          "market_cap_usd": 178292434353.0747,
+          "total_blocks": 26604194,
+          "total_transactions": 3913025219,
+          "transactions_today": 1998110,
+          "average_block_time_ms": 12242.0,
+          "gas_prices": {
+            "slow": 0.07,
+            "average": 0.18,
+            "fast": 1.42
+          },
+          "network_utilization_pct": 51.59501885590564
+        },
+        "whale_and_exchange_flows": {
+          "status": "needs_web_search",
+          "suggested_sources": [
+            "Lookonchain",
+            "Arkham",
+            "CryptoQuant"
+          ],
+          "note": "請透過網頁搜尋補齊近 24h 交易所淨流入／流出與聰明錢／巨鯨大額異動"
+        }
+      },
+      "module_d_events_catalysts": {
+        "upcoming_us_macro_48h": [
+          {
+            "name": "FOMC Member Waller Speaks",
+            "currency": "USD",
+            "impact": "Medium",
+            "time_taipei": "2026-12-12 03:00",
+            "time_utc": "2026-12-11T19:00Z",
+            "forecast": null,
+            "previous": null,
+            "url": "https://www.forexfactory.com/calendar/839-us-fomc-member-waller-speaks"
+          }
+        ],
+        "macro_calendar_source": "pipatlas (ForexFactory public feed，僅供參考)",
+        "security_unlocks_news": {
+          "status": "needs_web_search",
+          "suggested_sources": [
+            "The Block",
+            "CoinDesk",
+            "Wu Blockchain",
+            "Tokenomist"
+          ],
+          "note": "請透過網頁搜尋補齊近 24h 資安／黑天鵝、未來 7 日單次解鎖 >1.5% 代幣、五大幣種催化劑與監管新聞"
+        }
+      }
+    },
+    "macro_us_fx": {
+      "schema_version": "1.1",
+      "domain": "macro_us_fx",
+      "date_taipei": "2026-12-11",
+      "generated_at_utc": "2026-12-11T04:35:07Z",
+      "generated_at_taipei": "2026-12-11T12:35:07+08:00",
+      "cboe_options_sentiment": {
+        "_SPX": {
+          "quote_timestamp": "2026-12-11 01:04:56",
+          "current_price": 7046.5698,
+          "iv30": 21.496,
+          "full_chain_stats": {
+            "total_call_oi": 11083064,
+            "total_put_oi": 14998392,
+            "put_call_oi_ratio": 1.3533,
+            "total_call_volume": 2980978,
+            "total_put_volume": 3030522
+          }
+        }
+      },
+      "sec_recent_filings": [
+        {
+          "ticker": "AAPL",
+          "cik": "0000320193",
+          "title": "Apple Inc.",
+          "recent_filings": [
+            {
+              "form": "4",
+              "filing_date": "2026-12-10",
+              "report_date": "2026-12-08",
+              "accession_number": "0001140361-26-047716",
+              "primary_document": "xslF345X06/form4.xml"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-12-03",
+              "report_date": "2026-12-01",
+              "accession_number": "0001140361-26-046868",
+              "primary_document": "xslF345X06/form4.xml"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-11-30",
+              "report_date": "2026-11-25",
+              "accession_number": "0001140361-26-046128",
+              "primary_document": "xslF345X06/form4.xml"
+            },
+            {
+              "form": "144",
+              "filing_date": "2026-11-27",
+              "report_date": "",
+              "accession_number": "0001950047-26-011560",
+              "primary_document": "xsl144X01/primary_doc.xml"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-11-25",
+              "report_date": "2026-11-24",
+              "accession_number": "0001140361-26-045775",
+              "primary_document": "xslF345X06/form4.xml"
+            }
+          ]
+        },
+        {
+          "ticker": "GOOGL",
+          "cik": "0001652044",
+          "title": "Alphabet Inc.",
+          "recent_filings": [
+            {
+              "form": "4",
+              "filing_date": "2026-12-02",
+              "report_date": "2026-11-30",
+              "accession_number": "0001193125-26-485643",
+              "primary_document": "xslF345X06/ownership.xml"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-12-02",
+              "report_date": "2026-12-01",
+              "accession_number": "0001193125-26-485640",
+              "primary_document": "xslF345X06/ownership.xml"
+            },
+            {
+              "form": "144",
+              "filing_date": "2026-12-01",
+              "report_date": "",
+              "accession_number": "0001921094-26-001265",
+              "primary_document": "xsl144X01/primary_doc.xml"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-11-30",
+              "report_date": "2026-11-25",
+              "accession_number": "0001193125-26-482552",
+              "primary_document": "xslF345X06/ownership.xml"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-11-30",
+              "report_date": "2026-11-25",
+              "accession_number": "0001193125-26-482550",
+              "primary_document": "xslF345X06/ownership.xml"
+            }
+          ]
+        },
+        {
+          "ticker": "MSFT",
+          "cik": "0000789019",
+          "title": "MICROSOFT CORP",
+          "recent_filings": [
+            {
+              "form": "8-K",
+              "filing_date": "2026-12-09",
+              "report_date": "2026-12-08",
+              "accession_number": "0001193125-26-492053",
+              "primary_document": "d189247d8k.htm"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-12-08",
+              "report_date": "2026-12-07",
+              "accession_number": "0000789019-26-000264",
+              "primary_document": "xslF345X06/form4.xml"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-12-08",
+              "report_date": "2026-12-07",
+              "accession_number": "0000789019-26-000263",
+              "primary_document": "xslF345X06/form4.xml"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-12-08",
+              "report_date": "2026-12-07",
+              "accession_number": "0000789019-26-000262",
+              "primary_document": "xslF345X06/form4.xml"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-12-08",
+              "report_date": "2026-12-07",
+              "accession_number": "0000789019-26-000261",
+              "primary_document": "xslF345X06/form4.xml"
+            }
+          ]
+        },
+        {
+          "ticker": "NVDA",
+          "cik": "0001045810",
+          "title": "NVIDIA CORP",
+          "recent_filings": [
+            {
+              "form": "144",
+              "filing_date": "2026-12-10",
+              "report_date": "",
+              "accession_number": "0001958244-26-000786",
+              "primary_document": "xsl144X01/primary_doc.xml"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-12-10",
+              "report_date": "2026-12-08",
+              "accession_number": "0001243821-26-000009",
+              "primary_document": "xslF345X06/wk-form4_1796940724.xml"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-12-10",
+              "report_date": "2026-12-08",
+              "accession_number": "0001696841-26-000018",
+              "primary_document": "xslF345X06/wk-form4_1796940679.xml"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-12-10",
+              "report_date": "2026-12-08",
+              "accession_number": "0001283854-26-000012",
+              "primary_document": "xslF345X06/wk-form4_1796940636.xml"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-12-10",
+              "report_date": "2026-12-08",
+              "accession_number": "0002152188-26-000009",
+              "primary_document": "xslF345X06/wk-form4_1796940574.xml"
+            }
+          ]
+        },
+        {
+          "ticker": "AMZN",
+          "cik": "0001018724",
+          "title": "AMAZON COM INC",
+          "recent_filings": [
+            {
+              "form": "8-K",
+              "filing_date": "2026-12-04",
+              "report_date": "2026-12-01",
+              "accession_number": "0001104659-26-134848",
+              "primary_document": "tm2631152d1_8k.htm"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-12-03",
+              "report_date": "2026-12-01",
+              "accession_number": "0001018724-26-000060",
+              "primary_document": "xslF345X06/wk-form4_1796333012.xml"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-11-24",
+              "report_date": "2026-11-21",
+              "accession_number": "0001374545-26-000012",
+              "primary_document": "xslF345X06/wk-form4_1795563957.xml"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-11-24",
+              "report_date": "2026-11-21",
+              "accession_number": "0002024813-26-000012",
+              "primary_document": "xslF345X06/wk-form4_1795563607.xml"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-11-24",
+              "report_date": "2026-11-21",
+              "accession_number": "0001936006-26-000032",
+              "primary_document": "xslF345X06/wk-form4_1795563271.xml"
+            }
+          ]
+        },
+        {
+          "ticker": "META",
+          "cik": "0001326801",
+          "title": "Meta Platforms, Inc.",
+          "recent_filings": [
+            {
+              "form": "4",
+              "filing_date": "2026-12-09",
+              "report_date": "2026-12-07",
+              "accession_number": "0000950103-26-019066",
+              "primary_document": "xslF345X06/ownership.xml"
+            },
+            {
+              "form": "8-K",
+              "filing_date": "2026-12-08",
+              "report_date": "2026-12-03",
+              "accession_number": "0001628280-26-077948",
+              "primary_document": "meta-20261203.htm"
+            },
+            {
+              "form": "144",
+              "filing_date": "2026-12-07",
+              "report_date": "",
+              "accession_number": "0001921094-26-001292",
+              "primary_document": "xsl144X01/primary_doc.xml"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-12-02",
+              "report_date": "2026-11-30",
+              "accession_number": "0000950103-26-018755",
+              "primary_document": "xslF345X06/ownership.xml"
+            },
+            {
+              "form": "144",
+              "filing_date": "2026-11-30",
+              "report_date": "",
+              "accession_number": "0001921094-26-001260",
+              "primary_document": "xsl144X01/primary_doc.xml"
+            }
+          ]
+        },
+        {
+          "ticker": "TSM",
+          "cik": "0001046179",
+          "title": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+          "recent_filings": [
+            {
+              "form": "6-K",
+              "filing_date": "2026-12-10",
+              "report_date": "2026-11-30",
+              "accession_number": "0001046179-26-000870",
+              "primary_document": "tsm-revenue20261210.htm"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-12-09",
+              "report_date": "2026-12-07",
+              "accession_number": "0001046179-26-000868",
+              "primary_document": "xslF345X06/wk-form4_1796816341.xml"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-12-09",
+              "report_date": "2026-12-07",
+              "accession_number": "0001046179-26-000867",
+              "primary_document": "xslF345X06/wk-form4_1796816335.xml"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-12-09",
+              "report_date": "2026-12-07",
+              "accession_number": "0001046179-26-000866",
+              "primary_document": "xslF345X06/wk-form4_1796816328.xml"
+            },
+            {
+              "form": "4",
+              "filing_date": "2026-12-09",
+              "report_date": "2026-12-07",
+              "accession_number": "0001046179-26-000862",
+              "primary_document": "xslF345X06/wk-form4_1796816273.xml"
+            }
+          ]
+        }
+      ],
+      "ecb_fx_rates": {
+        "date": "2026-12-10",
+        "base": "EUR",
+        "amount": 1.0,
+        "rates": {
+          "CNY": 7.2427,
+          "GBP": 0.83418,
+          "JPY": 174.98,
+          "USD": 1.0855
+        },
+        "cross_rates": {
+          "USD_CNY": 6.672225,
+          "USD_GBP": 0.768475,
+          "USD_JPY": 161.197605
+        }
+      },
+      "dukascopy_fx_latest_hour": {
+        "EURUSD": {
+          "hour_utc": "2026-12-11T02:00:00Z",
+          "source_url": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/11/11/02h_ticks.bi5",
+          "tick_count": 3982,
+          "open_mid": 1.078045,
+          "high_mid": 1.07811,
+          "low_mid": 1.077175,
+          "close_mid": 1.0772,
+          "avg_spread": 3e-05,
+          "total_ask_volume": 9421.87,
+          "total_bid_volume": 11868.66
+        },
+        "USDJPY": {
+          "hour_utc": "2026-12-11T02:00:00Z",
+          "source_url": "https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/11/02h_ticks.bi5",
+          "tick_count": 8787,
+          "open_mid": 161.5815,
+          "high_mid": 161.647,
+          "low_mid": 161.5,
+          "close_mid": 161.564,
+          "avg_spread": 0.004901,
+          "total_ask_volume": 26835.23,
+          "total_bid_volume": 34326.4101
+        }
+      },
+      "cftc_cot_latest": {
+        "E-MINI S&P 500": [
+          {
+            "market_name": "MICRO E-MINI S&P 500 INDEX - CHICAGO MERCANTILE EXCHANGE",
+            "report_date": "2026-12-01",
+            "open_interest_all": 371418,
+            "noncomm_long": 243775,
+            "noncomm_short": 61296,
+            "noncomm_net": 182479,
+            "comm_long": 36749,
+            "comm_short": 84649,
+            "change_in_oi_all": 13862
+          },
+          {
+            "market_name": "E-MINI S&P 500 - CHICAGO MERCANTILE EXCHANGE",
+            "report_date": "2026-12-01",
+            "open_interest_all": 2093279,
+            "noncomm_long": 284238,
+            "noncomm_short": 325648,
+            "noncomm_net": -41410,
+            "comm_long": 1462857,
+            "comm_short": 1546541,
+            "change_in_oi_all": -84075
+          }
+        ],
+        "GOLD - COMMODITY": [
+          {
+            "market_name": "MICRO GOLD - COMMODITY EXCHANGE INC.",
+            "report_date": "2026-12-01",
+            "open_interest_all": 63139,
+            "noncomm_long": 18953,
+            "noncomm_short": 40673,
+            "noncomm_net": -21720,
+            "comm_long": 7752,
+            "comm_short": 0,
+            "change_in_oi_all": -60935
+          },
+          {
+            "market_name": "GOLD - COMMODITY EXCHANGE INC.",
+            "report_date": "2026-12-01",
+            "open_interest_all": 349733,
+            "noncomm_long": 205002,
+            "noncomm_short": 53764,
+            "noncomm_net": 151238,
+            "comm_long": 50639,
+            "comm_short": 222229,
+            "change_in_oi_all": -23830
+          }
+        ],
+        "CRUDE OIL, LIGHT SWEET": [
+          {
+            "market_name": "CRUDE OIL, LIGHT SWEET-WTI - ICE FUTURES EUROPE",
+            "report_date": "2026-12-01",
+            "open_interest_all": 724047,
+            "noncomm_long": 65560,
+            "noncomm_short": 78398,
+            "noncomm_net": -12838,
+            "comm_long": 483678,
+            "comm_short": 473329,
+            "change_in_oi_all": 14120
+          },
+          {
+            "market_name": "CRUDE OIL, LIGHT SWEET-WTI - ICE FUTURES EUROPE",
+            "report_date": "2026-11-24",
+            "open_interest_all": 709927,
+            "noncomm_long": 67884,
+            "noncomm_short": 86239,
+            "noncomm_net": -18355,
+            "comm_long": 475986,
+            "comm_short": 458468,
+            "change_in_oi_all": -39231
+          }
+        ],
+        "BITCOIN - CHICAGO": [
+          {
+            "market_name": "MICRO BITCOIN - CHICAGO MERCANTILE EXCHANGE",
+            "report_date": "2026-12-01",
+            "open_interest_all": 19294,
+            "noncomm_long": 14701,
+            "noncomm_short": 15710,
+            "noncomm_net": -1009,
+            "comm_long": 196,
+            "comm_short": 196,
+            "change_in_oi_all": -4934
+          },
+          {
+            "market_name": "BITCOIN - CHICAGO MERCANTILE EXCHANGE",
+            "report_date": "2026-12-01",
+            "open_interest_all": 16424,
+            "noncomm_long": 13732,
+            "noncomm_short": 10776,
+            "noncomm_net": 2956,
+            "comm_long": 10,
+            "comm_short": 2765,
+            "change_in_oi_all": -255
+          }
+        ]
+      },
+      "worldbank_latest": {
+        "USA": {
+          "NY.GDP.MKTP.CD": {
+            "name": "GDP (current US$)",
+            "latest": {
+              "year": "2025",
+              "value": 30769700000000.0
+            }
+          },
+          "FP.CPI.TOTL.ZG": {
+            "name": "Inflation, consumer prices (annual %)",
+            "latest": {
+              "year": "2024",
+              "value": 2.94952520485207
+            }
+          },
+          "SL.UEM.TOTL.ZS": {
+            "name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+            "latest": {
+              "year": "2025",
+              "value": 4.198
+            }
+          }
+        },
+        "JPN": {
+          "NY.GDP.MKTP.CD": {
+            "name": "GDP (current US$)",
+            "latest": {
+              "year": "2025",
+              "value": 4435162999976.94
+            }
+          },
+          "FP.CPI.TOTL.ZG": {
+            "name": "Inflation, consumer prices (annual %)",
+            "latest": {
+              "year": "2025",
+              "value": 3.17253034260247
+            }
+          },
+          "SL.UEM.TOTL.ZS": {
+            "name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+            "latest": {
+              "year": "2025",
+              "value": 2.451
+            }
+          }
+        },
+        "CHN": {
+          "NY.GDP.MKTP.CD": {
+            "name": "GDP (current US$)",
+            "latest": {
+              "year": "2025",
+              "value": 19498039388042.6
+            }
+          },
+          "FP.CPI.TOTL.ZG": {
+            "name": "Inflation, consumer prices (annual %)",
+            "latest": {
+              "year": "2025",
+              "value": 0.0595646916565402
+            }
+          },
+          "SL.UEM.TOTL.ZS": {
+            "name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+            "latest": {
+              "year": "2025",
+              "value": 4.615
+            }
+          }
+        }
+      },
+      "upcoming_global_macro_48h": [
+        {
+          "name": "GDP m/m",
+          "currency": "GBP",
+          "impact": "High",
+          "time_taipei": "2026-12-11 15:00",
+          "time_utc": "2026-12-11T07:00Z",
+          "forecast": "0.1%",
+          "previous": "0.2%",
+          "url": "https://www.forexfactory.com/calendar/804-uk-gdp-mm"
+        },
+        {
+          "name": "FOMC Member Waller Speaks",
+          "currency": "USD",
+          "impact": "Medium",
+          "time_taipei": "2026-12-12 03:00",
+          "time_utc": "2026-12-11T19:00Z",
+          "forecast": null,
+          "previous": null,
+          "url": "https://www.forexfactory.com/calendar/839-us-fomc-member-waller-speaks"
+        }
+      ]
+    },
+    "equities_tw": {
+      "schema_version": "1.1",
+      "domain": "equities_tw",
+      "date_taipei": "2026-12-11",
+      "generated_at_utc": "2026-12-11T04:18:39Z",
+      "generated_at_taipei": "2026-12-11T12:18:39+08:00",
+      "twse_market_date": "2026-12-10",
+      "twse_watchlist": [
+        {
+          "code": "0050",
+          "name": "元大台灣50",
+          "date": "2026-12-10",
+          "date_roc": "1151210",
+          "trade_volume": 86152923,
+          "trade_value": 7899404728,
+          "open": 92.75,
+          "high": 92.75,
+          "low": 90.65,
+          "close": 91.1,
+          "change": 0.65,
+          "transactions": 101132
+        },
+        {
+          "code": "0056",
+          "name": "元大高股息",
+          "date": "2026-12-10",
+          "date_roc": "1151210",
+          "trade_volume": 20521378,
+          "trade_value": 962261768,
+          "open": 47.09,
+          "high": 47.11,
+          "low": 46.41,
+          "close": 46.84,
+          "change": 0.59,
+          "transactions": 21382
+        },
+        {
+          "code": "00878",
+          "name": "國泰永續高股息",
+          "date": "2026-12-10",
+          "date_roc": "1151210",
+          "trade_volume": 27374466,
+          "trade_value": 781243805,
+          "open": 28.55,
+          "high": 28.7,
+          "low": 28.3,
+          "close": 28.45,
+          "change": 0.25,
+          "transactions": 20701
+        },
+        {
+          "code": "2308",
+          "name": "台達電",
+          "date": "2026-12-10",
+          "date_roc": "1151210",
+          "trade_volume": 11016119,
+          "trade_value": 11693983570,
+          "open": 1085.0,
+          "high": 1090.0,
+          "low": 1040.0,
+          "close": 1045.0,
+          "change": 5.0,
+          "transactions": 19055,
+          "pe_ratio": 31.38,
+          "dividend_yield": 1.11,
+          "pb_ratio": 8.53,
+          "valuation_date": "2026-12-10"
+        },
+        {
+          "code": "2317",
+          "name": "鴻海",
+          "date": "2026-12-10",
+          "date_roc": "1151210",
+          "trade_volume": 25475925,
+          "trade_value": 5477700811,
+          "open": 218.0,
+          "high": 219.5,
+          "low": 213.0,
+          "close": 213.0,
+          "change": -2.5,
+          "transactions": 26904,
+          "pe_ratio": 12.89,
+          "dividend_yield": 3.37,
+          "pb_ratio": 1.51,
+          "valuation_date": "2026-12-10"
+        },
+        {
+          "code": "2330",
+          "name": "台積電",
+          "date": "2026-12-10",
+          "date_roc": "1151210",
+          "trade_volume": 28217385,
+          "trade_value": 59964678008,
+          "open": 2160.0,
+          "high": 2160.0,
+          "low": 2110.0,
+          "close": 2110.0,
+          "change": 0.0,
+          "transactions": 92210,
+          "pe_ratio": 21.48,
+          "dividend_yield": 1.04,
+          "pb_ratio": 7.82,
+          "valuation_date": "2026-12-10"
+        },
+        {
+          "code": "2454",
+          "name": "聯發科",
+          "date": "2026-12-10",
+          "date_roc": "1151210",
+          "trade_volume": 6572523,
+          "trade_value": 24856079765,
+          "open": 3790.0,
+          "high": 3830.0,
+          "low": 3710.0,
+          "close": 3795.0,
+          "change": 190.0,
+          "transactions": 39244,
+          "pe_ratio": 61.04,
+          "dividend_yield": 1.41,
+          "pb_ratio": 13.02,
+          "valuation_date": "2026-12-10"
+        },
+        {
+          "code": "2881",
+          "name": "富邦金",
+          "date": "2026-12-10",
+          "date_roc": "1151210",
+          "trade_volume": 13606116,
+          "trade_value": 1687799849,
+          "open": 123.0,
+          "high": 125.5,
+          "low": 123.0,
+          "close": 123.0,
+          "change": 0.0,
+          "transactions": 7813,
+          "pe_ratio": 12.2,
+          "dividend_yield": 3.46,
+          "pb_ratio": 1.43,
+          "valuation_date": "2026-12-10"
+        },
+        {
+          "code": "2882",
+          "name": "國泰金",
+          "date": "2026-12-10",
+          "date_roc": "1151210",
+          "trade_volume": 19114310,
+          "trade_value": 1836843944,
+          "open": 94.7,
+          "high": 97.4,
+          "low": 94.2,
+          "close": 95.6,
+          "change": 2.0,
+          "transactions": 10445,
+          "pe_ratio": 11.22,
+          "dividend_yield": 3.66,
+          "pb_ratio": 1.36,
+          "valuation_date": "2026-12-10"
+        }
+      ],
+      "finmind_latest_institutional": {
+        "2330": {
+          "date": "2026-12-10",
+          "net_shares_by_investor": {
+            "Foreign_Dealer_Self": 0,
+            "Investment_Trust": -391115,
+            "Dealer_self": 50664,
+            "Dealer_Hedging": 194399,
+            "Foreign_Investor": -4966684
+          }
+        },
+        "2317": {
+          "date": "2026-12-10",
+          "net_shares_by_investor": {
+            "Foreign_Dealer_Self": 0,
+            "Investment_Trust": -748639,
+            "Dealer_self": 88700,
+            "Dealer_Hedging": 156660,
+            "Foreign_Investor": -5074366
+          }
+        },
+        "2454": {
+          "date": "2026-12-10",
+          "net_shares_by_investor": {
+            "Foreign_Dealer_Self": 0,
+            "Investment_Trust": 8365,
+            "Dealer_self": 28284,
+            "Dealer_Hedging": 66636,
+            "Foreign_Investor": 1491132
+          }
+        },
+        "0050": {
+          "date": "2026-12-10",
+          "net_shares_by_investor": {
+            "Foreign_Investor": -18499949,
+            "Foreign_Dealer_Self": 0,
+            "Investment_Trust": 1100000,
+            "Dealer_self": 162969,
+            "Dealer_Hedging": -5966652
+          }
+        }
+      }
+    }
+  },
+  "briefs": {
+    "all": {
+      "available": true,
+      "source_type": "gemini_brief",
+      "filename": "daily_overview_brief.md",
+      "frontmatter": {
+        "report_type": "daily_brief",
+        "domain": "all",
+        "title": "跨市場每日情報總覽簡報",
+        "date": "2026-12-11",
+        "generated_at_taipei": "2026-12-11T12:48:00+08:00",
+        "muse_data_timestamp": "2026-12-11T12:35:07+08:00",
+        "risk_level": "red",
+        "risk_label": "🔴 紅燈（全球同步 Risk-Off：鷹派利率＋AI 融資雜音引發股、幣雙殺）",
+        "domain_risks": {
+          "crypto_onchain": "red",
+          "macro_us_fx": "red",
+          "equities_tw": "red"
+        },
+        "key_metrics": {
+          "spx_price": 7046.57,
+          "spx_iv30": 21.496,
+          "usd_jpy": 161.2,
+          "tsmc_2330_close": 2110.0,
+          "btc_price_usd": 46953.56,
+          "btc_etf_latest_m": -86.3,
+          "fear_greed_index": 5
+        },
+        "takeaways": [
+          "全球四大市場全面亮起紅燈，核心傳導主線為「Fed 升息＋CPI 3.7%＋AI 資料中心融資疑慮」引發美股科技重挫，並迅速外溢至亞股熔斷、台股急殺與加密高壓去槓桿。",
+          "結構上已現過熱／恐慌極端訊號：CBOE IV30 破 21、外資台指期空單破 10 萬口、加密恐懼貪婪連三日卡在 5 且 ADA/SOL 呈現空頭追空貼水，切忌追空但亦不宜高槓桿左側接刀。",
+          "台北今 15:00 英國 GDP 與明晨 03:00 Fed 理事 Waller 談話為跨夜最大變數，跨資產配置宜維持高現金防禦，緊盯 US10Y 5.0%、台積電 2,000 元與 BTC 資金費率轉負三大止穩訊號。"
+        ],
+        "top_news": [
+          {
+            "category": "macro",
+            "title": "Fed 12/09 升息 1 碼（4%–4.25%）＋美國 11 月 CPI 年增黏著 3.7%，引爆全球 Risk-Off 拋售",
+            "impact": "偏空",
+            "source": "Nasdaq / Clarin, 2026-12-10"
+          },
+          {
+            "category": "us_stocks",
+            "title": "英國雲端商 Nscale 傳融資問題停建資料中心、NVDA 跌逾 5%，費半崩跌 4.69% 並波及南韓 Kospi 熔斷",
+            "impact": "偏空",
+            "source": "Business Standard / MT, 2026-12-11"
+          },
+          {
+            "category": "tw_stocks",
+            "title": "台股 12/11 盤中急殺逾 1,800 點失守 38,000 點，台積電（11 月營收年增 63.5%）面臨 2,000 元保衛戰",
+            "impact": "偏空",
+            "source": "經濟日報 / 工商時報, 2026-12-11"
+          },
+          {
+            "category": "crypto",
+            "title": "FDIC 通過銀行發行穩定幣最終規則＋SEC 提案開放券商託管加密資產，政策長多難敵短線 ETF 轉流出",
+            "impact": "中性偏震盪",
+            "source": "AA / SEC / Farside, 2026-12-11"
+          }
+        ]
+      },
+      "markdown": "# 跨市場每日情報總覽簡報（2026-12-11）\n\n## 一、今日全球風險溫度計與跨資產定調\n\n- **全球風險燈號**：🔴 **紅燈（全面 Risk-Off 防禦格局）**\n- **單一核心驅動主線**：**「鷹派貨幣緊縮 × AI 資本支出融資疑慮」觸發跨資產同步去槓桿**。美聯準會於 12/09 升息 1 碼（基準利率上調至 4%–4.25%）且 12/10 美國 11 月 CPI 年增維持 `3.7%` 黏著高位，徹底擊碎寬鬆預期；疊加英國雲端業者 Nscale 傳融資卡關暫停資料中心建設，導致 12/10 美股全線重挫，並於今（12/11）亞盤引發日韓股災（南韓 Kospi 熔斷）、台股盤中急殺逾 1,800 點與加密市場 `$326M` 多頭爆倉，股、幣全面進入高波動避險模式。\n\n---\n\n## 二、跨市場核心儀表板\n\n| 市場領域 | 風險燈號 | 核心指標與最新數值 | 關鍵資金／衍生品結構訊號 |\n|---|---|---|---|\n| **美股與選擇權** | 🔴 紅燈 | S&P 500 `7,047` (`-2.91%`)｜Nasdaq `-3.03%`｜費半 `-4.69%` | CBOE `_SPX` IV30 躍升至 **`21.50`**、Put/Call OI 比 **`1.3533`**；COT 投機淨多單高達 `+182,479` 口防踩踏 `[Muse/CBOE & COT]` |\n| **美債與外匯** | 🔴 紅燈 | US10Y **`4.92%`**｜DXY **`104.81`**｜USD/JPY **`161.20`** | 高利率逼近 5% 防線且日圓重貶至 161 警戒區，留意日本匯市干預與套息交易逆轉抽資 `[Muse/Frankfurter; Investing]` |\n| **台灣股市** | 🔴 紅燈 | 12/10 收 `38,880.12` (`+0.64%`)；**12/11 盤中急殺逾 1,800 點** | 12/10 外資賣超 `82.98` 億、狂砍 `0050` `18,500` 張且台指期淨空單破 **`100,001` 口**；台積電今測 `2,000` 元關卡 `[Muse/TWSE & FinMind]` |\n| **加密與現貨 ETF** | 🔴 紅燈 | BTC `$46,953.56` (`-4.12%`)｜ETH `$1,459.11` (`-1.65%`) | 恐懼貪婪連三日 **`5`**；12/10 BTC ETF 轉流出 **`-$86.3M`**、ETH **`-$67.3M`**；五大幣全線永續貼水且 SOL/ADA 空頭加倉 `[Muse/Farside & CoinBoss]` |\n\n---\n\n## 三、跨市場資金輪動與傳導解析\n\n- **美債／美元 → 美股科技估值重修**：10 年期美債殖利率居高 `4.92%` 與美元指數 `104.81` 直接壓縮長久期 AI 資產估值；在 CFTC E-mini S&P 500 投機多單高度擁擠（`+182,479` 口）背景下，Nscale 融資雜音與 NVDA 重挫逾 5% 成為機構觸發系統性減碼的導火線，CBOE Put/Call OI 比推升至 `1.3533`。\n- **美費半重挫 → 台股外資期現雙空兌現**：外資其實早在 12/10 便完成避險佈局（現貨賣超台積電 `4,967` 張、鴻海 `5,074` 張、`0050` `18,500` 張，並把台指期淨空單推上 `100,001` 口），僅聯發科因 ASIC 題材逆勢獲土洋合買。隔夜台積電 ADR 重挫 `-4.73%` 後，12/11 亞盤直接兌現跳空急殺，與台積電 11 月營收年增 `+63.53%` 的超強基本面形成劇烈籌碼背離。\n- **機構 Risk-Off → 加密現貨 ETF 翻黑與槓桿結構分化**：美股重挫令 12/10 美國 BTC 現貨 ETF 終結連三日流入轉為淨流出 `-$86.3M`（ETH 續流出 `-$67.3M`），資金收縮至 BTC（BTC.D `54.05%`）與穩定幣（USDT.D `9.89%`，四大穩定幣全無脫錨）。衍生品層面，BTC 出現「永續貼水 `-3.65 bps` 但資費微正 `+0.0063%`＋散戶多空比跳升至 `1.95`」，顯示抄底盤尚未出清；反觀 SOL 與 ADA 已轉入「價跌 OI 升＋深負資費貼水」，進入空頭追空擁擠區。\n\n---\n\n## 四、近期四大領域重要新聞精選（近 24–72 小時）\n\n### 美股與科技\n- **AI 資料中心融資卡關＋NVDA 重挫逾 5%**：英國雲端商 Nscale 暫停資料中心建設引爆 AI 資本支出疑慮，疊加 NVDA 10-Q 延遲與 Form 144 申報 → **影響**：偏空，壓抑全球半導體與 AI 供應鏈估值 `[Business Standard / Muse SEC, 2026-12-11]`。\n- **美股 24/7 週末交易上線**：Bruce ATS 與 Robinhood 自 12/11 啟動美股週末交易 → **影響**：中性偏震盪，初期週末流動性薄恐放大事件波動 `[Morningstar, 2026-12-11]`。\n\n### 全球經濟與央行\n- **Fed 升息 1 碼且 11 月 CPI 年增 3.7%**：基準利率升至 4%–4.25%，黏著通膨打消短期降息預期 → **影響**：偏空，美債殖利率逼近 5% 全面壓制風險資產 `[Nasdaq / Clarin, 2026-12-10]`。\n- **亞太股災南韓熔斷＋美國政府關門風險**：美股暴跌外溢引發日股重挫、南韓 Kospi 觸發熔斷，美國預算僵局加劇避險情緒 → **影響**：偏空，跨區去槓桿壓力未歇 `[MT / 玉山證券彙整, 2026-12-11]`。\n\n### 台灣股市與產業\n- **台積電營收創紀錄 vs 2,000 元保衛戰**：11 月營收 5,619 億元（年增 `+63.53%`、累計破 5 兆）且 12/10 秒填息，但 12/11 遭費半與伯恩斯坦出口管制憂慮拖累回測 2,000 元 → **影響**：短空長多，2,000 元成關鍵機構防線 `[CMoney / 經濟日報, 2026-12-11]`。\n- **聯發科逆勢獲外資加碼、高估值防補跌**：12/10 憑博通 ASIC 題材大漲 `+5.27%` 收 3,795 元，惟 PE 已達 61 倍，須留意大盤急殺下獲利了結賣壓 `[群益期貨 / Muse TWSE, 2026-12-10]`。\n\n### 幣圈與監管\n- **FDIC 銀行穩定幣規則與 SEC 券商託管框架落地**：FDIC 核准 GENIUS Act 銀行發行支付型穩定幣最終規則，SEC 提案開放券商合法託管加密資產，參議員 Lummis 亦提 HOLD Act 應對分叉風險 → **影響**：中長期重大偏多，構築合規資金進場基建 `[AA / SEC / Crowdfund Insider, 2026-12-11]`。\n- **Robinhood 推出 10x 加密永續合約**：涵蓋 BTC/ETH/SOL/ADA/DOGE → **影響**：中性偏震盪，擴大零售槓桿並加劇雙向清算波動 `[BigGo 媒體彙整, 2026-12-10]`。\n\n---\n\n## 五、未來 48 小時全球關鍵風險事件行事曆\n\n- **2026-12-11 15:00（台北時間）**：`[GBP / High]` **英國月度 GDP（m/m）**（預測 `0.1%`／前值 `0.2%`）— 影響歐系匯率與歐洲風險情緒 `[Muse/PipAtlas, 2026-12-11 12:22]`。\n- **2026-12-12 03:00（台北時間）**：`[USD / Medium]` **FOMC 理事 Waller 發表談話** — 升息後首位重量級官員表態，直接牽動美債殖利率是否突破 `5.0%`、美股週五尾盤及加密週末走勢 `[Muse/PipAtlas, 2026-12-11 12:22]`。\n\n---\n\n## 六、今日跨資產操作與風控觀察重點（3 條）\n\n1. **防禦優先，嚴格控制跨市場總槓桿**：在美股 IV30 突破 `21`、外資台指期空單逾 `10 萬口` 與加密恐懼貪婪釘在 `5` 的全面紅燈下，所有高 Beta 資產（美費半、台股高 PE 電子股、加密高槓桿合約）皆處於系統性波動放大期；跨過明晨 `03:00` Waller 談話前，建議維持高現金比例並將加密合約槓桿降至 `<= 1.5x`。\n2. **鎖定三大跨市場止穩確認訊號，不急於盲目猜底**：① 宏觀端觀察 **US10Y 守在 `5.0%` 以下且 `USD/JPY` 未失控衝破 `162`**；② 台股端觀察 **台積電守穩 `2,000` 元且盤後外資期貨淨空單自 10 萬口明顯回補**；③ 幣圈端觀察 **BTC 8h 資費降回 `<= 0%`、永續基差回正且 IBIT/FBTC ETF 止血轉正**。\n3. **逢恐慌分批布局具備「基本面／政策護城河」的錯殺核心資產**：本次下跌已出現顯著錯殺與投降跡象（台積電年增 63% 營收搭配 21x 合理 PE、BTC 礦工難度預估下調 `-6.39%` 疊加 FDIC/SEC 監管紅利落地），中長線資金可保留彈藥，待上述止穩訊號浮現後優先分批承接 BTC 現貨、台積電與低估值高息金融股（如國泰金、富邦金），避開基本面脆弱的高估值山寨幣與題材股。\n"
+    },
+    "crypto_onchain": {
+      "available": true,
+      "source_type": "gemini_brief",
+      "filename": "crypto_onchain_brief.md",
+      "frontmatter": {
+        "report_type": "daily_brief",
+        "domain": "crypto_onchain",
+        "title": "區塊鏈每日情報與多空結構簡報",
+        "date": "2026-12-11",
+        "generated_at_taipei": "2026-12-11T12:43:00+08:00",
+        "muse_data_timestamp": "2026-12-11T12:35:07+08:00",
+        "risk_level": "red",
+        "risk_label": "🔴 紅燈（宏觀鷹派衝擊＋高壓去槓桿／極度恐懼）",
+        "watchlist": [
+          "BTC",
+          "ETH",
+          "SOL",
+          "ADA",
+          "DOGE"
+        ],
+        "key_metrics": {
+          "btc_price_usd": 46953.56,
+          "btc_change_24h_pct": -4.12,
+          "fear_greed_index": 5,
+          "btc_dominance_pct": 54.051,
+          "btc_etf_latest_m": -86.3,
+          "eth_etf_latest_m": -67.3,
+          "stablecoin_depeg_alert": false
+        },
+        "takeaways": [
+          "BTC/ETH 呈現「永續貼水＋資費微正＋散戶多空比逆勢攀升」，槓桿抄底盤尚未徹底清洗，未見資費轉負或現貨 CVD 止穩前切忌高槓桿左側接刀。",
+          "SOL（OI +2.60%）與 ADA（基差 -15.85 bps、資費年化 -14.61%）已進入空頭主動加倉的極度擁擠區，短線趨勢偏空但須高度防範軋空急彈。",
+          "短線雖受 Fed 升息與 12/10 現貨 ETF 轉流出壓制，但 FDIC 銀行穩定幣新規與 SEC 券商託管框架落地提供中長期底部支撐，留意明晨 03:00 Waller 談話波動。"
+        ],
+        "top_news": [
+          {
+            "category": "crypto",
+            "title": "FDIC 核准 GENIUS Act 銀行發行支付型穩定幣最終規則（2027/1/18 生效）",
+            "impact": "偏多",
+            "source": "AA / 官方公告, 2026-12-11"
+          },
+          {
+            "category": "crypto",
+            "title": "SEC 提案更新券商財務責任規則，開放合法託管非證券加密資產與代幣化證券",
+            "impact": "偏多",
+            "source": "SEC / NatLawReview, 2026-12-10"
+          },
+          {
+            "category": "crypto",
+            "title": "Robinhood 在美國零售端推出 10x 加密永續合約，涵蓋 BTC/ETH/SOL/ADA/DOGE",
+            "impact": "中性偏震盪",
+            "source": "BigGo 媒體彙整, 2026-12-10"
+          },
+          {
+            "category": "crypto",
+            "title": "美聯準會升息 1 碼且 11 月 CPI 黏著 3.7%，拖累風險資產並終結 BTC ETF 連三日淨流入",
+            "impact": "偏空",
+            "source": "Nasdaq / Farside, 2026-12-10"
+          },
+          {
+            "category": "crypto",
+            "title": "參議員 Lummis 提出 HOLD Act 保護現貨 BTC ETF 投資人面對硬分叉與量子分叉風險",
+            "impact": "偏多",
+            "source": "Crowdfund Insider, 2026-12-10"
+          }
+        ]
+      },
+      "markdown": "# 區塊鏈每日情報與多空結構簡報（2026-12-11）\n\n- **風險燈號**：🔴 **紅燈（宏觀鷹派衝擊＋高壓去槓桿／極度恐懼）**\n- **核心定調**：受美聯準會 12/09 升息 1 碼（基準利率上調至 4%–4.25%）及 12/10 美國 CPI 年增黏著於 `3.7%` 衝擊 `[Nasdaq/Pluang, 2026-12-10]`，風險資產全面承壓。全網加密總市值 24h 下挫 `-5.56%` 至 `$1.74T` `[Muse/CoinGecko, 2026-12-11 12:35]`，恐懼貪婪指數連三日釘死在極端值 **`5`（Extreme Fear）** `[Muse/Alternative.me, 2026-12-11 12:35]`，五大監控幣種 24h 合計爆倉達 **`$326.05M`**（多單佔 `77.6%`）`[Muse/CoinBoss, 2026-12-11 12:35]`。然而微觀結構已出現顯著分化：**BTC／ETH 為去槓桿但散戶逆勢抄底未出清，SOL／ADA 則轉入空頭追空貼水擁擠區**。\n\n---\n\n## 一、模組 A：五大幣種多空結構儀表板與深度歸因\n\n| 幣種 | 現貨價 (USD) | 24h 漲跌 | 8h 資費 (OI加權) | 24h 資費變化 | 永續基差 | 全網 OI (24h 變動) | 24h 爆倉 (多單佔比) | OKX 多空比 (24h前) | 結構定性 |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---|\n| **BTC** | $46,953.56 | -4.12% | +0.0063% | +0.63 bps | -3.65 bps | $32.19B (-2.68%) | $244.81M (78.8%) | 1.95 (1.62) | **價跌 OI 降｜抄底未出清** |\n| **ETH** | $1,459.11 | -1.65% | +0.0029% | +0.03 bps | -3.29 bps | $16.05B (-1.19%) | $64.10M (69.9%) | 2.61 (2.34) | **價跌 OI 降｜弱勢橫盤分歧** |\n| **SOL** | $58.24 | -4.65% | -0.0017% | -0.51 bps | -6.87 bps | $2.83B (+2.60%) | $14.37M (89.4%) | 3.20 (2.88) | **價跌 OI 升｜空頭加倉對作** |\n| **ADA** | $0.1262 | -3.00% | -0.0133% | -1.72 bps | -15.85 bps | $241.47M (+2.39%) | $524.1K (96.2%) | 2.30 (2.45) | **深度負費貼水｜防軋空急彈** |\n| **DOGE** | $0.04765 | -1.96% | +0.0033% | -0.23 bps | -8.39 bps | $455.06M (-3.98%) | $2.25M (84.0%) | 2.87 (3.00) | **價跌 OI 降｜貼水弱勢去槓桿** |\n\n> 數據來源：現貨 `[Muse/Binance Spot]`、OI／費率／爆倉 `[Muse/CoinBoss]`、24h OI 與資費變化／多空比 `[Muse/OKX]`，快照時間 `2026-12-11 12:35`。\n\n### 1. 資費變化 × 跨所分歧深度分析\n- **BTC 出現「下跌中資費微升」的危險結構**：過去 24h BTC 下跌 `-4.12%`、爆倉多單近 `$193M`（OKX 最大單筆 `$7.26M`），照理資金費率應快速歸零或轉負，但 OKX 24h 資費反而微升 **`+0.63 bps`** 至 `+0.0069%`，全網 OI 加權年化仍達 `+6.88%`（Hyperliquid 8h 等效亦為 `+0.0051%`）`[Muse/OKX & CoinBoss]`。這意味著下跌過程中仍有大量多頭槓桿不願認輸、持續支付正費率撐盤，與 OKX 多空人數比從 `1.62 → 1.95` 急升完全呼應——**散戶逆勢抄底擁擠，尚未出現徹底恐慌投降（Capitulation）**。\n- **ETH 跨所極度分歧**：OKX 8h 費率已貼近零軸（`+0.00024%`），但 Hyperliquid 鏈上大戶等效 8h 費率仍高掛 **`+0.0100%`** `[Muse/Hyperliquid & OKX]`，顯示 CEX 端悲觀避險與鏈上大戶逢低博反彈激烈拉鋸。\n- **SOL 與 ADA 轉入「空頭主動加倉」**：與 BTC/ETH 截然不同，SOL 與 ADA 在價格下跌時 OI 逆勢大增（`+2.60%` 與 `+2.39%`），同時 24h 資費分別急降 `-0.51 bps` 與 `-1.72 bps`。尤其 **ADA 8h OI 加權資費深陷 `-0.0133%`（年化 `-14.61%`）**，而 Hyperliquid 費率卻仍為正值 `+0.0031%`，顯示 CEX 空頭追空情緒已達極端，任何大盤止跌都極易觸發空頭踩踏急彈。\n\n### 2. CVD × 永續基差（Basis）× 資金費率三維對應\n- **全線負基差揭示「合約空頭定價壓過現貨」**：五大監控幣種的永續基差**全面轉為負值貼水**（BTC `-3.65 bps`、ETH `-3.29 bps`、SOL `-6.87 bps`、DOGE `-8.39 bps`、ADA 深達 `-15.85 bps`）`[Muse/Binance & OKX]`。\n- **與 CVD 交互印證**：據 CoinGlass 彙整，近期現貨與合約 Taker 主動賣壓間歇湧現、現貨淨流偏弱 `[CoinGlass 網頁彙整, 2026-12]`（個別山寨幣即時 CVD `[查無最新公開數據]`）。對 **BTC／ETH** 而言，形成「現貨偏弱賣壓 ＋ 合約微幅貼水 ＋ 槓桿 OI 縮減」的典型下行消化期，代表空方暫時掌控節奏；而對 **SOL／ADA**，則是「合約深度貼水 ＋ OI 膨脹 ＋ 負費率」，屬於**合約槓桿主導的追空行情**——趨勢慣性偏空，但貼水過深使空單盈虧比急速惡化。\n- **關鍵清算熱區與選擇權**：BTC 上方高密度空頭清算集群位在 **`$51,000–$51,500`** `[CoinGlass 網頁彙整, 2026-12]`；Deribit 選擇權 BTC Put/Call OI 比 `0.7898`、ETH `0.6045` `[Muse/Deribit, 2026-12-11 12:35]`，顯示機構選擇權盤並未出現極端恐慌搶買 Put 的失控局面。\n\n---\n\n## 二、模組 B：機構 ETF 資金流與市場流動性\n\n- **美國現貨 ETF（2026-12-10 結算由正轉負）** `[Muse/Farside, 2026-12-11 12:35]`：\n  - **BTC 現貨 ETF**：12/10 終結連三日反彈，轉為單日淨流出 **`-$86.3M`**（FBTC `-$41.2M`、GBTC `-$31.3M`、BITB `-$8.7M`、MSBT `-$7.7M`，EZBC 微幅流入 `+$5.5M`；尚待公布：`IBIT`、`BRRR`）。雖近 5 個交易日累計仍維持 `+$187.3M`（歷史累計 `$50,192.0M`），但 Fed 鷹派決議後機構追買力道明顯縮手。\n  - **ETH 現貨 ETF**：12/10 再錄得單日淨流出 **`-$67.3M`**（FETH `-$48.4M`、ETHE `-$12.6M`、ETH `-$3.6M`、ETHW `-$2.7M`；尚待公布：`ETHA`、`ETHB`），近 5 日累計淨流出擴大至 **`-$175.1M`**，機構端持續弱於 BTC。\n- **情緒、市佔與穩定幣防線**：BTC.D 穩守 `54.05%`、ETH.D 僅 `10.20%`、USDT.D 升至 `9.89%` `[Muse/CoinGecko]`，典型 Risk-Off 資金收縮至 BTC 與穩定幣避險。全網穩定幣總市值 **`$282.58B`**（24h 變化待明日首日跨日基準補齊），四大核心穩定幣全數穩定無脫錨：`USDT $0.9991 (-9.00 bps)`、`USDC $0.9998 (-1.91 bps)`、`USDe $0.9995 (-4.95 bps)`、`DAI $1.0000 (-0.26 bps)` `[Muse/DefiLlama, 2026-12-11 12:35]`，顯示系統性擠兌風險仍低。\n\n---\n\n## 三、模組 C：鏈上巨鯨、公鏈 TVL 與協議脈搏\n\n- **巨鯨與交易所流向**：BTC 跌破 `$50,000` 後，鏈上監測到早期休眠／礦工錢包向 Coinbase 等交易所轉入籌碼，但同時有新巨鯨透過 FalconX 場外承接；ETH 在 `$1,300–$1,400` 帶出現 Aave 巨鯨遭清算與 Binance 大額提幣抄底並存；SOL 則因生態相關大戶向 FalconX／Wintermute 轉移數十萬枚 SOL 加劇短線拋壓疑慮 `[Lookonchain/Arkham 媒體彙整, 2026-12]`（ADA/DOGE 即時巨鯨流向 `[查無最新公開數據]`）。\n- **重點五大公鏈 TVL 全線回撤** `[Muse/DefiLlama, 2026-12-11 12:35]`：Ethereum `$32.10B`（24h `-2.60%` / 7d `-8.25%`）、Solana `$4.05B`（`-4.69%` / `-9.74%`）、Base `$3.70B`（`-3.28%` / `-12.74%`）、Arbitrum `$1.05B`（`-2.55%` / `-6.96%`）、Cardano `$37.46M`（`-4.45%` / `-12.64%`）。\n- **波動推高協議費用與礦工投降訊號**：24h 協議費用由 Tether（`$16.85M`）、Circle（`$6.91M`）居首，**Ethena USDe**（`$4.28M`）、**Hyperliquid Perps**（`$3.06M`）與 **Aave V3**（`$1.21M`，1d `+29.7%`）反映高波動清算需求 `[Muse/DefiLlama]`。此外，BTC 區塊高度 `979,641`，手續費低至 `3/1 sat/vB`，下次難度調整（剩 `135` 塊）預計大幅下調 **`-6.39%`** `[Muse/mempool.space]`，顯示低幣價已觸發高成本礦機關機出清；ETH 日交易 `199.8 萬筆`、平均 Gas 僅 `0.19 Gwei` `[Muse/Blockscout]`。\n\n---\n\n## 四、模組 D：近期幣圈重要新聞精選（近 24–72h）與高風險事件\n\n1. **FDIC 核准銀行發行支付型穩定幣最終規則**：FDIC 於 12/11 正式通過實施《GENIUS Act》的最終規則，允許受監管銀行透過子公司發行支付型穩定幣，2027/01/18 生效 → **影響判讀**：為傳統銀行資本合法進入穩定幣基建開綠燈，中長期重大利多 `[AA, 2026-12-11]`。\n2. **SEC 提案開放券商合法託管加密資產**：SEC 於 12/08–12/10 提出修正券商淨資本與客戶保護規則，建立非證券加密資產與代幣化證券的合規託管路徑 → **影響判讀**：大幅降低華爾街傳統券商導入加密業務門檻，利多中長期機構滲透率 `[SEC / NatLawReview, 2026-12-10]`。\n3. **Robinhood 推出美國零售 10x 加密永續合約**：涵蓋 BTC、ETH、SOL、ADA、DOGE、XRP → **影響判讀**：擴大美國散戶高槓桿衍生品參與度，中短線將加劇五大監控幣種的波動率與雙向爆倉幅度 `[BigGo 媒體彙整, 2026-12-10]`。\n4. **參議員 Lummis 提出《HOLD Act》與歐盟數位歐元協議**：美參議員提出法案保護現貨 BTC ETF 投資人面對硬分叉與後量子安全分叉之權益；歐盟議會與理事會亦就數位歐元法律框架達成政治協議（預計 2027 試點）→ **影響判讀**：有助緩解近期市場對量子分叉的制度恐慌，中性偏多 `[Crowdfund Insider / The Block, 2026-12-10]`。\n5. **資安與未來 7 日解鎖**：近 24h `[查無新增重大鏈上協定遭駭事件]`；本週解鎖壓力較月初趨緩，關注 Unibase（`UB`，約 `$26M+`）及 IO、APT、EIGEN 常態釋放（單次 >1.5% 精確清單建議即時複查 Tokenomist）`[Tokenomist 媒體彙整, 2026-12]`。\n6. **未來 48 小時美國關鍵總經**：台北時間 **2026-12-12 03:00** `[Medium]` **FOMC 理事 Waller 發表談話**（市場緊盯對 12/09 升息後利率終點的鷹鴿定調）`[Muse/PipAtlas, 2026-12-11 12:35]`。\n\n---\n\n## 五、今日交易與風控觀察重點（可執行劇本）\n\n1. **BTC／ETH 防範「抄底盤二次清洗」，等待明確止跌觸發**：在 BTC 資金費率仍正（`+0.0063%`）、OKX 多空比反升至 `1.95` 且 IBIT 12/10 流量尚未揭露前，**不建議左側重倉接刀**。偏多確認條件為「BTC 8h 資費壓低至 `<= 0%` 或 IBIT 公布強勁淨流入抵銷 FBTC 流出、搭配永續基差收斂回正」；若失守 `$45,000` 整數關口將觸發新一輪多殺多。\n2. **SOL／ADA 嚴禁低位追空，緊盯空頭回補觸發**：SOL（基差 `-6.87 bps`、OI `+2.60%`）與 ADA（基差 `-15.85 bps`、年化資費 `-14.61%`）空頭籌碼已過度擁擠。空單持有者宜於現價區分批鎖利或將移動停損收緊；若 BTC 出現反彈重測 `$49,500–$51,000` 上方空頭清算帶，ADA 與 SOL 極易出現短線暴力軋空。\n3. **跨夜事件風控與中長期佈局節奏**：台北時間明晨 `03:00` Waller 談話前建議將總合約槓桿降至 `<= 1.5x` 或轉持穩定幣觀望；考量 BTC 難度即將下調 `-6.39%`（礦工投降訊號）疊加 FDIC／SEC 監管紅利落地，現貨長線資金可保留彈藥，待宏觀恐慌消化與 ETF 資金流重返淨流入後分批建倉 BTC 為主、嚴控山寨敞口。\n"
+    },
+    "macro_us_fx": {
+      "available": true,
+      "source_type": "gemini_brief",
+      "filename": "macro_us_fx_brief.md",
+      "frontmatter": {
+        "report_type": "daily_brief",
+        "domain": "macro_us_fx",
+        "title": "美股衍生品、總經與匯率每日簡報",
+        "date": "2026-12-11",
+        "generated_at_taipei": "2026-12-11T12:45:00+08:00",
+        "muse_data_timestamp": "2026-12-11T12:22:36+08:00",
+        "risk_level": "red",
+        "risk_label": "🔴 紅燈（Fed 升息＋CPI 黏著 3.7%＋AI 資本支出融資疑慮引爆拋售）",
+        "watchlist": [
+          "_SPX",
+          "AAPL",
+          "NVDA",
+          "MSFT",
+          "AMZN",
+          "GOOGL",
+          "META",
+          "TSM"
+        ],
+        "key_metrics": {
+          "spx_price": 7046.57,
+          "spx_iv30": 21.496,
+          "spx_put_call_oi_ratio": 1.3533,
+          "us10y_yield_pct": 4.92,
+          "dxy_index": 104.81,
+          "usd_jpy": 161.2,
+          "usd_cny": 6.6722
+        },
+        "takeaways": [
+          "S&P 500 單日重挫 2.91%（費半大跌 4.69%），CBOE _SPX IV30 躍升至 21.50 且 Put/Call OI 比達 1.3533，顯示機構防禦性避險情緒濃厚。",
+          "美債 10 年殖利率逼近 5%（4.92%）疊加 USD/JPY 高掛 161.20，高利率與日圓貶值雙重張力大幅壓縮高估值 AI 科技股本益比。",
+          "短線焦點鎖定台北今 15:00 英國 GDP 與明晨 03:00 Fed 理事 Waller 談話，AI 雲端融資雜音未釐清前宜嚴控科技與半導體多頭部位。"
+        ],
+        "top_news": [
+          {
+            "category": "macro",
+            "title": "美國聯準會 12/09 升息 1 碼（區間升至 4%–4.25%）且 11 月 CPI 年增黏著於 3.7%",
+            "impact": "偏空",
+            "source": "Nasdaq / Clarin, 2026-12-10"
+          },
+          {
+            "category": "us_stocks",
+            "title": "英國雲端商 Nscale 傳融資問題暫停資料中心建設，引爆 AI 基建資本支出疑慮與半導體拋售",
+            "impact": "偏空",
+            "source": "Business Standard / 群益期貨彙整, 2026-12-11"
+          },
+          {
+            "category": "us_stocks",
+            "title": "Nvidia (NVDA) 因 10-Q 延遲申報與 AI 雜音重挫逾 5%，連帶拖累費半大跌 4.69%",
+            "impact": "偏空",
+            "source": "Kalkine Media / 華南永昌彙整, 2026-12-10"
+          },
+          {
+            "category": "macro",
+            "title": "美股拋售波及亞太，日經重挫且南韓 Kospi 於 12/11 觸發熔斷機制",
+            "impact": "偏空",
+            "source": "MT / Business Standard, 2026-12-11"
+          },
+          {
+            "category": "us_stocks",
+            "title": "Bruce ATS 與 Robinhood 自 12/11 啟動美股 24/7 週末連續交易里程碑",
+            "impact": "中性偏震盪",
+            "source": "Morningstar, 2026-12-11"
+          }
+        ]
+      },
+      "markdown": "# 美股衍生品、總經與匯率每日簡報（2026-12-11）\n\n## 一、今日宏觀風險燈號與核心定調\n\n- **宏觀風險燈號**：🔴 **紅燈（貨幣緊縮＋通膨黏著＋AI 估值修正三殺）**\n- **核心定調**：美國金融市場於 12/10 遭遇劇烈重挫，導火線來自「**Fed 12/09 鷹派升息 1 碼（利率上調至 4%–4.25%）**」與「**12/10 美國 11 月 CPI 年增維持 3.7% 居高不下**」的雙重政策衝擊，再疊加英國雲端業者 Nscale 傳因融資困難暫停資料中心建設，引爆市場對 AI 資本支出可持續性的集體質疑 `[Nasdaq / Business Standard, 2026-12-10]`。風險情緒迅速外溢至亞太股市（南韓 Kospi 於 12/11 盤中觸發熔斷），全球市場正式轉入高波動 Risk-Off 防禦格局。\n\n---\n\n## 二、美股指數、債市與 CBOE 選擇權結構\n\n- **美股四大指數（2026-12-10 收盤）**：\n  - **S&P 500**：重挫 **`-2.91%`** 收 `7,047` `[Nasdaq, 2026-12-10]`（與 Muse CBOE `_SPX` 報價 `7,046.57` 高度吻合）。\n  - **Nasdaq 綜合指數**：大跌 **`-3.03%`** 收 `23,334` `[Nasdaq, 2026-12-10]`。\n  - **道瓊工業指數**：重挫 **`-3.13%`** 收 `49,149` `[Nasdaq, 2026-12-10]`。\n  - **費城半導體指數（SOX）**：領跌重殺 **`-4.69%`**，台積電 ADR（TSM）同步重挫 **`-4.73%`** `[國泰證券 / 玉山證券彙整, 2026-12-11]`。\n- **債市與美元定價**：美國 10 年期公債殖利率在觸及 `5.0%` 心理防線前因避險買盤回落至 **`4.92%`** `[Investing.com, 2026-12-10]`；美元指數（DXY）受鷹派利差支撐站穩高檔 **`104.81`** `[Seeking Alpha, 2026-12-10]`（2 年期美債殖利率與最新 CME FedWatch 精確機率 `[查無最新公開數據]`）。\n- **CBOE `_SPX` 選擇權情緒解讀** `[Muse/CBOE, 2026-12-11 12:22]`：\n  - `_SPX` 30 日隱含波動率（**IV30**）升至 **`21.50`**，全鏈未平倉合約中 Put OI 達 **`14,998,392` 口**、明顯高於 Call OI 的 **`11,083,064` 口**，**Put/Call OI 比達 `1.3533`**。\n  - **結構判讀**：IV30 突破 20 搭配高於 1.35 的 Put/Call OI 比，反映機構大戶正在積極佈建下檔保護（Downside Protection）；高波動率環境下，指數在反彈測試壓力前極易出現劇烈雙向甩盤。\n\n---\n\n## 三、外匯市場與 CFTC COT 機構期貨部位\n\n- **ECB 匯率與交叉換算（2026-12-10 定價）** `[Muse/Frankfurter, 2026-12-11 12:22]`：\n  - 歐元基準：`EUR/USD 1.0855`、`EUR/JPY 174.98`、`EUR/CNY 7.2427`、`EUR/GBP 0.83418`。\n  - 交叉美元匯率：**`USD/JPY 161.20`**、**`USD/CNY 6.6722`**、**`USD/GBP 0.7685`**。\n  - **匯率風險判讀**：美聯準會升息擴大美日利差，將 `USD/JPY` 推升至 `161.20` 警戒高檔，須高度留意日本財務省口頭／實質匯市干預以及日圓套息交易（Carry Trade）突然逆轉對全球科技股的連鎖抽資風險。\n- **CFTC COT 大額投機者最新淨部位（2026-12-01 週報）** `[Muse/CFTC COT, 2026-12-11 12:22]`：\n\n| 追蹤期貨市場 | 報告日 | 總未平倉 (OI) | 投機多單 | 投機空單 | 投機淨部位 | 籌碼意義 |\n|---|---|---:|---:|---:|---:|---|\n| **E-MINI S&P 500** | 2026-12-01 | 371,418 | 243,775 | 61,296 | **+182,479** | 投機盤高度擁擠做多，遭遇宏觀利空易觸發踩踏減碼 |\n| **GOLD（黃金）** | 2026-12-01 | 63,139 | 18,953 | 40,673 | **-21,720** | 投機端偏空，若避險升溫具空頭回補空間 |\n| **CRUDE OIL（WTI）** | 2026-12-01 | 724,047 | 65,560 | 78,398 | **-12,838** | 需求疑慮與高利率壓抑油價投機部位 |\n| **BITCOIN（CME）** | 2026-12-01 | 19,294 | 14,701 | 15,710 | **-1,009** | 機構端偏中性微空，與現貨 ETF 流出基調一致 |\n\n---\n\n## 四、近期美股與全球總經重要新聞精選（近 24–72 小時）\n\n### 美股、科技龍頭與 SEC 申報催化\n1. **AI 資料中心融資疑慮引爆科技股拋售**：英國雲端業者 Nscale 傳出因融資卡關暫停資料中心擴建，加上市場重新檢視 AI 資本支出變現速度，導致費半重挫 `-4.69%`、美科技股全面回檔 → **市場影響**：AI 硬體與資料中心鏈面臨估值與訂單遞延重估 `[Business Standard / 券商彙整, 2026-12-11]`。\n2. **Nvidia（NVDA）單日重挫逾 5% 且伴隨 Form 144 申報**：NVDA 傳因 10-Q 延遲與 AI 雜音承壓重挫逾 5%；同時 Muse 監測到 **NVDA（12/10 Form 144）**、**AAPL（12/10 Form 4）**、**META（12/09 Form 4）**、**TSM（12/10 Form 6-K）** 與 **MSFT（12/09 Form 8-K）** 均有最新 SEC 內部人或重大事件申報 `[Muse/SEC EDGAR, 2026-12-11 12:22; Kalkine Media, 2026-12-10]` → **市場影響**：高估值時期內部人減持申報與財報延遲訊號極易放大市場避險賣壓。\n3. **美股 24/7 週末交易上線**：Bruce ATS 與 Robinhood 自 12/11 起啟動美股週末連續交易 → **市場影響**：有助縮短美股與加密市場的週末定價斷層，但初期週末流動性較薄恐放大跳空波動 `[Morningstar, 2026-12-11]`。\n\n### 全球經濟、央行與地緣政治\n4. **Fed 升息 1 碼＋11 月 CPI 年增 3.7%**：雖然油價下跌令 11 月 CPI 月減 `0.1%`，但年增率仍高達 `3.7%`，配合 Fed 12/09 升息 25 bps，徹底打破市場短期降息幻想 → **市場影響**：殖利率維持高檔，對長久期科技股、房地產與加密資產形成直接估值壓制 `[Nasdaq / Clarin, 2026-12-10]`。\n5. **亞太股災與南韓熔斷＋美國聯邦政府關門風險升溫**：美股暴跌外溢引發日股重挫與南韓 Kospi 熔斷，疊加美國國會預算協商僵局帶來的政府關門風險 → **市場影響**：跨區域連鎖去槓桿正在發生，現金與短債成為短線最佳避風港 `[MT / 玉山證券彙整, 2026-12-11]`。\n\n---\n\n## 五、未來 48 小時全球關鍵總經行事曆與央行風向\n\n- **2026-12-11 15:00（台北時間）**：`[GBP / High]` **英國月度 GDP（m/m）**（預測：`0.1%`／前值：`0.2%`）`[Muse/PipAtlas, 2026-12-11 12:22]`。\n- **2026-12-12 03:00（台北時間）**：`[USD / Medium]` **FOMC 理事 Waller 發表談話**（升息後首位重量級 Fed 官員定調，留意對 3.7% CPI 與 2027 年利率路徑是否釋出進一步鷹派訊號）`[Muse/PipAtlas, 2026-12-11 12:22]`。\n\n---\n\n## 六、今日交易與風控觀察重點（3 條）\n\n1. **慎防 E-mini S&P 500 擁擠多單踩踏**：CFTC COT 顯示投機淨多單高達 `+182,479` 口，在 12/10 單日長黑殺破支撐與 IV30 躍升至 `21.50` 後，機構系統性減碼（CTA／波動率控管基金）恐延續數日，建議暫緩抄底美股高 Beta 半導體股，待 S&P 500 站回 `7,150` 以上或 IV30 回落至 `18` 以下再行評估。\n2. **雙重宏觀警戒線：US10Y `5.0%` 與 USD/JPY `162`**：若明晨 Waller 談話偏鷹導致 10 年債殖利率衝破 `5.0%` 或 `USD/JPY` 突破 `162` 引發日本干預預期，科技股與跨市場風險資產將面臨二次急殺，建議保留至少 30% 以上現金或短天期公債部位對沖。\n3. **關注 AI 資本支出真偽分化**：Nscale 融資卡關屬於二線雲端商事件，短期恐引發無差別錯殺；長線觀察焦點應聚焦具強大現金流護城河的一線雲端巨頭（MSFT、GOOGL、AMZN）與台積電營收基本面，等待恐慌性多殺多尾聲再尋求錯殺機會。\n"
+    },
+    "equities_tw": {
+      "available": true,
+      "source_type": "gemini_brief",
+      "filename": "equities_tw_brief.md",
+      "frontmatter": {
+        "report_type": "daily_brief",
+        "domain": "equities_tw",
+        "title": "台灣股市與三大法人每日盤後簡報",
+        "date": "2026-12-11",
+        "twse_market_date": "2026-12-10",
+        "generated_at_taipei": "2026-12-11T12:46:00+08:00",
+        "muse_data_timestamp": "2026-12-11T12:18:39+08:00",
+        "risk_level": "red",
+        "risk_label": "🔴 紅燈（外資期貨淨空單破 10 萬口＋隔夜費半重挫引發 12/11 盤中急殺）",
+        "watchlist": [
+          "2330",
+          "2317",
+          "2454",
+          "2308",
+          "2881",
+          "2882",
+          "0050",
+          "0056",
+          "00878"
+        ],
+        "key_metrics": {
+          "taiex_close": 38880.12,
+          "taiex_change_pct": 0.64,
+          "taiex_volume_twd_bn": 5942.0,
+          "foreign_net_twd_bn": -8.3,
+          "tsmc_2330_close": 2110.0,
+          "usd_twd": null
+        },
+        "takeaways": [
+          "12/10 外資已提前現貨賣超 82.98 億元且台指期淨空單攀升至 100,001 口，加上狂砍 0050 18,500 張，對今日（12/11）受美股拖累急殺逾千點早有避險預兆。",
+          "台積電基本面依然強勁（11 月營收年增 63.53%、累計首度破 5 兆元，PE 僅 21.48 倍），但短線遭外資連賣與出口管制雜音襲擊，今日 2,000 元整數關卡成多空核心防線。",
+          "盤面土洋對作極為顯著：外資大賣權值與 0050，投信則逆勢加碼 0050（+1,100 張）與聯發科；高波動下應避開高 PE 追價，以低 PE 金融股與高息 ETF 作為防禦緩衝。"
+        ],
+        "top_news": [
+          {
+            "category": "tw_stocks",
+            "title": "受美費半重挫 4.69% 與台積電 ADR 跌 4.73% 拖累，台股 12/11 盤中急殺逾 1,800 點失守 38,000 關卡",
+            "impact": "偏空",
+            "source": "經濟日報 / 工商時報, 2026-12-11"
+          },
+          {
+            "category": "tw_stocks",
+            "title": "台積電 12/10 秒填息且 11 月營收 5,619 億元（年增 63.53%），但 12/11 盤中面臨 2,000 元保衛戰",
+            "impact": "中性偏震盪",
+            "source": "CMoney / 經濟日報, 2026-12-11"
+          },
+          {
+            "category": "tw_stocks",
+            "title": "伯恩斯坦擔憂美國晶片出口管制影響 Q4 部分出貨，疊加 Nscale 停建資料中心引發 AI 鏈賣壓",
+            "impact": "偏空",
+            "source": "經濟日報 / 群益期貨, 2026-12-11"
+          },
+          {
+            "category": "tw_stocks",
+            "title": "外資 12/10 台指期淨空單再增 2,538 口至 100,001 口，創高壓避險水位",
+            "impact": "偏空",
+            "source": "群益期貨 / 經濟日報, 2026-12-10"
+          },
+          {
+            "category": "tw_stocks",
+            "title": "聯發科受惠博通 ASIC 題材逆勢大漲 5.27%（+190 元），獲外資與投信同步買超",
+            "impact": "偏多",
+            "source": "群益期貨 / Muse TWSE & FinMind, 2026-12-10"
+          }
+        ]
+      },
+      "markdown": "# 台灣股市與三大法人每日盤後簡報（2026-12-11）\n\n> **資料基準說明**：TWSE 與 FinMind 盤後官方資料截至最近完整交易日 **`2026-12-10`** `[Muse/TWSE & FinMind, 2026-12-11 12:18]`；本文並同步納入 **`2026-12-11` 盤中最新重挫動態** 以利即時風控決策。\n\n## 一、今日台股風險燈號與盤面定調\n\n- **台股風險燈號**：🔴 **紅燈（外資 10 萬口期貨淨空單預警兌現＋美費半重挫引爆 12/11 跳空急殺）**\n- **核心定調**：台股於過去 24 小時經歷戲劇性反轉。12/10 雖在台積電秒填息與聯發科暴漲帶動下收漲 `+0.64%`（收 `38,880.12` 點），但籌碼面早已亮起紅燈——外資現貨續賣 `82.98` 億元、狂砍 `0050` 達 `18,500` 張，且**台指期淨空單一口氣升破 `100,001` 口**。隔夜美股費半崩跌 `-4.69%`、台積電 ADR 重挫 `-4.73%` 後，台股今（12/11）盤中跳水急殺逾 `1,800` 點失守 `38,000` 點大關，台積電直測 `2,000` 元整數防線 `[經濟日報 / 工商時報, 2026-12-11]`。\n\n---\n\n## 二、大盤量價、三大法人與期貨籌碼總覽（2026-12-10 盤後基準）\n\n- **加權指數（TAIEX）**：收 **`38,880.12` 點**（`+246.83` 點／`+0.64%`），盤中一度衝上 `39,600.83` 點後遇月線反壓留長上影線；成交金額約 `5,833–6,051` 億元 `[群益期貨 / 經濟日報, 2026-12-10]`（12/10 櫃買指數精確收盤與最新 USD/TWD 匯率 `[查無最新公開數據]`）。\n- **全市場三大法人籌碼（12/10）**：三大法人合計賣超 **`69.14` 億元**——其中**外資賣超 `82.98` 億元**（連續調節）、**投信買超 `18.43` 億元**（內資撐盤）、**自營商賣超 `4.59` 億元** `[經濟日報, 2026-12-10]`。\n- **期貨避險部位警報**：外資 12/10 台指期淨空單再增 `2,538` 口至 **`100,001` 口** `[群益期貨, 2026-12-10]`；隔夜台指期夜盤隨美股暴跌逾 `1,273` 點，確認外資 10 萬口空單精準鎖定本次宏觀系統性下殺。\n\n---\n\n## 三、追蹤權值股與 ETF 估值籌碼儀表板（2026-12-10 盤後）\n\n| 代號 | 名稱 | 收盤價 | 漲跌 | 成交張數 | PE | PB | 殖利率 | 外資 (張) | 投信 (張) | 自營商 (張) | 估值 × 籌碼交叉研判 |\n|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|\n| **2330** | 台積電 | 2,110.00 | 0.00 | 28,217 | 21.48 | 7.82 | 1.04% | **-4,967** | -391 | +245 | 營收極強且 PE 合理，但外資逢高提款，今日力守 2,000 關卡 |\n| **2317** | 鴻海 | 213.00 | -2.50 | 25,476 | 12.89 | 1.51 | 3.37% | **-5,074** | -749 | +245 | **土洋同步調節**，短線承壓於 AI 伺服器雜音，但低 PE/殖利率具下檔保護 |\n| **2454** | 聯發科 | 3,795.00 | +190.00 | 6,573 | 61.04 | 13.02 | 1.41% | **+1,491** | +8 | +95 | **土洋合買最強勢**，ASIC 題材強攻但 PE 高達 61 倍，須防大盤急殺補跌 |\n| **2308** | 台達電 | 1,045.00 | +5.00 | 11,016 | 31.38 | 8.53 | 1.11% | — | — | — | AI 電源受惠股，PE 31 倍偏中高，留意系統性回檔測試千元支撐 |\n| **2881** | 富邦金 | 123.00 | 0.00 | 13,606 | 12.20 | 1.43 | 3.46% | — | — | — | 低估值（PE 12.2x）＋ 3.46% 殖利率，高利率環境具防禦優勢 |\n| **2882** | 國泰金 | 95.60 | +2.00 | 19,114 | 11.22 | 1.36 | 3.66% | — | — | — | 估值為追蹤股最低（PE 11.2x）、殖利率最高（3.66%），抗跌避風港 |\n| **0050** | 元大台灣50 | 91.10 | +0.65 | 86,153 | - | - | - | **-18,500** | **+1,100** | **-5,804** | **最劇烈土洋對作**：外資與自營商狂砍 2.4 萬張避險，投信逢低承接 |\n| **0056** | 元大高股息 | 46.84 | +0.59 | 20,521 | - | - | - | — | — | — | 內資高息資金穩盤標的 |\n| **00878** | 國泰永續高股息 | 28.45 | +0.25 | 27,374 | - | - | - | — | — | — | 金融權重高，震盪盤相對抗跌 |\n\n> 數據來源：收盤價與 PE/PB/殖利率 `[Muse/TWSE, 2026-12-10]`；四大核心標的三大法人買賣超張數 `[Muse/FinMind, 2026-12-10]`（其餘 5 檔未納入 FinMind 預設清單故標示 `—`）。\n\n---\n\n## 四、近期台股與產業鏈重要新聞精選（近 24–72 小時）\n\n1. **美股費半崩跌引爆台股 12/11 盤中急殺逾 1,800 點**：美聯準會升息、通膨黏著及 Nscale 停建資料中心衝擊費半重挫 `-4.69%`、台積電 ADR 重挫 `-4.73%`，拖累台股 12/11 失守 38,000 點下測 37,000 點關口 → **市場影響**：高融資與高估值電子股面臨系統性斷頭賣壓 `[經濟日報 / 工商時報, 2026-12-11]`。\n2. **台積電（2330）基本面創里程碑 vs 短線出口管制雜音**：12/10 除息 7 元開盤秒填息，並公告 11 月營收 `5,619.07` 億元（月減 `4.3%`、**年增 `+63.53%`**），前 11 月累計營收首度突破 `5 兆元`；惟外資伯恩斯坦（Bernstein）警示美國晶片出口管制恐干擾 Q4 部分出貨，導致 12/11 盤中下殺測 `2,000` 元關卡 → **市場影響**：基本面長多與短線籌碼恐慌劇烈背離，2,000 元為關鍵長線價值觀察點 `[CMoney / 經濟日報, 2026-12-11]`。\n3. **聯發科（2454）博通 ASIC 題材逆勢飆漲 5.27%**：12/10 大漲 `+190` 元收 `3,795` 元並獲外資買超 `1,491` 張 `[Muse/TWSE & FinMind; 群益期貨, 2026-12-10]` → **市場影響**：為少數獲外資逆勢加碼之高價 IC 設計股，但本益比已達 `61.04` 倍，需防今日盤勢重挫時的獲利了結補跌風險。\n4. **外資期現貨雙空防禦**：12/10 外資現貨連賣、單日狂倒 `0050` `18,500` 張且台指期淨空單突破 `100,001` 口 → **市場影響**：外資尚未出現空單回補前，指數反彈皆易遭逢高調節 `[Muse/FinMind; 群益期貨, 2026-12-10]`。\n5. **盤面避險資金輪動**：12/11 電子權值重挫之際，短線資金轉往部分中小型題材股（機器人、生技、資安、玻纖布如台玻）與低估值金融股尋求避風港 `[永豐金證券 / 經濟日報, 2026-12-11]` → **市場影響**：顯示內資並未全面撤離，但操作偏向短線防禦與題材點火。\n\n---\n\n## 五、隔夜美股與次日開盤風控觀察重點（3 條）\n\n1. **盯緊台積電 `2,000` 元保衛戰與今日盤後外資期貨空單變化**：若今日（12/11）急殺後台積電能守穩 `2,000` 元整數關卡且外資台指期淨空單自 `10 萬口` 明顯獲利回補降至 `9 萬口` 以下，代表系統性宣洩告一段落；反之若期貨空單續增，切勿急於重倉攤平。\n2. **高 PE 科技股減碼防補跌、善用金融與高息 ETF 防禦**：追蹤清單中聯發科（PE `61.0x`）與台達電（PE `31.4x`）在美債殖利率逼近 `5%` 環境下估值彈性風險最高；防禦資金可優先配置低估值且受惠高利率環境的國泰金（PE `11.2x`、殖利率 `3.66%`）、富邦金（PE `12.2x`）與高息 ETF。\n3. **關注明晨 Waller 談話與美股費半止跌訊號**：台北時間明晨 `03:00` FOMC 理事 Waller 談話及今晚台積電 ADR 能否止血，將直接決定下週一台股是否迎來超跌反彈；今日尾盤與週末前建議降低融資與槓桿部位，保留現金等待下週盤後 FinMind 外資轉買訊號。\n"
+    }
+  }
+}

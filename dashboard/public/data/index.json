@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "built_at_taipei": "2026-12-11T14:24:03+08:00",
+  "latest_date": "2026-12-11",
+  "total_dates": 1,
+  "dates": [
+    {
+      "date": "2026-12-11",
+      "generated_at_taipei": "2026-12-11T12:48:00+08:00",
+      "muse_data_timestamp": "2026-12-11T12:35:07+08:00",
+      "risk_level": "red",
+      "risk_label": "🔴 紅燈（全球同步 Risk-Off：鷹派利率＋AI 融資雜音引發股、幣雙殺）",
+      "domain_risks": {
+        "crypto_onchain": "red",
+        "macro_us_fx": "red",
+        "equities_tw": "red"
+      },
+      "key_metrics": {
+        "btc_price_usd": 46953.56,
+        "btc_change_24h_pct": -4.12,
+        "eth_price_usd": 1459.11,
+        "eth_change_24h_pct": -1.65,
+        "fear_greed_index": 5,
+        "fear_greed_label": "Extreme Fear",
+        "btc_etf_latest_m": -86.3,
+        "eth_etf_latest_m": -67.3,
+        "spx_price": 7046.5698,
+        "spx_iv30": 21.496,
+        "spx_put_call_oi_ratio": 1.3533,
+        "us10y_yield_pct": 4.92,
+        "dxy_index": 104.81,
+        "usd_jpy": 161.197605,
+        "usd_cny": 6.672225,
+        "tsmc_2330_close": 2110.0,
+        "tsmc_2330_change": 0.0,
+        "taiex_close": 38880.12,
+        "taiex_change_pct": 0.64,
+        "foreign_net_twd_bn": -8.3
+      },
+      "has_gemini_briefs": {
+        "all": true,
+        "crypto_onchain": true,
+        "macro_us_fx": true,
+        "equities_tw": true
+      },
+      "source_health_summary": {
+        "total": 25,
+        "success": 24,
+        "partial": 1,
+        "failed": 0
+      }
+    }
+  ],
+  "history_series": [
+    {
+      "date": "2026-12-11",
+      "risk_level": "red",
+      "btc_price_usd": 46953.56,
+      "eth_price_usd": 1459.11,
+      "fear_greed_index": 5,
+      "btc_etf_latest_m": -86.3,
+      "spx_price": 7046.5698,
+      "spx_iv30": 21.496,
+      "tsmc_2330_close": 2110.0
+    }
+  ]
+}

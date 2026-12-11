@@ -20,3 +20,9 @@ env/
 output/
 logs/
 *.log
+
+# Dashboard frontend build artifacts & dependencies
+dashboard/node_modules/
+dashboard/dist/
+dashboard/.vite/
+.tmp_gdrive_sync/
