@@ -130,13 +130,17 @@ def test_incremental_domain_merge_preserves_other_domains(tmp_path: Path) -> Non
     ts_morning = now_dual_tz(datetime(2026, 12, 11, 0, 0, 0, tzinfo=timezone.utc))
     ts_afternoon = now_dual_tz(datetime(2026, 12, 11, 7, 30, 0, tzinfo=timezone.utc))
 
-    # 1. 早上僅執行 crypto 來源
+    # 1. 早上執行 macro（cboe + fx）與 crypto
     build_llm_daily_digests(
         {
             "binance_spot": _mk_out(
                 "binance_spot",
                 {"tickers_24hr": [{"symbol": "BTCUSDT", "last_price": 47000.0, "price_change_pct": 1.5, "quote_volume": 1e9}]},
-            )
+            ),
+            "cboe": _mk_out(
+                "cboe",
+                {"chains": {"_SPX": {"current_price": 7000.0, "iv30": 20.0, "full_chain_stats": {"put_call_oi_ratio": 1.3}}}},
+            ),
         },
         ts=ts_morning,
         llm_daily_dir=llm_dir,
@@ -145,13 +149,14 @@ def test_incremental_domain_merge_preserves_other_domains(tmp_path: Path) -> Non
         focus_crypto_coins=["BTC"],
     )
 
-    # 2. 下午僅執行台股來源
+    # 2. 下午僅執行台股 + pipatlas（驗證共用 pipatlas 不會洗掉早上抓的 CBOE）
     manifest = build_llm_daily_digests(
         {
             "twse": _mk_out(
                 "twse",
                 {"market_date": "2026-12-11", "stocks": [{"code": "2330", "name": "台積電", "close": 2110.0, "change": 15.0}]},
-            )
+            ),
+            "pipatlas": _mk_out("pipatlas", {"events": []}),
         },
         ts=ts_afternoon,
         llm_daily_dir=llm_dir,
@@ -160,14 +165,17 @@ def test_incremental_domain_merge_preserves_other_domains(tmp_path: Path) -> Non
         focus_crypto_coins=["BTC"],
     )
 
-    assert manifest["domains_updated_this_run"] == ["equities_tw"]
+    assert "equities_tw" in manifest["domains_updated_this_run"]
     assert "binance_spot" in manifest["source_health"]
     assert "twse" in manifest["source_health"]
 
-    # 確認早上寫入的 BTC 數據仍完整保留，且台股數據已更新進總覽
+    # 確認早上寫入的 BTC 與 CBOE 數據仍完整保留，且台股數據已更新進總覽
     crypto_after = json.loads((llm_dir / "latest" / "crypto_onchain_daily.json").read_text(encoding="utf-8"))
     assert crypto_after["module_a_market_derivatives"]["coins"]["BTC"]["spot_price_usd"] == 47000.0
+    macro_after = json.loads((llm_dir / "latest" / "macro_us_fx_daily.json").read_text(encoding="utf-8"))
+    assert macro_after["cboe_options_sentiment"]["_SPX"]["current_price"] == 7000.0
 
     overview_md = (llm_dir / "latest" / "daily_overview.md").read_text(encoding="utf-8")
     assert "$47,000.00" in overview_md
+    assert "7000.0" in overview_md
     assert "2110.0" in overview_md

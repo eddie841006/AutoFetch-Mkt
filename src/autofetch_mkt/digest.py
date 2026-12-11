@@ -820,8 +820,10 @@ def _render_equities_tw_markdown(digest: dict[str, Any]) -> str:
 def _build_macro_us_fx_digest(
     outputs: dict[str, SourceOutput],
     ts: RunTimestamp,
+    existing: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """建構美股衍生品、總經與外匯精簡每日摘要。"""
+    """建構美股衍生品、總經與外匯精簡每日摘要（支援來源欄位級增量合併，避免共用 pipatlas 洗掉其他欄位）。"""
+    prev = existing or {}
     cboe = outputs.get("cboe")
     sec = outputs.get("sec_edgar")
     fx = outputs.get("frankfurter")
@@ -830,8 +832,8 @@ def _build_macro_us_fx_digest(
     duka = outputs.get("dukascopy")
     pip = outputs.get("pipatlas")
 
-    cboe_summary: dict[str, Any] = {}
     if cboe and isinstance(cboe.data, dict):
+        cboe_summary: dict[str, Any] = {}
         for sym, chain in (cboe.data.get("chains") or {}).items():
             if isinstance(chain, dict):
                 cboe_summary[sym] = {
@@ -840,9 +842,11 @@ def _build_macro_us_fx_digest(
                     "iv30": chain.get("iv30"),
                     "full_chain_stats": chain.get("full_chain_stats"),
                 }
+    else:
+        cboe_summary = prev.get("cboe_options_sentiment") or {}
 
-    wb_latest: dict[str, dict[str, Any]] = {}
     if wb and isinstance(wb.data, dict):
+        wb_latest: dict[str, dict[str, Any]] = {}
         for country, ind_map in (wb.data.get("series") or {}).items():
             wb_latest[country] = {
                 ind: {
@@ -852,6 +856,34 @@ def _build_macro_us_fx_digest(
                 for ind, info in (ind_map or {}).items()
                 if isinstance(info, dict)
             }
+    else:
+        wb_latest = prev.get("worldbank_latest") or {}
+
+    sec_filings = (
+        (sec.data or {}).get("companies", [])
+        if (sec and isinstance(sec.data, dict))
+        else (prev.get("sec_recent_filings") or [])
+    )
+    ecb_fx = (
+        fx.data
+        if (fx and isinstance(fx.data, dict))
+        else prev.get("ecb_fx_rates")
+    )
+    duka_summary = (
+        (duka.data or {}).get("hourly_tick_summaries")
+        if (duka and isinstance(duka.data, dict))
+        else prev.get("dukascopy_fx_latest_hour")
+    )
+    cot_reports = (
+        (cot.data or {}).get("reports")
+        if (cot and isinstance(cot.data, dict))
+        else prev.get("cftc_cot_latest")
+    )
+    upcoming_global = (
+        _extract_upcoming_events(pip, ts.utc_dt, hours_ahead=48, only_usd=False)
+        if (pip and pip.status != "failed")
+        else (prev.get("upcoming_global_macro_48h") or [])
+    )
 
     return {
         "schema_version": "1.1",
@@ -860,14 +892,12 @@ def _build_macro_us_fx_digest(
         "generated_at_utc": ts.utc_iso,
         "generated_at_taipei": ts.taipei_iso,
         "cboe_options_sentiment": cboe_summary,
-        "sec_recent_filings": (sec.data or {}).get("companies", []) if (sec and isinstance(sec.data, dict)) else [],
-        "ecb_fx_rates": fx.data if (fx and isinstance(fx.data, dict)) else None,
-        "dukascopy_fx_latest_hour": (
-            (duka.data or {}).get("hourly_tick_summaries") if (duka and isinstance(duka.data, dict)) else None
-        ),
-        "cftc_cot_latest": (cot.data or {}).get("reports") if (cot and isinstance(cot.data, dict)) else None,
+        "sec_recent_filings": sec_filings,
+        "ecb_fx_rates": ecb_fx,
+        "dukascopy_fx_latest_hour": duka_summary,
+        "cftc_cot_latest": cot_reports,
         "worldbank_latest": wb_latest,
-        "upcoming_global_macro_48h": _extract_upcoming_events(pip, ts.utc_dt, hours_ahead=48, only_usd=False),
+        "upcoming_global_macro_48h": upcoming_global,
     }
 
 
@@ -904,10 +934,14 @@ def _render_macro_us_fx_markdown(digest: dict[str, Any]) -> str:
         "",
     ]
     if spx:
+        call_oi = spx_stats.get("total_call_oi")
+        put_oi = spx_stats.get("total_put_oi")
+        call_s = f"{call_oi:,}" if call_oi is not None else "N/A"
+        put_s = f"{put_oi:,}" if put_oi is not None else "N/A"
         lines.append(
             f"- **S&P 500 (`_SPX`)**：現價 `{spx.get('current_price')}`｜IV30 `{spx.get('iv30')}`｜"
             f"Put/Call OI 比 `{spx_stats.get('put_call_oi_ratio')}`"
-            f"（Call OI `{spx_stats.get('total_call_oi'):,}` / Put OI `{spx_stats.get('total_put_oi'):,}`）"
+            f"（Call OI `{call_s}` / Put OI `{put_s}`）"
         )
     else:
         lines.append("- 本次未包含 CBOE 選擇權資料。")
@@ -1143,12 +1177,11 @@ def build_llm_daily_digests(
             outputs, ts
         )
 
+    existing_macro = _load_existing_json(day_dir, latest_dir, "macro_us_fx_daily.json")
     if has_macro:
-        macro_digest = _build_macro_us_fx_digest(outputs, ts)
+        macro_digest = _build_macro_us_fx_digest(outputs, ts, existing=existing_macro)
     else:
-        macro_digest = _load_existing_json(day_dir, latest_dir, "macro_us_fx_daily.json") or _build_macro_us_fx_digest(
-            outputs, ts
-        )
+        macro_digest = existing_macro or _build_macro_us_fx_digest(outputs, ts)
 
     crypto_md = _render_crypto_markdown(crypto_digest)
     tw_md = _render_equities_tw_markdown(tw_digest)
