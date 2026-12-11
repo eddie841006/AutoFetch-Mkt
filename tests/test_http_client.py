@@ -99,3 +99,18 @@ def test_default_and_custom_headers() -> None:
         )
 
     assert captured_ua == ["ball-crawler/1.0", "AutoFetchMkt/1.0 (dev@test.tw)"]
+
+
+def test_sanitize_no_proxy_with_bracketed_ipv6(monkeypatch: pytest.MonkeyPatch) -> None:
+    """驗證 NO_PROXY 含 [::1] 等中括號 IPv6 時，ResilientHttpClient 建立不會拋 InvalidURL。"""
+    import os
+
+    raw = "localhost,127.0.0.1,::1,[::1],198.19.0.1,[fd8b:4f84:7d32:99::1]"
+    monkeypatch.setenv("NO_PROXY", raw)
+    monkeypatch.setenv("no_proxy", raw)
+
+    with ResilientHttpClient() as client:
+        assert client is not None
+
+    assert os.environ["NO_PROXY"] == "localhost,127.0.0.1,::1,198.19.0.1"
+    assert os.environ["no_proxy"] == "localhost,127.0.0.1,::1,198.19.0.1"

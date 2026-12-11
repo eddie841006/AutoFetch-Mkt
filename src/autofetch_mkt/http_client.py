@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -10,6 +11,27 @@ from typing import Any
 from urllib.parse import urlparse
 
 import httpx
+
+
+def sanitize_no_proxy_env() -> None:
+    """清理 NO_PROXY / no_proxy 中帶中括號的 IPv6 項目（如 [::1]、[fd8b:...]）。
+
+    httpx 0.29 在建立 Client（trust_env=True）解析 NO_PROXY 時，會將 `[::1]` 誤判為
+    無效 port `':1]'` 而拋出 `httpx.InvalidURL`。此函式僅剔除以 `[` 開頭的中括號項目，
+    保留其餘直連規則（如 localhost、127.0.0.1、::1）與 HTTP_PROXY / HTTPS_PROXY 設定。
+    """
+    for key in ("NO_PROXY", "no_proxy"):
+        val = os.environ.get(key)
+        if not val:
+            continue
+        cleaned_parts = [
+            part.strip()
+            for part in val.split(",")
+            if part.strip() and not part.strip().startswith("[")
+        ]
+        cleaned = ",".join(cleaned_parts)
+        if cleaned != val:
+            os.environ[key] = cleaned
 
 
 class HttpFetchError(Exception):
@@ -68,6 +90,8 @@ class ResilientHttpClient:
         self._logger = logger or logging.getLogger("autofetch_mkt.http")
         self._last_request_at: dict[str, float] = {}
         self._owns_client = client is None
+        if client is None:
+            sanitize_no_proxy_env()
         self._client = client or httpx.Client(
             timeout=httpx.Timeout(self.timeout_sec),
             follow_redirects=True,
