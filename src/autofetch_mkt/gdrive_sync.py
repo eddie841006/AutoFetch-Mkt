@@ -40,16 +40,13 @@ class GDriveFolderConfig:
     @classmethod
     def from_env(cls) -> GDriveFolderConfig:
         return cls(
-            llm_latest_id=os.getenv("GDRIVE_LLM_LATEST_ID", DEFAULT_GDRIVE_FOLDERS["llm_latest"]),
-            llm_archive_id=os.getenv(
-                "GDRIVE_LLM_ARCHIVE_ID", DEFAULT_GDRIVE_FOLDERS["llm_archive"]
-            ),
-            briefs_latest_id=os.getenv(
-                "GDRIVE_BRIEFS_LATEST_ID", DEFAULT_GDRIVE_FOLDERS["briefs_latest"]
-            ),
-            briefs_archive_id=os.getenv(
-                "GDRIVE_BRIEFS_ARCHIVE_ID", DEFAULT_GDRIVE_FOLDERS["briefs_archive"]
-            ),
+            llm_latest_id=os.getenv("GDRIVE_LLM_LATEST_ID") or DEFAULT_GDRIVE_FOLDERS["llm_latest"],
+            llm_archive_id=os.getenv("GDRIVE_LLM_ARCHIVE_ID")
+            or DEFAULT_GDRIVE_FOLDERS["llm_archive"],
+            briefs_latest_id=os.getenv("GDRIVE_BRIEFS_LATEST_ID")
+            or DEFAULT_GDRIVE_FOLDERS["briefs_latest"],
+            briefs_archive_id=os.getenv("GDRIVE_BRIEFS_ARCHIVE_ID")
+            or DEFAULT_GDRIVE_FOLDERS["briefs_archive"],
         )
 
 
@@ -85,7 +82,7 @@ def mint_readonly_access_token(service_account_info: dict[str, Any]) -> str:
         from google.oauth2 import service_account
     except ImportError as exc:
         raise RuntimeError(
-            "缺少 google-auth 套件，請執行 `uv sync --extra gdrive` 或 `pip install google-auth`"
+            f"缺少 Google Drive 驗證依賴（{exc}），請執行 `uv sync --extra gdrive`"
         ) from exc
 
     creds = service_account.Credentials.from_service_account_info(
