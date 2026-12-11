@@ -29,10 +29,15 @@ python3 run_crawler.py
 python3 run_crawler.py --group equities_tw
 ```
 
-### 移交給 `ball` 的標準同步目錄規劃
+### 移交給 `ball` 的標準同步目錄規劃（與 Google Drive `AI_Daily_Financial_Analysis/` 1:1 鏡像）
 
-- **Raw Data（日後程式碼／回測用）**：將 `output/raw/YYYY-MM-DD_HHMM/` 同步至雲端 `/市場數據/raw/`
-- **LLM 每日精簡與儀表板層（Gemini 排程讀取用）**：將 `output/llm_daily/latest/`（及每日歸檔 `output/llm_daily/YYYY-MM-DD/`）同步至雲端 `/市場數據/llm_daily/`
+- **Raw Data（日後程式碼／回測用）**：本機 `output/raw/YYYY-MM-DD_HHMM/` → 雲端 `AI_Daily_Financial_Analysis/01_muse_data/raw/`
+- **LLM 每日精簡層（Gemini 排程讀取用）**：
+  - 本機 `output/llm_daily/latest/` → 雲端 `AI_Daily_Financial_Analysis/01_muse_data/llm_daily/latest/`
+  - 本機 `output/llm_daily/archive/YYYY-MM-DD/` → 雲端 `AI_Daily_Financial_Analysis/01_muse_data/llm_daily/archive/YYYY-MM-DD/`
+- **Gemini 簡報輸出區**：`AI_Daily_Financial_Analysis/02_gemini_briefs/latest/` 與 `archive/YYYY-MM-DD/`
+- **規格書與排程 Prompt**：`AI_Daily_Financial_Analysis/03_specs_and_prompts/`
+- **未來儀表板整合區**：`AI_Daily_Financial_Analysis/04_dashboard_exports/`
 
 ---
 

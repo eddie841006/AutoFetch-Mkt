@@ -14,7 +14,7 @@
 請嚴格依序執行以下步驟：
 
 1. 【讀取 Muse 跨市場精簡數據層（嚴禁讀取 raw/ 大檔）】
-   前往 Google 雲端硬碟中 Muse 同步的每日精簡數據資料夾（`<請填入你的雲端路徑，例如：AI_Daily_Intel/market_data/llm_daily/latest/>`）：
+   前往 Google 雲端硬碟中 Muse 同步的每日精簡數據資料夾（`AI_Daily_Financial_Analysis/01_muse_data/llm_daily/latest/`）：
    - 先讀取 `manifest.json`，確認各領域（`crypto_onchain`、`macro_us_fx`、`equities_tw`）的更新時間與來源健康度；若任一領域超過 24 小時未更新（週末／休市除外），請於報告開頭醒目標註。
    - 依序讀取：
      1. `daily_overview.md`（全市場核心指標一覽）

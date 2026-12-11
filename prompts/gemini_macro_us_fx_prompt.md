@@ -13,7 +13,7 @@
 請嚴格依序執行以下步驟：
 
 1. 【優先讀取 Muse 精簡數據層（嚴禁讀取 raw/ 大檔）】
-   前往 Google 雲端硬碟中 Muse 同步的每日精簡數據資料夾（`<請填入你的雲端路徑，例如：AI_Daily_Intel/market_data/llm_daily/latest/>`）：
+   前往 Google 雲端硬碟中 Muse 同步的每日精簡數據資料夾（`AI_Daily_Financial_Analysis/01_muse_data/llm_daily/latest/`）：
    - 先讀取 `manifest.json` 確認 `generated_at_taipei` 與 `cboe`、`sec_edgar`、`frankfurter`、`cftc_cot`、`pipatlas`、`farside_etf` 的來源狀態。
    - 主讀 `macro_us_fx_daily.md`（約 2 KB）與 `macro_us_fx_daily.json`（核對完整 CBOE SPX 全鏈 Call/Put OI、IV30、CFTC COT 歷史對照、SEC 7 家追蹤龍頭最新申報、ECB 匯率交叉換算與未來 48h 全球高／中衝擊總經日曆）。
    - **數據錨定原則**：凡是 Muse 精簡檔已提供且非 null 的量化數據（CBOE `_SPX` 現價／IV30／Put-Call OI 比、ECB 匯率與 USD/JPY、USD/CNY、CFTC COT 投機淨部位、SEC 最新申報表單與日期、PipAtlas 未來 48h 總經事件），一律直接採用並標註 `[Muse/<來源>, YYYY-MM-DD HH:MM]`。

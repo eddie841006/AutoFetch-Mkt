@@ -22,7 +22,7 @@
    開啟我的 Google 雲端硬碟「AI_Daily_Intel/onchain_gemini_scheduler」資料夾（`<請填入你的規格書 Google Drive 資料夾連結>`），讀取最新的規格書文件（目前為「區塊鏈與加密市場每日情報收集規格書 (v2.0)」，若已更名則讀取「ONCHAIN_GEMINI_SPEC」相關檔案）。以該檔案內當下最新的監控標的清單、優先查證來源白名單、模組 A 至 D 工項、多空結構交叉研判矩陣、防幻覺鐵則與報告結構為最高準則。
 
 2. 【優先讀取 Muse 每日精簡數據層（嚴禁讀取 raw/ 大檔）】
-   前往 Google 雲端硬碟中 Muse 同步的每日精簡數據資料夾（`<請填入你的雲端路徑，例如：AI_Daily_Intel/market_data/llm_daily/latest/>`）：
+   前往 Google 雲端硬碟中 Muse 同步的每日精簡數據資料夾（`AI_Daily_Financial_Analysis/01_muse_data/llm_daily/latest/`）：
    - 先讀取 `manifest.json`，確認 `generated_at_taipei` 是否為今日（若超過 24 小時，須於報告開頭醒目標註「⚠️ Muse 數據延遲，最後更新時間：YYYY-MM-DD HH:MM」）。
    - 讀取 `crypto_onchain_daily.md`（主讀，約 4.5 KB）與 `crypto_onchain_daily.json`（核對細節）。如需補充美股選擇權或匯率風險背景，可選讀同目錄下的 `macro_us_fx_daily.md`。
    - **數據錨定原則**：凡是 Muse 精簡檔已提供且非 null 的量化指標——包括五大幣種（BTC/ETH/SOL/ADA/DOGE）現貨價與 24h 漲跌、OI 加權 8h 資金費率、全網 OI 與 24h OI 變動、24h 多空爆倉、OKX 多空比、Deribit 選擇權 PCR、**Farside 美國 BTC/ETH 現貨 ETF 每日發行商明細**、恐懼貪婪指數、全網市值與 BTC.D、穩定幣總市值與 USDT/USDC/USDe/DAI 脫錨 bps、五大公鏈 24h/7d TVL 與協議費用 Top 8、BTC/ETH 鏈上指標、未來 48h 美國總經事件——一律直接採用並標註 `[Muse/<來源>, YYYY-MM-DD HH:MM]`，不需用網頁重複搜尋覆寫。

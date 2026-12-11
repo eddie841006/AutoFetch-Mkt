@@ -13,7 +13,7 @@
 請嚴格依序執行以下步驟：
 
 1. 【優先讀取 Muse 精簡數據層（嚴禁讀取 raw/ 大檔）】
-   前往 Google 雲端硬碟中 Muse 同步的每日精簡數據資料夾（`<請填入你的雲端路徑，例如：AI_Daily_Intel/market_data/llm_daily/latest/>`）：
+   前往 Google 雲端硬碟中 Muse 同步的每日精簡數據資料夾（`AI_Daily_Financial_Analysis/01_muse_data/llm_daily/latest/`）：
    - 先讀取 `manifest.json` 確認 `generated_at_taipei` 與 `twse`、`finmind` 的來源狀態。
    - 主讀 `equities_tw_daily.md`（約 2 KB）與 `equities_tw_daily.json`（核對 TWSE 9 檔追蹤標的 `2330, 2317, 2454, 2308, 2881, 2882, 0050, 0056, 00878` 收盤、漲跌、成交張數、PE/PB/殖利率，以及 FinMind 外資、投信、自營商最新買賣超張數）。
    - 選讀同目錄下的 `macro_us_fx_daily.md`（參考隔夜美股 SPX 選擇權情緒與匯率背景）。

@@ -98,18 +98,18 @@ def _find_previous_crypto_digest(
     current_date_str: str,
 ) -> tuple[str | None, dict[str, Any] | None]:
     """尋找最近一份前一日（不同於今日）的 crypto_onchain_daily.json 用於計算 24h 變動率。"""
-    if not llm_daily_base.exists():
-        return None, None
-    date_dirs = sorted(
-        (
+    archive_dir = llm_daily_base / "archive"
+    search_roots = [archive_dir, llm_daily_base]
+    candidates: list[Path] = []
+    for root in search_roots:
+        if not root.exists():
+            continue
+        candidates.extend(
             d
-            for d in llm_daily_base.iterdir()
+            for d in root.iterdir()
             if d.is_dir() and _DATE_DIR_RE.match(d.name) and d.name < current_date_str
-        ),
-        key=lambda d: d.name,
-        reverse=True,
-    )
-    for d in date_dirs:
+        )
+    for d in sorted(candidates, key=lambda p: p.name, reverse=True):
         candidate = d / "crypto_onchain_daily.json"
         if candidate.exists():
             try:
@@ -1095,24 +1095,27 @@ def _cleanup_expired_digest_dirs(
     now_taipei: datetime,
     logger: logging.Logger | None = None,
 ) -> None:
-    if retention_days <= 0 or not llm_daily_base.exists():
+    if retention_days <= 0:
         return
     cutoff = (now_taipei - timedelta(days=retention_days)).date()
-    for entry in llm_daily_base.iterdir():
-        if not entry.is_dir() or not _DATE_DIR_RE.match(entry.name):
+    for root in (llm_daily_base / "archive", llm_daily_base):
+        if not root.exists():
             continue
-        try:
-            d = datetime.strptime(entry.name, "%Y-%m-%d").date()
-        except ValueError:
-            continue
-        if d < cutoff:
+        for entry in root.iterdir():
+            if not entry.is_dir() or not _DATE_DIR_RE.match(entry.name):
+                continue
             try:
-                shutil.rmtree(entry)
-                if logger:
-                    logger.info("已清理過期 LLM 精簡目錄：%s", entry)
-            except OSError as exc:
-                if logger:
-                    logger.warning("清理過期 LLM 精簡目錄失敗（%s）：%s", entry, exc)
+                d = datetime.strptime(entry.name, "%Y-%m-%d").date()
+            except ValueError:
+                continue
+            if d < cutoff:
+                try:
+                    shutil.rmtree(entry)
+                    if logger:
+                        logger.info("已清理過期 LLM 精簡目錄：%s", entry)
+                except OSError as exc:
+                    if logger:
+                        logger.warning("清理過期 LLM 精簡目錄失敗（%s）：%s", entry, exc)
 
 
 _CRYPTO_CORE_SOURCES = {
@@ -1162,7 +1165,7 @@ def build_llm_daily_digests(
     """建構全領域每日 LLM 精簡與儀表板檔（.md + .json），支援分組執行時的增量合併保留。"""
     base_dir = Path(llm_daily_dir)
     date_str = ts.taipei_dt.strftime("%Y-%m-%d")
-    day_dir = base_dir / date_str
+    day_dir = base_dir / "archive" / date_str
     latest_dir = base_dir / "latest"
     day_dir.mkdir(parents=True, exist_ok=True)
     latest_dir.mkdir(parents=True, exist_ok=True)
