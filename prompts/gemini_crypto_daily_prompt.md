@@ -1,4 +1,7 @@
-# Gemini 每日排程 Prompt（儀表板整合版 v2：Muse 精簡 MD 數據層 + 定向網頁補強）
+# Gemini 每日排程 Prompt：區塊鏈與衍生品（`domain: crypto_onchain`）
+
+- **對應 Muse 爬蟲指令**：`python3 run_crawler.py --group crypto_onchain`（涵蓋全部 17 個區塊鏈、衍生品、DeFi、鏈上與美國現貨 ETF 來源）
+- **建議排程時間**：每日 08:00（台北時間，Muse 07:30 爬取完成後）
 
 > **適用架構**：
 > 1. **Muse 每日排程**執行 `AutoFetch-Mkt`，產出雙層資料：

@@ -59,17 +59,16 @@ cp .env.example .env
 # 編輯 .env，將 SEC_EDGAR_USER_AGENT 改成你的真實聯絡信箱；若有 CoinGecko Demo Key / FinMind Token 也可一併填入
 ```
 
-### 2. 常用執行指令範例
+### 2. 常用執行指令範例（完整排程與 Gemini Prompt 見 [prompts/README.md](prompts/README.md)）
 
 ```bash
-# 執行全部 14 個來源（預設）
+# 執行全部 25 個預設免 Key 來源（產出跨市場總覽與全領域 .md/.json）
 python3 run_crawler.py
 
-# 若要依高低頻分開排程：
-python3 run_crawler.py --group crypto_fast    # 每小時：Binance / CoinGecko / Hyperliquid / OKX / CoinBoss
-python3 run_crawler.py --group defi_hourly    # 每小時：DefiLlama / DexScreener / GeckoTerminal
-python3 run_crawler.py --group tw_daily       # 每日盤後：TWSE / FinMind
-python3 run_crawler.py --group macro_daily    # 每日一次：Frankfurter / World Bank / SEC EDGAR / CBOE
+# 依四大儀表板領域分時排程（支援增量合併，不覆蓋其他領域）：
+python3 run_crawler.py --group crypto_onchain  # 區塊鏈與衍生品（17 個來源，含 Farside ETF）
+python3 run_crawler.py --group macro_us_fx     # 美股衍生品、總經與匯率（8 個來源）
+python3 run_crawler.py --group equities_tw     # 台灣股市與三大法人（TWSE + FinMind）
 
 # 僅補跑特定來源並檢視詳細日誌：
 python3 run_crawler.py --sources binance_spot,okx,twse --verbose

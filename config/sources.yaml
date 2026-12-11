@@ -20,7 +20,7 @@ global:
 sources:
   binance_spot:
     enabled: true
-    groups: ["all", "crypto_fast"]
+    groups: ["all", "crypto_fast", "crypto_onchain"]
     params:
       base_url: "https://data-api.binance.vision"
       symbols: ["BTCUSDT", "ETHUSDT", "SOLUSDT", "ADAUSDT", "DOGEUSDT", "BNBUSDT", "XRPUSDT", "SUIUSDT", "AVAXUSDT"]
@@ -33,7 +33,7 @@ sources:
 
   coingecko:
     enabled: true
-    groups: ["all", "crypto_fast"]
+    groups: ["all", "crypto_fast", "crypto_onchain"]
     params:
       base_url: "https://api.coingecko.com/api/v3"
       coin_ids: ["bitcoin", "ethereum", "solana", "cardano", "dogecoin", "binancecoin", "ripple", "sui", "avalanche-2"]
@@ -44,7 +44,7 @@ sources:
 
   hyperliquid:
     enabled: true
-    groups: ["all", "crypto_fast"]
+    groups: ["all", "crypto_fast", "crypto_onchain"]
     params:
       base_url: "https://api.hyperliquid.xyz/info"
       coins: ["BTC", "ETH", "SOL", "ADA", "DOGE", "SUI", "AVAX", "XRP"]
@@ -57,7 +57,7 @@ sources:
 
   okx:
     enabled: true
-    groups: ["all", "crypto_fast"]
+    groups: ["all", "crypto_fast", "crypto_onchain"]
     params:
       base_url: "https://www.okx.com"
       inst_ids: ["BTC-USDT-SWAP", "ETH-USDT-SWAP", "SOL-USDT-SWAP", "ADA-USDT-SWAP", "DOGE-USDT-SWAP"]
@@ -70,7 +70,7 @@ sources:
 
   coinboss:
     enabled: true
-    groups: ["all", "crypto_fast"]
+    groups: ["all", "crypto_fast", "crypto_onchain"]
     params:
       base_url: "https://www.coinboss.com"
       coins: ["BTC", "ETH", "SOL", "ADA", "DOGE"]
@@ -80,7 +80,7 @@ sources:
 
   defillama:
     enabled: true
-    groups: ["all", "defi_hourly"]
+    groups: ["all", "defi_hourly", "crypto_onchain"]
     params:
       # 避開 9.8MB /protocols 全表，改用輕量端點與精簡 Top N 欄位
       chains_url: "https://api.llama.fi/v2/chains"
@@ -98,7 +98,7 @@ sources:
 
   dexscreener:
     enabled: true
-    groups: ["all", "defi_hourly"]
+    groups: ["all", "defi_hourly", "crypto_onchain"]
     params:
       base_url: "https://api.dexscreener.com"
       queries: ["SOL", "ETH", "WBTC"]
@@ -108,7 +108,7 @@ sources:
 
   geckoterminal:
     enabled: true
-    groups: ["all", "defi_hourly"]
+    groups: ["all", "defi_hourly", "crypto_onchain"]
     params:
       base_url: "https://api.geckoterminal.com/api/v2"
       networks: ["solana", "eth", "arbitrum", "base"]
@@ -121,7 +121,7 @@ sources:
 
   twse:
     enabled: true
-    groups: ["all", "tw_daily"]
+    groups: ["all", "tw_daily", "equities_tw"]
     params:
       stock_day_all_url: "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL"
       bwibbu_all_url: "https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL"
@@ -131,7 +131,7 @@ sources:
 
   finmind:
     enabled: true
-    groups: ["all", "tw_daily"]
+    groups: ["all", "tw_daily", "equities_tw"]
     params:
       base_url: "https://api.finmindtrade.com/api/v4/data"
       watchlist: ["2330", "2317", "2454", "0050"]
@@ -141,7 +141,7 @@ sources:
 
   frankfurter:
     enabled: true
-    groups: ["all", "macro_daily"]
+    groups: ["all", "macro_daily", "macro_us_fx"]
     params:
       # 必須使用 api.frankfurter.dev 與 base=EUR（舊版 .app 及 base=USD 會回 404）
       base_url: "https://api.frankfurter.dev/v1/latest"
@@ -151,7 +151,7 @@ sources:
 
   worldbank:
     enabled: true
-    groups: ["all", "macro_daily"]
+    groups: ["all", "macro_daily", "macro_us_fx"]
     params:
       base_url: "https://api.worldbank.org/v2"
       countries: ["USA", "JPN", "CHN"]
@@ -164,7 +164,7 @@ sources:
 
   sec_edgar:
     enabled: true
-    groups: ["all", "macro_daily"]
+    groups: ["all", "macro_daily", "macro_us_fx"]
     params:
       tickers_url: "https://www.sec.gov/files/company_tickers.json"
       submissions_base_url: "https://data.sec.gov/submissions"
@@ -176,7 +176,7 @@ sources:
 
   cboe:
     enabled: true
-    groups: ["all", "macro_daily"]
+    groups: ["all", "macro_daily", "macro_us_fx"]
     params:
       base_url: "https://cdn.cboe.com/api/global/delayed_quotes/options"
       symbols: ["_SPX"]
@@ -195,7 +195,7 @@ sources:
 
   bybit:
     enabled: true
-    groups: ["all", "crypto_fast", "sec4_keyless"]
+    groups: ["all", "crypto_fast", "crypto_onchain", "sec4_keyless"]
     params:
       base_url: "https://api.bybit.com"
       category: "linear"
@@ -207,7 +207,7 @@ sources:
 
   kraken:
     enabled: true
-    groups: ["all", "crypto_fast", "sec4_keyless"]
+    groups: ["all", "crypto_fast", "crypto_onchain", "sec4_keyless"]
     params:
       base_url: "https://api.kraken.com"
       pairs: ["XBTUSD", "ETHUSD", "SOLUSD"]
@@ -218,7 +218,7 @@ sources:
 
   deribit:
     enabled: true
-    groups: ["all", "crypto_fast", "sec4_keyless"]
+    groups: ["all", "crypto_fast", "crypto_onchain", "sec4_keyless"]
     params:
       base_url: "https://www.deribit.com/api/v2/public"
       currencies: ["BTC", "ETH"]
@@ -227,7 +227,7 @@ sources:
 
   coinpaprika:
     enabled: true
-    groups: ["all", "crypto_fast", "sec4_keyless"]
+    groups: ["all", "crypto_fast", "crypto_onchain", "sec4_keyless"]
     params:
       base_url: "https://api.coinpaprika.com/v1"
       coin_ids: ["btc-bitcoin", "eth-ethereum", "sol-solana", "bnb-binance-coin", "xrp-xrp"]
@@ -235,14 +235,14 @@ sources:
 
   mempool:
     enabled: true
-    groups: ["all", "onchain_hourly", "sec4_keyless"]
+    groups: ["all", "onchain_hourly", "crypto_onchain", "sec4_keyless"]
     params:
       base_url: "https://mempool.space/api"
       min_interval_sec: 0.3
 
   blockscout:
     enabled: true
-    groups: ["all", "onchain_hourly", "sec4_keyless"]
+    groups: ["all", "onchain_hourly", "crypto_onchain", "sec4_keyless"]
     params:
       chains:
         ethereum: "https://eth.blockscout.com/api/v2/stats"
@@ -251,7 +251,7 @@ sources:
 
   cftc_cot:
     enabled: true
-    groups: ["all", "macro_daily", "sec4_keyless"]
+    groups: ["all", "macro_daily", "macro_us_fx", "sec4_keyless"]
     params:
       base_url: "https://publicreporting.cftc.gov/resource/6dca-aqww.json"
       market_keywords:
@@ -264,7 +264,7 @@ sources:
 
   dukascopy:
     enabled: true
-    groups: ["all", "macro_daily", "sec4_keyless"]
+    groups: ["all", "macro_daily", "macro_us_fx", "sec4_keyless"]
     params:
       base_url: "https://datafeed.dukascopy.com/datafeed"
       symbols: ["EURUSD", "USDJPY"]
@@ -273,7 +273,7 @@ sources:
 
   pipatlas:
     enabled: true
-    groups: ["all", "macro_daily", "sec4_keyless"]
+    groups: ["all", "macro_daily", "macro_us_fx", "crypto_onchain", "sec4_keyless"]
     params:
       base_url: "https://pipatlas.com/api/calendar"
       impacts: ["high", "medium"]
@@ -282,7 +282,7 @@ sources:
 
   fear_greed:
     enabled: true
-    groups: ["all", "crypto_fast", "sec4_keyless"]
+    groups: ["all", "crypto_fast", "crypto_onchain", "sec4_keyless"]
     params:
       base_url: "https://api.alternative.me/fng/"
       limit: 7
@@ -290,7 +290,7 @@ sources:
 
   farside_etf:
     enabled: true
-    groups: ["all", "crypto_fast", "macro_daily"]
+    groups: ["all", "crypto_fast", "crypto_onchain", "macro_daily", "macro_us_fx"]
     params:
       feeds:
         BTC: "https://farside.co.uk/btc/"

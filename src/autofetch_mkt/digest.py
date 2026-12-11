@@ -1066,6 +1066,40 @@ def _cleanup_expired_digest_dirs(
                     logger.warning("清理過期 LLM 精簡目錄失敗（%s）：%s", entry, exc)
 
 
+_CRYPTO_SOURCES = {
+    "binance_spot",
+    "coingecko",
+    "hyperliquid",
+    "okx",
+    "bybit",
+    "kraken",
+    "coinboss",
+    "deribit",
+    "coinpaprika",
+    "defillama",
+    "dexscreener",
+    "geckoterminal",
+    "mempool",
+    "blockscout",
+    "fear_greed",
+    "farside_etf",
+}
+_TW_SOURCES = {"twse", "finmind"}
+_MACRO_SOURCES = {"cboe", "sec_edgar", "frankfurter", "worldbank", "cftc_cot", "dukascopy", "pipatlas"}
+
+
+def _load_existing_json(day_dir: Path, latest_dir: Path, filename: str) -> dict[str, Any] | None:
+    """增量合併用：若本次排程未執行某領域，優先保留當日或 latest 已存在的精簡資料避免覆寫成空。"""
+    for folder in (day_dir, latest_dir):
+        candidate = folder / filename
+        if candidate.exists():
+            try:
+                return json.loads(candidate.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+    return None
+
+
 def build_llm_daily_digests(
     outputs: dict[str, SourceOutput],
     *,
@@ -1077,7 +1111,7 @@ def build_llm_daily_digests(
     retention_days: int = 30,
     logger: logging.Logger | None = None,
 ) -> dict[str, Any]:
-    """建構全領域每日 LLM 精簡與儀表板檔（.md + .json），同時歸檔於 YYYY-MM-DD/ 並同步至 latest/。"""
+    """建構全領域每日 LLM 精簡與儀表板檔（.md + .json），支援分組執行時的增量合併保留。"""
     base_dir = Path(llm_daily_dir)
     date_str = ts.taipei_dt.strftime("%Y-%m-%d")
     day_dir = base_dir / date_str
@@ -1086,18 +1120,39 @@ def build_llm_daily_digests(
     latest_dir.mkdir(parents=True, exist_ok=True)
 
     prev_date, prev_crypto = _find_previous_crypto_digest(base_dir, date_str)
+    ran_sources = set(outputs.keys())
 
-    crypto_digest = _build_crypto_onchain_digest(
-        outputs, ts, focus_crypto_coins, prev_date, prev_crypto
-    )
+    has_crypto = bool(ran_sources & _CRYPTO_SOURCES)
+    has_tw = bool(ran_sources & _TW_SOURCES)
+    has_macro = bool(ran_sources & _MACRO_SOURCES)
+
+    # 僅更新本次實際執行的領域，未執行的領域沿用既有最新快照（若完全無既有快照才建新空結構）
+    if has_crypto:
+        crypto_digest = _build_crypto_onchain_digest(
+            outputs, ts, focus_crypto_coins, prev_date, prev_crypto
+        )
+    else:
+        crypto_digest = _load_existing_json(day_dir, latest_dir, "crypto_onchain_daily.json") or _build_crypto_onchain_digest(
+            outputs, ts, focus_crypto_coins, prev_date, prev_crypto
+        )
+
+    if has_tw:
+        tw_digest = _build_equities_tw_digest(outputs, ts)
+    else:
+        tw_digest = _load_existing_json(day_dir, latest_dir, "equities_tw_daily.json") or _build_equities_tw_digest(
+            outputs, ts
+        )
+
+    if has_macro:
+        macro_digest = _build_macro_us_fx_digest(outputs, ts)
+    else:
+        macro_digest = _load_existing_json(day_dir, latest_dir, "macro_us_fx_daily.json") or _build_macro_us_fx_digest(
+            outputs, ts
+        )
+
     crypto_md = _render_crypto_markdown(crypto_digest)
-
-    tw_digest = _build_equities_tw_digest(outputs, ts)
     tw_md = _render_equities_tw_markdown(tw_digest)
-
-    macro_digest = _build_macro_us_fx_digest(outputs, ts)
     macro_md = _render_macro_us_fx_markdown(macro_digest)
-
     overview_md = _render_daily_overview_markdown(
         ts=ts,
         crypto_digest=crypto_digest,
@@ -1122,6 +1177,17 @@ def build_llm_daily_digests(
     _save_both("macro_us_fx_daily.json", json.dumps(macro_digest, ensure_ascii=False, indent=2))
     _save_both("macro_us_fx_daily.md", macro_md)
 
+    # 合併既有 source_health，確保分時排程後 manifest 仍保有全領域健康狀態
+    prev_manifest = _load_existing_json(day_dir, latest_dir, "manifest.json") or {}
+    merged_health: dict[str, Any] = dict(prev_manifest.get("source_health") or {})
+    for name, out in outputs.items():
+        merged_health[name] = {
+            "status": out.status,
+            "http_status": out.http_status,
+            "records": out.records,
+            "updated_at_taipei": ts.taipei_iso,
+        }
+
     digest_total_bytes = sum(written_files.values())
     compression_ratio = (
         round((1.0 - digest_total_bytes / raw_total_bytes) * 100.0, 1)
@@ -1144,6 +1210,15 @@ def build_llm_daily_digests(
         "llm_total_human": format_size(digest_total_bytes),
         "size_reduction_pct": compression_ratio,
         "comparison_baseline_date": prev_date,
+        "domains_updated_this_run": [
+            d
+            for d, flag in [
+                ("crypto_onchain", has_crypto),
+                ("equities_tw", has_tw),
+                ("macro_us_fx", has_macro),
+            ]
+            if flag
+        ],
         "overview_markdown": "daily_overview.md",
         "domains": {
             "crypto_onchain": {
@@ -1161,14 +1236,7 @@ def build_llm_daily_digests(
                 "markdown": "macro_us_fx_daily.md",
             },
         },
-        "source_health": {
-            name: {
-                "status": out.status,
-                "http_status": out.http_status,
-                "records": out.records,
-            }
-            for name, out in outputs.items()
-        },
+        "source_health": merged_health,
         "files": {k: {"bytes": v, "human": format_size(v)} for k, v in written_files.items()},
     }
     _save_both("manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2))
@@ -1182,10 +1250,10 @@ def build_llm_daily_digests(
 
     if logger:
         logger.info(
-            "已產出 LLM 每日精簡與儀表板層：%s（共 %d 檔，%s；較 Raw 縮減 %.1f%%）",
+            "已產出 LLM 每日精簡與儀表板層：%s（共 %d 檔，%s；本次更新領域：%s）",
             day_dir,
             len(written_files),
             format_size(sum(written_files.values())),
-            compression_ratio,
+            ",".join(manifest["domains_updated_this_run"]) or "none",
         )
     return manifest

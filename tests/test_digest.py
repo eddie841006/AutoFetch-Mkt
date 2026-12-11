@@ -122,3 +122,52 @@ def test_build_llm_daily_digests_with_24h_delta_and_markdown(tmp_path: Path) -> 
         md_text = (llm_dir / "latest" / md_name).read_text(encoding="utf-8")
         assert md_text.startswith("---\n"), f"{md_name} 缺少 YAML Frontmatter"
         assert "report_type:" in md_text
+
+
+def test_incremental_domain_merge_preserves_other_domains(tmp_path: Path) -> None:
+    """驗證分時排程先跑 crypto、後跑 equities_tw 時，crypto 資料不會被覆寫成空。"""
+    llm_dir = tmp_path / "llm_daily"
+    ts_morning = now_dual_tz(datetime(2026, 12, 11, 0, 0, 0, tzinfo=timezone.utc))
+    ts_afternoon = now_dual_tz(datetime(2026, 12, 11, 7, 30, 0, tzinfo=timezone.utc))
+
+    # 1. 早上僅執行 crypto 來源
+    build_llm_daily_digests(
+        {
+            "binance_spot": _mk_out(
+                "binance_spot",
+                {"tickers_24hr": [{"symbol": "BTCUSDT", "last_price": 47000.0, "price_change_pct": 1.5, "quote_volume": 1e9}]},
+            )
+        },
+        ts=ts_morning,
+        llm_daily_dir=llm_dir,
+        raw_dir=tmp_path / "raw" / "morning",
+        raw_total_bytes=100_000,
+        focus_crypto_coins=["BTC"],
+    )
+
+    # 2. 下午僅執行台股來源
+    manifest = build_llm_daily_digests(
+        {
+            "twse": _mk_out(
+                "twse",
+                {"market_date": "2026-12-11", "stocks": [{"code": "2330", "name": "台積電", "close": 2110.0, "change": 15.0}]},
+            )
+        },
+        ts=ts_afternoon,
+        llm_daily_dir=llm_dir,
+        raw_dir=tmp_path / "raw" / "afternoon",
+        raw_total_bytes=5_000,
+        focus_crypto_coins=["BTC"],
+    )
+
+    assert manifest["domains_updated_this_run"] == ["equities_tw"]
+    assert "binance_spot" in manifest["source_health"]
+    assert "twse" in manifest["source_health"]
+
+    # 確認早上寫入的 BTC 數據仍完整保留，且台股數據已更新進總覽
+    crypto_after = json.loads((llm_dir / "latest" / "crypto_onchain_daily.json").read_text(encoding="utf-8"))
+    assert crypto_after["module_a_market_derivatives"]["coins"]["BTC"]["spot_price_usd"] == 47000.0
+
+    overview_md = (llm_dir / "latest" / "daily_overview.md").read_text(encoding="utf-8")
+    assert "$47,000.00" in overview_md
+    assert "2110.0" in overview_md
