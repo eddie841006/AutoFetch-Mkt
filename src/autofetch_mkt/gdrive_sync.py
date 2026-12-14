@@ -139,16 +139,16 @@ class GoogleDriveReadonlyClient:
         return items
 
     def download_file_bytes(self, file_id: str, mime_type: str) -> bytes:
-        """下載一般檔案，或將 Google Docs 匯出為 Markdown / 純文字。"""
+        """下載一般檔案，或將 Google Docs 匯出為純文字（避免 Markdown 匯出跳脫 YAML Frontmatter 底線）。"""
         if mime_type == GOOGLE_DOC_MIME:
             resp = self._client.get(
                 f"/files/{file_id}/export",
-                params={"mimeType": "text/markdown"},
+                params={"mimeType": "text/plain"},
             )
             if resp.status_code >= 400:
                 resp = self._client.get(
                     f"/files/{file_id}/export",
-                    params={"mimeType": "text/plain"},
+                    params={"mimeType": "text/markdown"},
                 )
             resp.raise_for_status()
             return resp.content

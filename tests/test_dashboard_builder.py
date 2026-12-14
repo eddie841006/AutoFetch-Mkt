@@ -220,7 +220,7 @@ def test_sync_from_gdrive_downloads_latest_and_archive(tmp_path: Path) -> None:
     )
     respx.get(
         f"{DRIVE_API_BASE}/files/id_doc/export",
-        params={"mimeType": "text/markdown"},
+        params={"mimeType": "text/plain"},
     ).mock(return_value=httpx.Response(200, content=b"# Exported Brief"))
 
     summary = sync_from_gdrive(tmp_path, folder_config=cfg, access_token="fake-token")

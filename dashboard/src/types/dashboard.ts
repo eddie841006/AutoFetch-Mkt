@@ -163,6 +163,8 @@ export interface EtfAssetFlow {
   sum_last_5_sessions_m?: number | null;
   cumulative_total_m?: number | null;
   recent_sessions?: EtfSession[];
+  source?: string;
+  data_provider?: string;
 }
 
 export interface MacroEvent {
@@ -218,8 +220,10 @@ export interface CryptoDomainData {
       }>;
     };
     us_spot_etf_flows?: {
-      BTC?: EtfAssetFlow;
-      ETH?: EtfAssetFlow;
+      status?: string;
+      source?: string;
+      BTC?: EtfAssetFlow | null;
+      ETH?: EtfAssetFlow | null;
     };
   };
   module_c_onchain_defi?: {

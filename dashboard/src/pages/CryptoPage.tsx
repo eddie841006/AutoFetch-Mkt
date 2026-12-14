@@ -36,7 +36,15 @@ export const CryptoPage: React.FC<CryptoPageProps> = ({ bundle, darkMode }) => {
   const fng = modB?.fear_and_greed;
   const stablecoins = modB?.stablecoins;
   const etfFlows = modB?.us_spot_etf_flows;
-  const activeEtf = etfFlows?.[etfAsset];
+  const activeEtf = etfFlows?.[etfAsset] ?? null;
+  const activeEtfSessions = activeEtf?.recent_sessions ?? [];
+  const etfSourceLabel =
+    activeEtf?.data_provider ||
+    (activeEtf?.source === "tftc_open_json"
+      ? "TFTC / SoSoValue"
+      : etfFlows?.source === "farside_etf"
+      ? "Farside"
+      : "ETF 公開來源");
 
   const axisColor = darkMode ? "#94a3b8" : "#475569";
   const gridLine = darkMode ? "#1e293b" : "#e2e8f0";
@@ -367,7 +375,7 @@ export const CryptoPage: React.FC<CryptoPageProps> = ({ bundle, darkMode }) => {
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-                美國現貨 ETF 每日資金流（Farside）
+                美國現貨 ETF 每日資金流（{etfSourceLabel}）
               </h3>
               <p className="font-num text-xs text-slate-500 dark:text-slate-400">
                 近 5 日累計{" "}
@@ -378,24 +386,51 @@ export const CryptoPage: React.FC<CryptoPageProps> = ({ bundle, darkMode }) => {
               </p>
             </div>
             <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 p-0.5 bg-slate-50 dark:bg-slate-900">
-              {(["BTC", "ETH"] as const).map((sym) => (
-                <button
-                  key={sym}
-                  type="button"
-                  onClick={() => setEtfAsset(sym)}
-                  className={`rounded-md px-3 py-1 text-xs font-bold transition-colors cursor-pointer ${
-                    etfAsset === sym
-                      ? "bg-sky-500 text-white"
-                      : "text-slate-600 dark:text-slate-400"
-                  }`}
-                >
-                  {sym} ETF
-                </button>
-              ))}
+              {(["BTC", "ETH"] as const).map((sym) => {
+                const hasData = (etfFlows?.[sym]?.recent_sessions?.length ?? 0) > 0;
+                return (
+                  <button
+                    key={sym}
+                    type="button"
+                    onClick={() => setEtfAsset(sym)}
+                    className={`rounded-md px-3 py-1 text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
+                      etfAsset === sym
+                        ? "bg-sky-500 text-white"
+                        : "text-slate-600 dark:text-slate-400"
+                    }`}
+                  >
+                    <span>{sym} ETF</span>
+                    {!hasData && (
+                      <span
+                        className={`text-[10px] font-normal ${
+                          etfAsset === sym ? "text-sky-100" : "text-slate-400"
+                        }`}
+                      >
+                        無
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          <EChartBox option={etfChartOption} height={240} />
+          {activeEtfSessions.length > 0 ? (
+            <EChartBox option={etfChartOption} height={240} />
+          ) : (
+            <div className="h-[240px] flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40 px-6 text-center">
+              <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+                本日尚無 {etfAsset} 現貨 ETF 資金流數據
+              </p>
+              <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400 max-w-md leading-relaxed">
+                {etfFlows?.status === "needs_web_search"
+                  ? "當日排程來源（Farside）未能取得 ETF 表格資料，請切換至最新日期檢視或參考下方簡報。"
+                  : etfAsset === "ETH" && (etfFlows?.BTC?.recent_sessions?.length ?? 0) > 0
+                  ? "本日爬蟲使用 BTC 專用備援來源（SoSoValue / TFTC），未包含 ETH 現貨 ETF 數據。"
+                  : "本日此幣種尚無可用之 ETF 交易日序列。"}
+              </p>
+            </div>
+          )}
 
           {/* Latest Session Issuer Breakdown */}
           {activeEtf?.latest && (
