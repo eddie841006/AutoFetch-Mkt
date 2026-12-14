@@ -148,12 +148,81 @@ def parse_farside_etf_html(html_text: str, *, recent_days: int = 7) -> dict[str,
         "sum_last_5_sessions_m": sum_5d,
         "cumulative_total_m": cumulative_total_m,
         "recent_sessions": recent,
+        "source": "farside_etf",
+    }
+
+
+def parse_tftc_btc_etf_json(payload: dict[str, Any], *, recent_days: int = 7) -> dict[str, Any]:
+    """解析 TFTC / SoSoValue 公開 BTC 現貨 ETF JSON 為與 Farside 相容之結構（單位：US$M）。"""
+    days = payload.get("days")
+    if not isinstance(days, list) or not days:
+        return {"issuers": [], "recent_sessions": [], "latest": None, "cumulative_total_m": None}
+
+    cumulative_usd = 0.0
+    daily_rows: list[dict[str, Any]] = []
+    issuers_seen: list[str] = []
+
+    for row in days:
+        if not isinstance(row, dict):
+            continue
+        iso_date = str(row.get("date") or "").strip()
+        if not iso_date:
+            continue
+        net_usd = row.get("netFlowUsd")
+        total_m = round(float(net_usd) / 1_000_000.0, 4) if isinstance(net_usd, (int, float)) else None
+        if isinstance(net_usd, (int, float)):
+            cumulative_usd += float(net_usd)
+
+        per_etf = row.get("perEtfUsd")
+        by_issuer: dict[str, float | None] = {}
+        pending_issuers: list[str] = []
+        if isinstance(per_etf, dict):
+            for ticker, val in per_etf.items():
+                t = str(ticker).strip()
+                if t and t not in issuers_seen:
+                    issuers_seen.append(t)
+                if isinstance(val, (int, float)):
+                    by_issuer[t] = round(float(val) / 1_000_000.0, 4)
+                else:
+                    by_issuer[t] = None
+                    pending_issuers.append(t)
+
+        daily_rows.append(
+            {
+                "date": iso_date,
+                "total_net_flow_m": total_m,
+                "by_issuer_m": by_issuer,
+                "pending_issuers": pending_issuers,
+            }
+        )
+
+    recent = daily_rows[-recent_days:] if recent_days > 0 else daily_rows
+    latest = recent[-1] if recent else None
+    sum_5d = (
+        round(
+            sum(r["total_net_flow_m"] for r in daily_rows[-5:] if r["total_net_flow_m"] is not None),
+            2,
+        )
+        if daily_rows
+        else None
+    )
+    provider_credit = (payload.get("dataProvider") or {}).get("credit") or "Data provided by SoSoValue"
+    return {
+        "unit": "USD_millions",
+        "issuers": issuers_seen,
+        "latest": latest,
+        "sum_last_5_sessions_m": sum_5d,
+        "cumulative_total_m": round(cumulative_usd / 1_000_000.0, 4),
+        "recent_sessions": recent,
+        "source": "tftc_open_json",
+        "data_provider": provider_credit,
     }
 
 
 class FarsideEtfSource(BaseSource):
     name = "farside_etf"
     default_endpoint = "https://farside.co.uk/btc/"
+    tftc_btc_fallback_url = "https://tftc.io/bitcoin-etf-flows/data.json"
 
     def fetch(self, client: ResilientHttpClient, ctx: RunContext) -> SourceResult:
         feeds: dict[str, str] = dict(
@@ -188,6 +257,7 @@ class FarsideEtfSource(BaseSource):
 
         items = list(feeds.items())
         for idx, (asset, url) in enumerate(items):
+            asset_upper = asset.upper()
             try:
                 resp = client.get_text(
                     url,
@@ -198,12 +268,35 @@ class FarsideEtfSource(BaseSource):
                 endpoints_called.append(resp.url)
                 last_status = resp.status_code
                 parsed = parse_farside_etf_html(resp.data, recent_days=recent_days)
-                etf_flows[asset.upper()] = parsed
-                total_records += len(parsed.get("recent_sessions", []))
+                if parsed.get("recent_sessions"):
+                    etf_flows[asset_upper] = parsed
+                    total_records += len(parsed["recent_sessions"])
+                    continue
+                raise HttpFetchError(f"farside_etf({asset_upper}) HTML 未解析出有效交易日", url=url)
             except HttpFetchError as exc:
+                # BTC 若遭 Farside 擋下，自動回退至 TFTC / SoSoValue 公開 JSON
+                if asset_upper == "BTC":
+                    try:
+                        fb_resp = client.get_json(
+                            self.tftc_btc_fallback_url,
+                            headers={"User-Agent": browser_ua, "Accept": "application/json"},
+                            min_interval_sec=min_interval,
+                            throttle_key="tftc_etf",
+                        )
+                        endpoints_called.append(fb_resp.url)
+                        last_status = fb_resp.status_code
+                        fb_parsed = parse_tftc_btc_etf_json(fb_resp.data, recent_days=recent_days)
+                        if fb_parsed.get("recent_sessions"):
+                            etf_flows["BTC"] = fb_parsed
+                            total_records += len(fb_parsed["recent_sessions"])
+                            warnings.append(f"farside_etf(BTC) 失敗改用 tftc_open_json：{exc}")
+                            continue
+                    except HttpFetchError as fb_exc:
+                        warnings.append(f"tftc_btc_fallback 失敗：{fb_exc}")
+
                 if not etf_flows and idx == len(items) - 1:
                     raise
-                warnings.append(f"farside_etf({asset}) 失敗：{exc}")
+                warnings.append(f"farside_etf({asset_upper}) 失敗：{exc}")
 
         first_url = items[0][1] if items else self.default_endpoint
         return SourceResult(

@@ -16,7 +16,10 @@ SRC_DIR = PROJECT_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from autofetch_mkt.dashboard_builder import build_dashboard_data  # noqa: E402
+from autofetch_mkt.dashboard_builder import (  # noqa: E402
+    backfill_missing_etf_flows,
+    build_dashboard_data,
+)
 from autofetch_mkt.gdrive_sync import sync_from_gdrive  # noqa: E402
 
 
@@ -76,6 +79,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="清空現有 dates/ 目錄後重新建置",
     )
     parser.add_argument(
+        "--backfill-etf",
+        action="store_true",
+        help="若最新日期缺少 BTC/ETH 現貨 ETF 數據，自動透過 Farside/TFTC 公開端點補齊（失敗時優雅略過）",
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         help="以 JSON 格式輸出執行結果",
@@ -122,13 +130,20 @@ def main(argv: list[str] | None = None) -> int:
     if gdrive_summary is not None:
         result["gdrive_sync"] = gdrive_summary
 
+    if args.backfill_etf:
+        result["etf_backfill"] = backfill_missing_etf_flows(out_dir)
+
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
         built_cnt = len(result["built_dates"])
+        etf_note = ""
+        if "etf_backfill" in result:
+            bf = result["etf_backfill"]
+            etf_note = f"；ETF 補齊：{bf.get('status')} ({','.join(bf.get('filled', [])) or '無'})"
         print(
             f"儀表板資料同步完成：本次建置 {built_cnt} 天，共收錄 {result['total_dates']} 天，"
-            f"最新日期 {result['latest_date']}，輸出於 {result['out_dir']}"
+            f"最新日期 {result['latest_date']}，輸出於 {result['out_dir']}{etf_note}"
         )
     return 0
 

@@ -9,10 +9,12 @@ import httpx
 import respx
 
 from autofetch_mkt.dashboard_builder import (
+    backfill_missing_etf_flows,
     build_dashboard_data,
     discover_available_dates,
     parse_markdown_with_frontmatter,
 )
+from autofetch_mkt.sources.farside_etf import parse_tftc_btc_etf_json
 from autofetch_mkt.gdrive_sync import (
     DRIVE_API_BASE,
     GOOGLE_DOC_MIME,
@@ -231,3 +233,61 @@ def test_sync_from_gdrive_downloads_latest_and_archive(tmp_path: Path) -> None:
     assert (tmp_path / "briefs" / "latest" / "daily_overview_brief.md").read_text(
         encoding="utf-8"
     ) == "# Exported Brief"
+
+
+def test_parse_tftc_btc_etf_json_and_backfill_missing_eth(tmp_path: Path) -> None:
+    tftc_parsed = parse_tftc_btc_etf_json(
+        {
+            "dataProvider": {"credit": "Data provided by SoSoValue"},
+            "days": [
+                {"date": "2026-12-10", "netFlowUsd": -41000000, "perEtfUsd": {"IBIT": -41000000}},
+                {"date": "2026-12-11", "netFlowUsd": -197200000, "perEtfUsd": {"IBIT": -75800000, "FBTC": -121400000}},
+            ],
+        },
+        recent_days=5,
+    )
+    assert tftc_parsed["latest"]["date"] == "2026-12-11"
+    assert tftc_parsed["latest"]["total_net_flow_m"] == -197.2
+    assert tftc_parsed["source"] == "tftc_open_json"
+
+    # 模擬最新日有 BTC 但缺 ETH，驗證 backfill 只補 ETH 且同步更新 latest.json 與 index.json
+    llm_root = tmp_path / "llm_daily"
+    out_dir = tmp_path / "public_data"
+    _write_sample_day(llm_root, None, "2026-12-14", with_briefs=False)
+    # 清除 ETH 模擬 Muse 僅有 BTC
+    c_path = llm_root / "2026-12-14" / "crypto_onchain_daily.json"
+    c_data = json.loads(c_path.read_text(encoding="utf-8"))
+    c_data["module_b_institutional_liquidity"]["us_spot_etf_flows"]["ETH"] = None
+    c_data["module_b_institutional_liquidity"]["us_spot_etf_flows"]["BTC"]["recent_sessions"] = [
+        {"date": "2026-12-11", "total_net_flow_m": -197.2, "by_issuer_m": {"IBIT": -75.8}}
+    ]
+    c_path.write_text(json.dumps(c_data), encoding="utf-8")
+
+    build_dashboard_data(llm_daily_dir=llm_root, briefs_dir=None, out_dir=out_dir)
+
+    requested_assets: list[str] = []
+
+    def fake_fetcher(missing: list[str]) -> dict[str, object]:
+        requested_assets.extend(missing)
+        return {
+            "ETH": {
+                "unit": "USD_millions",
+                "issuers": ["ETHA", "FETH"],
+                "latest": {"date": "2026-12-11", "total_net_flow_m": -3.0, "by_issuer_m": {"ETHA": 42.9, "FETH": -43.0}},
+                "sum_last_5_sessions_m": -21.7,
+                "cumulative_total_m": 10573.0,
+                "recent_sessions": [
+                    {"date": "2026-12-11", "total_net_flow_m": -3.0, "by_issuer_m": {"ETHA": 42.9, "FETH": -43.0}}
+                ],
+                "source": "farside_etf",
+            }
+        }
+
+    bf = backfill_missing_etf_flows(out_dir, fetcher=fake_fetcher)
+    assert requested_assets == ["ETH"]
+    assert bf["status"] == "backfilled"
+    assert bf["filled"] == ["ETH"]
+
+    latest = json.loads((out_dir / "latest.json").read_text(encoding="utf-8"))
+    assert latest["summary"]["key_metrics"]["eth_etf_latest_m"] == -3.0
+    assert latest["domains"]["crypto_onchain"]["module_b_institutional_liquidity"]["us_spot_etf_flows"]["ETH"]["latest"]["total_net_flow_m"] == -3.0

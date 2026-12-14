@@ -423,3 +423,116 @@ def build_dashboard_data(
         "latest_date": latest_date_str,
         "out_dir": str(out_dir),
     }
+
+
+def _fetch_live_etf_flows(missing_assets: list[str]) -> dict[str, Any]:
+    """透過 FarsideEtfSource（含 TFTC BTC 備援）抓取缺少的現貨 ETF 資產。"""
+    import logging
+
+    from autofetch_mkt.http_client import ResilientHttpClient
+    from autofetch_mkt.sources.base import RunContext
+    from autofetch_mkt.sources.farside_etf import FarsideEtfSource
+    from autofetch_mkt.utils import build_run_timestamp
+
+    feed_map = {
+        "BTC": "https://farside.co.uk/btc/",
+        "ETH": "https://farside.co.uk/eth/",
+    }
+    selected = {a: feed_map[a] for a in missing_assets if a in feed_map}
+    if not selected:
+        return {}
+
+    ctx = RunContext(run_ts=build_run_timestamp(), logger=logging.getLogger("etf_backfill"))
+    source = FarsideEtfSource(params={"feeds": selected, "recent_days": 7})
+    with ResilientHttpClient(timeout_sec=30.0, max_retries=1, retry_interval_sec=3.0) as client:
+        res = source.fetch(client, ctx)
+    return dict(res.data.get("etf_flows") or {})
+
+
+def backfill_missing_etf_flows(
+    out_dir: Path,
+    *,
+    fetcher: Any | None = None,
+) -> dict[str, Any]:
+    """檢查最新日期 Bundle，若缺少 BTC 或 ETH 現貨 ETF 數據則嘗試自動補齊並更新 JSON。"""
+    index_path = out_dir / "index.json"
+    index_data = _read_json_safe(index_path)
+    if not index_data or not index_data.get("latest_date"):
+        return {"status": "skipped", "reason": "no_latest_date", "filled": []}
+
+    latest_date = str(index_data["latest_date"])
+    date_path = out_dir / "dates" / f"{latest_date}.json"
+    bundle = _read_json_safe(date_path)
+    if not bundle:
+        return {"status": "skipped", "reason": "bundle_not_found", "filled": []}
+
+    crypto = (bundle.get("domains") or {}).get("crypto_onchain")
+    if not isinstance(crypto, dict):
+        return {"status": "skipped", "reason": "no_crypto_domain", "filled": []}
+
+    mod_b = crypto.setdefault("module_b_institutional_liquidity", {})
+    etf_flows = mod_b.get("us_spot_etf_flows")
+    if not isinstance(etf_flows, dict):
+        etf_flows = {}
+        mod_b["us_spot_etf_flows"] = etf_flows
+
+    missing: list[str] = []
+    for asset in ("BTC", "ETH"):
+        cur = etf_flows.get(asset)
+        if not isinstance(cur, dict) or not cur.get("recent_sessions"):
+            missing.append(asset)
+
+    if not missing:
+        return {"status": "already_complete", "date": latest_date, "filled": []}
+
+    fetch_fn = fetcher or _fetch_live_etf_flows
+    try:
+        fetched = fetch_fn(missing)
+    except Exception as exc:  # noqa: BLE001
+        return {
+            "status": "failed",
+            "date": latest_date,
+            "missing": missing,
+            "filled": [],
+            "error": str(exc),
+        }
+
+    filled: list[str] = []
+    for asset in missing:
+        payload = fetched.get(asset)
+        if isinstance(payload, dict) and payload.get("recent_sessions"):
+            etf_flows[asset] = payload
+            filled.append(asset)
+
+    if not filled:
+        return {"status": "no_data_fetched", "date": latest_date, "missing": missing, "filled": []}
+
+    etf_flows["status"] = "available"
+    etf_flows.setdefault("source", "farside_etf")
+    etf_flows.setdefault("unit", "USD_millions")
+
+    # 同步更新 summary.key_metrics 與 index.json 內的最新日摘要
+    summary_km = (bundle.get("summary") or {}).get("key_metrics")
+    if isinstance(summary_km, dict):
+        btc_latest = ((etf_flows.get("BTC") or {}).get("latest") or {}).get("total_net_flow_m")
+        eth_latest = ((etf_flows.get("ETH") or {}).get("latest") or {}).get("total_net_flow_m")
+        if btc_latest is not None:
+            summary_km["btc_etf_latest_m"] = btc_latest
+        if eth_latest is not None:
+            summary_km["eth_etf_latest_m"] = eth_latest
+
+    _write_json(date_path, bundle)
+    _write_json(out_dir / "latest.json", bundle)
+
+    # 更新 index.json 對應最新日期
+    for item in index_data.get("dates", []):
+        if isinstance(item, dict) and item.get("date") == latest_date:
+            item["key_metrics"] = bundle["summary"]["key_metrics"]
+            break
+    for pt in index_data.get("history_series", []):
+        if isinstance(pt, dict) and pt.get("date") == latest_date:
+            pt["btc_etf_latest_m"] = bundle["summary"]["key_metrics"].get("btc_etf_latest_m")
+            break
+    _write_json(index_path, index_data)
+
+    return {"status": "backfilled", "date": latest_date, "filled": filled}
