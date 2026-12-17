@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -115,8 +116,26 @@ class GoogleDriveReadonlyClient:
     def close(self) -> None:
         self._client.close()
 
+    def _get_with_retry(self, url: str, *, params: dict[str, str]) -> httpx.Response:
+        last_exc: Exception | None = None
+        for attempt in range(3):
+            try:
+                resp = self._client.get(url, params=params)
+                if resp.status_code >= 500 and attempt < 2:
+                    time.sleep(2.0 * (attempt + 1))
+                    continue
+                return resp
+            except (httpx.TimeoutException, httpx.NetworkError) as exc:
+                last_exc = exc
+                if attempt < 2:
+                    time.sleep(2.0 * (attempt + 1))
+                    continue
+                raise
+        assert last_exc is not None
+        raise last_exc
+
     def list_children(self, folder_id: str) -> list[dict[str, Any]]:
-        """列出指定資料夾底下的直接子項目（自動分頁）。"""
+        """列出指定資料夾底下的直接子項目（自動分頁與瞬斷重試）。"""
         items: list[dict[str, Any]] = []
         page_token: str | None = None
         while True:
@@ -129,7 +148,7 @@ class GoogleDriveReadonlyClient:
             }
             if page_token:
                 params["pageToken"] = page_token
-            resp = self._client.get("/files", params=params)
+            resp = self._get_with_retry("/files", params=params)
             resp.raise_for_status()
             payload = resp.json()
             items.extend(payload.get("files", []))
@@ -141,19 +160,19 @@ class GoogleDriveReadonlyClient:
     def download_file_bytes(self, file_id: str, mime_type: str) -> bytes:
         """下載一般檔案，或將 Google Docs 匯出為純文字（避免 Markdown 匯出跳脫 YAML Frontmatter 底線）。"""
         if mime_type == GOOGLE_DOC_MIME:
-            resp = self._client.get(
+            resp = self._get_with_retry(
                 f"/files/{file_id}/export",
                 params={"mimeType": "text/plain"},
             )
             if resp.status_code >= 400:
-                resp = self._client.get(
+                resp = self._get_with_retry(
                     f"/files/{file_id}/export",
                     params={"mimeType": "text/markdown"},
                 )
             resp.raise_for_status()
             return resp.content
 
-        resp = self._client.get(
+        resp = self._get_with_retry(
             f"/files/{file_id}",
             params={"alt": "media", "supportsAllDrives": "true"},
         )
