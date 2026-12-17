@@ -1,5 +1,42 @@
 export type RiskLevel = "red" | "yellow" | "green" | "unknown" | string;
 export type DomainTab = "all" | "crypto_onchain" | "macro_us_fx" | "equities_tw";
+export type NavTab = DomainTab | "ideas";
+export type IdeaCategory = "airdrop" | "bounty" | "arbitrage" | "other";
+
+export interface IdeaSourceLink {
+  label: string;
+  url: string;
+}
+
+export interface MoneyIdeaItem {
+  id: string;
+  date: string;
+  source_file: string;
+  index_in_day: number;
+  title: string;
+  category: IdeaCategory;
+  category_label: string;
+  category_raw: string;
+  difficulty: string;
+  difficulty_detail: string;
+  feasibility_score: number | null;
+  feasibility_label: string;
+  value_summary: string;
+  summary: string;
+  sources: IdeaSourceLink[];
+  markdown: string;
+}
+
+export interface IdeasCollection {
+  schema_version: string;
+  built_at_taipei: string;
+  total_ideas: number;
+  total_dates: number;
+  latest_date: string | null;
+  dates: string[];
+  category_counts: Record<string, number>;
+  ideas: MoneyIdeaItem[];
+}
 
 export interface SourceHealthEntry {
   status: "success" | "partial" | "failed" | string;

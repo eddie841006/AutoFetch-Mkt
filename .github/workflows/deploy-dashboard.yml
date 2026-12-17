@@ -42,6 +42,7 @@ jobs:
           GDRIVE_LLM_ARCHIVE_ID: ${{ vars.GDRIVE_LLM_ARCHIVE_ID }}
           GDRIVE_BRIEFS_LATEST_ID: ${{ vars.GDRIVE_BRIEFS_LATEST_ID }}
           GDRIVE_BRIEFS_ARCHIVE_ID: ${{ vars.GDRIVE_BRIEFS_ARCHIVE_ID }}
+          GDRIVE_IDEAS_FOLDER_ID: ${{ vars.GDRIVE_IDEAS_FOLDER_ID }}
         run: |
           if [ -n "$GDRIVE_SERVICE_ACCOUNT_JSON" ]; then
             echo "偵測到 GDRIVE_SERVICE_ACCOUNT_JSON，開始從 Google Drive 同步最新每日排程檔案並補齊缺口 ETF..."

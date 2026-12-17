@@ -1,0 +1,786 @@
+{
+  "schema_version": "1.0",
+  "built_at_taipei": "2026-12-17T13:18:39+08:00",
+  "total_ideas": 27,
+  "total_dates": 8,
+  "latest_date": "2026-12-17",
+  "dates": [
+    "2026-12-17",
+    "2026-12-16",
+    "2026-12-15",
+    "2026-12-14",
+    "2026-12-13",
+    "2026-12-12",
+    "2026-12-11",
+    "2026-12-10"
+  ],
+  "category_counts": {
+    "airdrop": 9,
+    "bounty": 10,
+    "arbitrage": 8,
+    "other": 0
+  },
+  "ideas": [
+    {
+      "id": "2026-12-17_2026-12-17_money_ideas_1",
+      "date": "2026-12-17",
+      "source_file": "2026-12-17_money_ideas.md",
+      "index_in_day": 1,
+      "title": "Delpho（Hyperliquid HyperEVM 原生信用協議）Season 1 穩定幣 12x 積分＋sUSDV 收益雙挖",
+      "category": "airdrop",
+      "category_label": "空投與早期獎勵",
+      "category_raw": "空投／早期獎勵（HyperEVM 原生穩定幣與信用協議積分）",
+      "difficulty": "低～中",
+      "difficulty_detail": "低～中（需將 USDC／USDT 跨鏈至 HyperEVM 並熟悉穩定幣鑄造與集中流動性 LP 區間設定）",
+      "feasibility_score": 3.5,
+      "feasibility_label": "中高",
+      "value_summary": "- 預估單季收益區間（以投入 $5,000 – $20,000 USD 穩定幣為例）：",
+      "summary": "- Delpho 是原生部署於 Hyperliquid（HyperEVM） 的信用與生息穩定幣協議，已於 2026 年 4 月與 9 月完成兩輪 Sherlock 智能合約審計，並由 Stablewatch 審查其風險模型。 第 5 週起的穩定幣超額權重（資訊差）：Season 1 於 2026 年 11 月 12 日啟動，目前已進入第 5 週（每週發放 5…",
+      "sources": [
+        {
+          "label": "Potential Delpho Airdrop: Season 1 Points & Rules — Airdrops.io",
+          "url": "https://airdrops.io/delpho/"
+        },
+        {
+          "label": "HyperEVM Airdrops — AirdropAlert",
+          "url": "https://airdropalert.com/hyperevm-airdrops/"
+        }
+      ],
+      "markdown": "## 點子 1：Delpho（Hyperliquid HyperEVM 原生信用協議）Season 1 穩定幣 12x 積分＋sUSDV 收益雙挖\n\n- **類型標籤**：空投／早期獎勵（HyperEVM 原生穩定幣與信用協議積分）\n- **核心概念與變現邏輯**：\n  - **Delpho** 是原生部署於 **Hyperliquid（HyperEVM）** 的信用與生息穩定幣協議，已於 2026 年 4 月與 9 月完成兩輪 **Sherlock 智能合約審計**，並由 Stablewatch 審查其風險模型。\n  - **第 5 週起的穩定幣超額權重（資訊差）**：Season 1 於 2026 年 11 月 12 日啟動，目前已進入第 5 週（每週發放 50,000 點，之後每週遞減 2%，採隨機每小時快照）。關鍵在於自第 5 週起，**HYPE / kHYPE 抵押權重由 12 倍降至 4 倍，唯獨穩定幣抵押（USDC / USDT）維持高達 12 倍權重！**此外，每週總積分的 **20%** 獨立分配給 **Nest DEX 上處於價格區間內的 `USDV-USDC` 流動性提供者**（若區間內競爭者少，單位資金拿分效率極高）。\n  - **忠誠度疊加＋複利生息**：留在協議內的資金每滿 1 週額外獲得 **+0.1x** 忠誠度加成（連續滿 5 週最高 **1.5x**）；將鑄造出的 `USDV` 質押為 `sUSDV` 還可持續賺取協議底層資金費率收益（以匯率上升方式複利）。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：低～中（需將 USDC／USDT 跨鏈至 HyperEVM 並熟悉穩定幣鑄造與集中流動性 LP 區間設定）\n  - **可行性評估**：中高（3.5 / 5 — Hyperliquid 生態具備極高資金活躍度與空投溢價預期，且經過雙重 Sherlock 審計；但官方尚未正式確認發幣日期與積分兌換比率，屬偏積極的早期埋伏）\n  - **門檻與條件**：需投入自有穩定幣本金（USDC/USDT）；若使用推薦碼，新錢包須於首次入金後 72 小時內綁定並持有至少 $10 USD 滿 14 天，即可讓自己額外多拿 5% 積分（推薦人拿 10%）。\n- **潛在價值評估（USD）**：\n  - **預估單季收益區間（以投入 $5,000 – $20,000 USD 穩定幣為例）**：\n    - 基礎收益（`sUSDV` 資金費率／Nest 穩定幣 LP 手續費）：年化預估約 5% – 15%，一季約 **$60 – $750 USD**\n    - Season 1 潛在空投期望值（藉 12x 穩定幣權重＋1.5x 忠誠度加成）：**$200 – $2,000+ USD**（視最終發幣 FDV 與積分兌換比例而定）\n  - **估算依據**：參考 Airdrops.io 2026 年 12 月核實之第 5 週每週 50,000 點排放模型與過往 HyperEVM 頭部原生協議（如 Hyperlend / Felix 等同類信用協議）之首季空投回報率保守估算。\n- **具體執行步驟與台灣落地切入點**：\n  1. 準備 EVM 錢包並將 USDC 或 USDT 跨鏈至 **HyperEVM** 網路。\n  2. 連接 Delpho 官方頁面並同意 Points Terms；務必在首次入金前（或入金後 72 小時內）輸入邀請碼以鎖定全季 **+5% 積分加成**。\n  3. 存入 **USDC / USDT 穩定幣抵押（享 12x 最高權重）**鑄造 `USDV`；接著可視風險偏好二選一：\n     - **穩健懶人法**：將 `USDV` 質押成 `sUSDV` 領取底層收益＋穩步累積 5 週最高 1.5x 忠誠度加成。\n     - **高效率搶分法**：將 `USDV-USDC` 組成穩定幣窄區間 LP 放進 **Nest DEX**，瓜分每週獨立的 **20% 流動性積分池**（幾乎無無常損失，但需定期檢查價格未脫離區間）。\n  4. 關注官方公告之 Season 1 結束時程與 HyperEVM 生態連動活動。\n- **主要風險與注意事項**：\n  - 官方尚未正式宣布發行代幣或積分轉換公式，存在「積分未發幣或空投價值不如預期」的機會成本風險。\n  - 雖經 Sherlock 兩次審計，仍須注意 DeFi 智能合約漏洞與新興穩定幣 `USDV` 短期脫錨風險，切勿投入超出風險承受度之資金。\n- **驗證來源**：\n  - [Potential Delpho Airdrop: Season 1 Points & Rules — Airdrops.io](https://airdrops.io/delpho/)（完整第 5 週權重 12x、1.5x 忠誠度與雙重 Sherlock 審計核實）\n  - [HyperEVM Airdrops — AirdropAlert](https://airdropalert.com/hyperevm-airdrops/)（更新日期：2026-12-11，確認進行中）"
+    },
+    {
+      "id": "2026-12-17_2026-12-17_money_ideas_2",
+      "date": "2026-12-17",
+      "source_file": "2026-12-17_money_ideas.md",
+      "index_in_day": 2,
+      "title": "「Twilio Voice AI Hackathon」全球即時語音 AI 黑客松（$30,000 USD 現金、10 個獎項，目前僅約 118 人報名！）",
+      "category": "bounty",
+      "category_label": "獎勵與賞金機會",
+      "category_raw": "獎勵與賞金機會（即時電話語音 AI Agent / Voice-First NPC 黑客松）",
+      "difficulty": "中",
+      "difficulty_detail": "中（需串接 Twilio Conversation Relay / Media Streams 與即時語音／LLM 模型並處理雙向串流延遲與打斷；但對熟悉語音 AI、電信或後端串流工程者屬高主場優勢）",
+      "feasibility_score": 4.5,
+      "feasibility_label": "高",
+      "value_summary": "佳作獎（Honorable Mention，6 名）：$1,500 USD",
+      "summary": "- 由全球雲端通訊龍頭 Twilio 於 Devpost 主辦的 Twilio Voice AI Hackathon（2026 年 12 月 1 日至 2027 年 1 月 25 日 5:00 PM PST 截稿，2 月 19 日公布結果），挑戰開發者運用 Twilio Conversation Relay、Agent Connect、Media Strea…",
+      "sources": [
+        {
+          "label": "Twilio Voice AI Hackathon Official Rules & $30,000 Prizes — Devpost",
+          "url": "https://twilio.devpost.com/rules"
+        },
+        {
+          "label": "Twilio Voice AI Hackathon Overview — Opportune",
+          "url": "https://www.opportuneph.com/events/twilio-voice-ai-hackathon-2027"
+        },
+        {
+          "label": "Devpost Active Hackathons Participant Count — Devpost",
+          "url": "https://luma-startathon.devpost.com/"
+        }
+      ],
+      "markdown": "## 點子 2：「Twilio Voice AI Hackathon」全球即時語音 AI 黑客松（$30,000 USD 現金、10 個獎項，目前僅約 118 人報名！）\n\n- **類型標籤**：獎勵與賞金機會（即時電話語音 AI Agent / Voice-First NPC 黑客松）\n- **核心概念與變現邏輯**：\n  - 由全球雲端通訊龍頭 **Twilio** 於 Devpost 主辦的 **Twilio Voice AI Hackathon**（2026 年 12 月 1 日至 **2027 年 1 月 25 日 5:00 PM PST** 截稿，2 月 19 日公布結果），挑戰開發者運用 **Twilio Conversation Relay、Agent Connect、Media Streams 或 Elastic SIP** 打造「讓人真正想開口聊下去」的即時通話語音 AI 應用。\n  - **超低競爭密度（極大資訊差！）**：總獎金高達 **$30,000 USD 現金**、共 **10 個現金得獎名額**，但 Devpost 顯示目前僅約 **118 人報名**（相較同期動輒 5,000–22,000 人的 AI 黑客松，得獎機率高出數十倍！）：\n    - **Track 1（Voice AI Agent）**：第 1 名 **$7,500**、第 2 名 **$3,000**\n    - **Track 2（Voice-First NPC）**：第 1 名 **$7,500**、第 2 名 **$3,000**\n    - **Honorable Mention（6 名，不限賽道）**：各 **$1,500 USD**\n  - **評審痛點直擊語音工程專業**：五大等權評分指標直接檢驗「即時語音延遲（Latency）控制」「自然打斷處理（Interruptions / Turn-taking）」「真實端到端電話通話 Demo」與「超越陽春客服機器人的創意」，且官方免費提供 **Twilio 開發者 Promo Code 額度**（注意 12/23–1/4 聖誕新年假期暫停發放，**這週內申請最有利**）。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：中（需串接 Twilio Conversation Relay / Media Streams 與即時語音／LLM 模型並處理雙向串流延遲與打斷；但對熟悉語音 AI、電信或後端串流工程者屬高主場優勢）\n  - **可行性評估**：高（4.5 / 5 — 零報名費、尚有近 40 天開發期、10 個現金獎項且目前僅約百人參賽，投資報酬率極高）\n  - **門檻與條件**：全球年滿法定成年年齡者皆可單人或組隊參賽（台灣完全符合資格）；提交須包含可實際運行的專案程式碼與 **3 分鐘以內**的公開 YouTube 實機通話演示影片。\n- **潛在價值評估（USD）**：\n  - **預估得獎現金收益**：\n    - 佳作獎（Honorable Mention，6 名）：**$1,500 USD**\n    - 賽道亞軍：**$3,000 USD**\n    - 賽道冠軍：**$7,500 USD**\n  - **估算依據**：直接採自 Devpost 官方規則第 8 條（2026 年 12 月 7 日更新）之 $30,000 USD 現金分配表；此外，實作出的低延遲語音通話架構可直接轉化為商業產品（如在地 AI 接線員或語音陪練 SaaS）二次變現。\n- **具體執行步驟與台灣落地切入點**：\n  1. **立即動作（避開聖誕假期停發）**：本週內前往 `twilio.devpost.com` 免費報名並填寫 Twilio Promo Code 免費額度申請表（官方明訂 12 月 23 日至 1 月 4 日休假暫停審核發放，須搶在 12/23 前拿到額度）。\n  2. **避開無聊客服，選高分創意題目**：評審明言不要陽春客服機器人，建議鎖定兩個高分切入點：\n     - **Track 1（Voice AI Agent）**：打造「即時跨語系口譯協商電話代理（如幫不擅長外語的旅客致電日本／歐美餐廳、診所或航空公司完成即時訂位與改票，並支援自然插話修正）」或「銀髮族防詐騙即時通話護盾」。\n     - **Track 2（Voice-First NPC）**：打造「電話撥通就能玩的即時語音懸疑解謎／危機談判遊戲」，透過真實撥打電話、背景音效與自然打斷機制展現極致低延遲互動體驗（NPC 賽道通常比一般 Agent 賽道更少人做！）。\n  3. 運用 Twilio **Conversation Relay** 或 **Media Streams** 結合低延遲即時語音模型（如 Gemini Live / OpenAI Realtime / ElevenLabs），把端到端延遲壓低至 500–800ms 內並打磨自然打斷（Barge-in）體驗。\n  4. 錄製 **3 分鐘內**一鏡到底的真實電話撥打演示影片上傳 YouTube，於 **2027 年 1 月 25 日 5:00 PM PST** 前完成 Devpost 提交。\n- **主要風險與注意事項**：\n  - 越接近 1 月下旬報名人數勢必增加，提前在 12 月下旬完成核心串流架構與免費額度申請能大幅拉開領先優勢。\n  - 影片切忌超過 3 分鐘（評審可不看超時部分），且不可使用未授權音樂或商標。\n- **驗證來源**：\n  - [Twilio Voice AI Hackathon Official Rules & $30,000 Prizes — Devpost](https://twilio.devpost.com/rules)（更新日期：2026-12-07，完整 $30K 獎金表、評分標準與 12/23–1/4 額度停發提醒）\n  - [Twilio Voice AI Hackathon Overview — Opportune](https://www.opportuneph.com/events/twilio-voice-ai-hackathon-2027)（發布日期：2026-12-08，確認全球開放與兩大賽道）\n  - [Devpost Active Hackathons Participant Count — Devpost](https://luma-startathon.devpost.com/)（核實目前僅約 118 名參賽者）"
+    },
+    {
+      "id": "2026-12-17_2026-12-17_money_ideas_3",
+      "date": "2026-12-17",
+      "source_file": "2026-12-17_money_ideas.md",
+      "index_in_day": 3,
+      "title": "「單一剛需付費 Discord 商業社群機器人」—— 對標 Double Counter（$200K ARR）的極簡高毛利訂閱模式",
+      "category": "arbitrage",
+      "category_label": "海外資訊差與變現",
+      "category_raw": "海外資訊差／可變現新點子（高轉換利基 Discord Bot 訂閱 SaaS）",
+      "difficulty": "低～中",
+      "difficulty_detail": "低～中（Discord.js / discord.py 生態極度成熟，搭配 AI 寫程式 2–3 週即可做出穩定 MVP，主機費僅需 $5–$20 USD/月輕量 VPS）",
+      "feasibility_score": 4.0,
+      "feasibility_label": "高",
+      "value_summary": "初期驗證（50 – 150 個付費伺服器，月費 $15–$20 USD）：$750 – $3,000 USD / 月",
+      "summary": "- 根據 Steal What Works（2026 年 9 月 14 日更新）對付費 Discord 機器人的實證拆解，多數開發者陷入「追求百萬免費伺服器安裝量」的誤區——例如 GiveawayBot 擁有約 200 萬個伺服器，卻僅有約 279 名付費贊助者（月收僅約 $343 USD）；反觀專攻單一剛需痛點的防多開／防小號驗證機器人 Double Co…",
+      "sources": [
+        {
+          "label": "Which Discord Bots Make Over $10K/Month Now? (2026 Audit) — Steal What Works",
+          "url": "https://stealwhatworks.com/blogs/news/discord-bots-over-10k-month-now"
+        },
+        {
+          "label": "Indie Hacker AI Profitable Projects Without Funding (2026) — Idlen",
+          "url": "https://www.idlen.io/blog/indie-hacker-ai-profitable-projects-no-funding/"
+        }
+      ],
+      "markdown": "## 點子 3：「單一剛需付費 Discord 商業社群機器人」—— 對標 Double Counter（$200K ARR）的極簡高毛利訂閱模式\n\n- **類型標籤**：海外資訊差／可變現新點子（高轉換利基 Discord Bot 訂閱 SaaS）\n- **核心概念與變現邏輯**：\n  - 根據 **Steal What Works（2026 年 9 月 14 日更新）**對付費 Discord 機器人的實證拆解，多數開發者陷入「追求百萬免費伺服器安裝量」的誤區——例如 GiveawayBot 擁有約 200 萬個伺服器，卻僅有約 279 名付費贊助者（月收僅約 **$343 USD**）；反觀專攻單一剛需痛點的防多開／防小號驗證機器人 **Double Counter**，不靠千萬級流量，已做到 **$200,000 USD ARR（約 $16,667 USD/月純經常性訂閱收入，尚未計入廣告！）**。\n  - **極簡獲利數學（免龐大流量）**：定價 **$10 USD/月**只需 1,000 個付費伺服器；若鎖定「本身就在賺錢的付費商業社群主」，定價 **$20 USD/月**只需 **500 個付費伺服器**即可跨過 **$10,000 USD/月**門檻！而且 Discord 平台原生提供 **App Subscriptions** 訂閱結帳（亦可串接 Stripe / Whop / Patreon），省去自建複雜官網與會員系統。\n  - **台灣／全球資訊差**：歐美與全球加密交易群、美股／期貨帶單群、AI 工具付費社團、電商批發與遊戲代練 Discord 伺服器主，極度痛恨「付費情報被外流轉賣」「成員到期忘記續訂流失」或「群內資訊雜亂無法自動整理」，卻鮮少有台灣獨立開發者把「2–3 週即可完工的單點商業 Discord Bot」賣向全球英語社群主賺取美元月費！\n- **實現難易度與可行性評估**：\n  - **實現難易度**：低～中（Discord.js / discord.py 生態極度成熟，搭配 AI 寫程式 2–3 週即可做出穩定 MVP，主機費僅需 $5–$20 USD/月輕量 VPS）\n  - **可行性評估**：高（4 / 5 — 開發週期短、固定成本極低，只要鎖定「已經在收月費的社群主」就無須教育市場付費習慣）\n  - **門檻與條件**：關鍵不在寫出炫砲指令，而在於**精準切中 B2B 社群主的「省錢／防漏財／增續約」剛需**（避開免費遊戲娛樂群），並透過 Top.gg、Discord App Directory 與直接私訊付費社群管理員（Whop / Patreon 榜單）完成首批種子客戶成交。\n- **潛在價值評估（USD）**：\n  - **預估月收區間**：\n    - 初期驗證（50 – 150 個付費伺服器，月費 $15–$20 USD）：**$750 – $3,000 USD / 月**\n    - 成熟單一利基 Bot（300 – 600 個付費伺服器）：**$4,500 – $12,000+ USD / 月**（且高純度訂閱 Bot 在 Acquire.com 具備資產出售價值）\n  - **估算依據**：參考 Steal What Works 2026 年 9 月核實之 Double Counter $200K ARR（$16,667/月）與 Idlen 2026 獨立開發者實測區間（2–3 週開發期、$1,000 – $8,000 MRR）。\n- **具體執行步驟與台灣落地切入點**：\n  1. **只挑「幫社群主多賺錢或防虧錢」的 3 種高付費意願題目**：\n     - **付費群「反截圖／防外流／帳號共用偵測」Bot**：偵測同一付費會員異常跨區登入、機器人轉發抓取訊號，直擊美股／加密／運彩帶單群最大痛點（月費 $19–$49 USD）。\n     - **AI 每日精華摘要與知識庫問答 Bot**：自動把群內 500 則高雜訊討論壓縮成每日重點簡報並支援歷史爬文問答，幫付費社群主大幅降低會員因「太忙看不完」而退訂的流失率（月費 $15–$29 USD）。\n     - **自動化鏈上／美股／電商庫存異動推播 Bot**：讓群主一鍵自訂條件（如特定大戶錢包異動、美股財報／異常期權流、限量商品補貨），直接賣給交易與搶購社群（月費 $19–$39 USD）。\n  2. 用 2 週時間以 Python（`discord.py`）或 Node.js（`discord.js`）完成單一核心功能 MVP，串接 **Discord 原生 App Subscriptions** 或 **Whop / Stripe** 訂閱金流，部署於低成本 VPS（如 Hetzner / Fly.io）。\n  3. **精準獲客（不靠碰運氣）**：先上架至 Discord App Directory 與 Top.gg 吃自然搜尋，同時直接到 Whop、Patreon、X 找出 100 個正在收月費的英文加密／投資／AI 社群主，免費贈送 14 天 Pro 版換取回饋與實戰案例見證。\n  4. 追蹤免費版轉付費率，持續強化高價值的自動化報表與多伺服器管理面板，推升每伺服器平均客單價（ARPU）。\n- **主要風險與注意事項**：\n  - 切忌做成「泛娛樂／抽獎／免費群通用機器人」（免費安裝數再高也很難轉換付費），務必鎖定商業型付費伺服器。\n  - 須嚴格遵守 Discord 開發者條款（切勿抓取未授權私訊或濫發 DM 廣告），並做好 Webhook 與 Rate Limit 容錯處理以維持高上線率。\n- **驗證來源**：\n  - [Which Discord Bots Make Over $10K/Month Now? (2026 Audit) — Steal What Works](https://stealwhatworks.com/blogs/news/discord-bots-over-10k-month-now)（更新日期：2026-09-14，確認 Double Counter $200K ARR 與付費轉換數學）\n  - [Indie Hacker AI Profitable Projects Without Funding (2026) — Idlen](https://www.idlen.io/blog/indie-hacker-ai-profitable-projects-no-funding/)（發布日期：2026-03-03，確認 Discord Bot 2–3 週開發期與 $1K–$8K MRR 區間）"
+    },
+    {
+      "id": "2026-12-16_2026-12-16_money_ideas_1",
+      "date": "2026-12-16",
+      "source_file": "2026-12-16_money_ideas.md",
+      "index_in_day": 1,
+      "title": "Nansen「Stock Drop」每週代幣化美股獎勵（最高 $200,000/週）＋ Nansen Points（NXP）一魚兩吃",
+      "category": "airdrop",
+      "category_label": "空投與早期獎勵",
+      "category_raw": "空投／早期獎勵（交易手續費回饋代幣化美股＋生態積分）",
+      "difficulty": "低～中",
+      "difficulty_detail": "低～中（下載 Nansen App 啟用錢包即可完成免費任務與交易／質押；需具備基本加密現貨或合約風控能力，切忌為刷量而盲目虧損）",
+      "feasibility_score": 4.0,
+      "feasibility_label": "高",
+      "value_summary": "輕度新戶（完成 $1K 現貨或 $10K 合約＋免費任務）：$30 – $100 USD（新手獎 $30 代幣化美股＋當週手續費回饋＋基礎 NXP）",
+      "summary": "- 知名鏈上數據平台 Nansen（累計融資 8,820 萬美元，由 Accel、a16z、GIC、Tiger Global 等機構支持）近期推出 Stock Drop 每週獎勵計畫：每週總獎勵池最高 $200,000 USD，將用戶在 Nansen App 進行現貨與 Hyperliquid 永續合約交易時支付的手續費，換算成美元後直接空投為 Solana…",
+      "sources": [
+        {
+          "label": "Potential Nansen Airdrop & Weekly Stock Drop Rewards — Airdrops.io",
+          "url": "https://airdrops.io/nansen/"
+        },
+        {
+          "label": "What Are Nansen Points and How to Earn Them — CoinGecko Learn",
+          "url": "https://www.coingecko.com/learn/nansen-how-to-earn-nsn-points"
+        }
+      ],
+      "markdown": "## 點子 1：Nansen「Stock Drop」每週代幣化美股獎勵（最高 $200,000/週）＋ Nansen Points（NXP）一魚兩吃\n\n- **類型標籤**：空投／早期獎勵（交易手續費回饋代幣化美股＋生態積分）\n- **核心概念與變現邏輯**：\n  - 知名鏈上數據平台 **Nansen**（累計融資 8,820 萬美元，由 Accel、a16z、GIC、Tiger Global 等機構支持）近期推出 **Stock Drop** 每週獎勵計畫：每週總獎勵池最高 **$200,000 USD**，將用戶在 Nansen App 進行現貨與 Hyperliquid 永續合約交易時支付的手續費，換算成美元後直接空投為 Solana 鏈上的 **xStocks 代幣化美股**（由 Backed Assets 發行，每週由 Nansen 挑選一檔，涵蓋 **NVIDIA、Anthropic、Apple、Tesla、Microsoft、Alphabet、Amazon、Meta**；首波發放即為代幣化 Anthropic）。\n  - **地區紅利與新手加碼**：本計畫排除美國、加拿大與英國用戶，**台灣用戶可正常參與**。前 3,000 名達成 **$1,000 現貨交易量**或 **$10,000 永續合約名目交易量**的新交易者，可直接額外獲得 **$30 USD 代幣化美股**。\n  - **一魚兩吃（NXP 積分）**：同一筆交易與資產質押（質押 $1K+ 賺約 900 NXP、$20K+ 享 2 倍加成、$100K+ 享 3 倍加成）加上免費新手任務（每項 20 NXP）會同步累積 **Nansen Points（NXP）**。Nansen 第一季已實際發放價值 400 萬美元的 `$HOME` 與 100 萬顆 `$WCT` 合作夥伴獎勵，且積分跨季保留，具長期合作空投與潛在發幣預期。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：低～中（下載 Nansen App 啟用錢包即可完成免費任務與交易／質押；需具備基本加密現貨或合約風控能力，切忌為刷量而盲目虧損）\n  - **可行性評估**：高（4 / 5 — 頂級機構背書、每週真實發放鏈上代幣化美股與過往 $4M+ 合作空投紀錄，屬於將「既有加密交易需求」轉化為美股回饋與積分的高確定性策略）\n  - **門檻與條件**：新手任務免費，但領取 Stock Drop 與 $30 新手獎須產生真實交易量（如 $1,000 現貨或 $10,000 合約名目量）；高倍數 NXP 需搭配質押主流幣（如 SOL / HYPE 等）或付費訂閱。\n- **潛在價值評估（USD）**：\n  - **預估收益區間**：\n    - 輕度新戶（完成 $1K 現貨或 $10K 合約＋免費任務）：**$30 – $100 USD**（新手獎 $30 代幣化美股＋當週手續費回饋＋基礎 NXP）\n    - 活躍交易者／質押大戶（將原本就在 Hyperliquid／DEX 的交易改道 Nansen App 執行）：社群 X 實測每週領取約 **$200 – $1,500 USD** 等值代幣化美股（依實際手續費規模而定），另加長期 NXP 合作夥伴空投。\n  - **估算依據**：直接引用 Airdrops.io 2026 年 12 月 9 日核實之每週最高 $200,000 獎勵池、$30 新戶門檻與社群實測回報區間。\n- **具體執行步驟與台灣落地切入點**：\n  1. 免費註冊 Nansen 帳號並下載 Nansen App，先將 Points 頁面中的免費新手任務全部完成（啟用積分、建立 Smart Alert、綁定 Telegram、連結 EVM/Solana 錢包與加入觀察清單，每項 20 NXP）。\n  2. 啟用 Nansen 交易錢包，若原本就有加密現貨換倉或 Hyperliquid 永續合約交易需求，將部分流量移轉至 Nansen App 執行，優先衝過 **$1,000 現貨或 $10,000 合約名目量**搶拿前 3,000 名額的 **$30 USD 代幣化美股**。\n  3. 若手中原本就長期持有 SOL、HYPE、SUI 等支援資產，可透過 `stake.nansen.ai` 委託至 Nansen 驗證節點，在照領原本鏈上質押收益的同時免費疊加每週 NXP 積分（$1K+ / $20K+ / $100K+ 享階梯加成）。\n  4. 每週於 Solana 錢包查收空投的 xStocks（如代幣化 NVIDIA / Anthropic），可自由選擇長期持有或於鏈上換回 USDC 鎖定利潤。\n- **主要風險與注意事項**：\n  - Stock Drop 獎勵源自交易手續費回饋，**切勿為了拿獎勵而過度刷量**導致手續費與滑點虧損超過回饋金額；僅適合「把本來就要做的交易／質押」導流過來。\n  - xStocks 為追蹤美股價格的代幣化資產（非直接股東權益），入帳後價格會隨美股行情波動；此外 Nansen 尚未正式確認發行原生代幣，NXP 應視為「合作夥伴獎勵＋潛在看漲期權」。\n- **驗證來源**：\n  - [Potential Nansen Airdrop & Weekly Stock Drop Rewards — Airdrops.io](https://airdrops.io/nansen/)（更新日期：2026-12-09，確認每週 $200K 池、$30 新戶獎與 NXP 規則）\n  - [What Are Nansen Points and How to Earn Them — CoinGecko Learn](https://www.coingecko.com/learn/nansen-how-to-earn-nsn-points)（確認融資 $88.2M 與 Season 1 發放 $4M HOME 與 1M WCT 紀錄）"
+    },
+    {
+      "id": "2026-12-16_2026-12-16_money_ideas_2",
+      "date": "2026-12-16",
+      "source_file": "2026-12-16_money_ideas.md",
+      "index_in_day": 2,
+      "title": "「Build with AI – PICO Space Program」全球空間運算與 AI 黑客松（$51,000 USD 現金、30+ 名額，2027/2/1 截止）",
+      "category": "bounty",
+      "category_label": "獎勵與賞金機會",
+      "category_raw": "獎勵與賞金機會（AI 輔助開發 × XR／Android 空間應用黑客松）",
+      "difficulty": "中～高",
+      "difficulty_detail": "中～高（需使用 PICO Spatial SDK / Kotlin 或 Unity 開發空間應用，但官方大力鼓勵搭配 PICO CLI + AI Coding Agent 進行 Agentic 開發，大幅降低門檻）",
+      "feasibility_score": 3.5,
+      "feasibility_label": "中高",
+      "value_summary": "進入 Android／Unity 前 10 名或奪下特別獎：$1,000 – $1,500 USD（現金，得獎率相對高）",
+      "summary": "- 由 PICO 於 Devpost 主辦的全球開發者競賽 Build with AI – PICO Space Program，總獎金達 $51,000 USD 現金，並特別設有 30 個以上現金得獎名額，截稿日為 2027 年 2 月 1 日 12:00 PM PST（尚有約 1.5 個月充裕開發時間，2027 年 2 月 25 日公布得獎名單）。 極佳…",
+      "sources": [
+        {
+          "label": "Build with AI – PICO Space Program Official Rules & Prizes — Devpost",
+          "url": "https://pico-space-program.devpost.com/rules"
+        },
+        {
+          "label": "Devpost Active AI Hackathons — Devpost",
+          "url": "https://zyrelyx-global-ai-hackathon.devpost.com/"
+        }
+      ],
+      "markdown": "## 點子 2：「Build with AI – PICO Space Program」全球空間運算與 AI 黑客松（$51,000 USD 現金、30+ 名額，2027/2/1 截止）\n\n- **類型標籤**：獎勵與賞金機會（AI 輔助開發 × XR／Android 空間應用黑客松）\n- **核心概念與變現邏輯**：\n  - 由 **PICO** 於 Devpost 主辦的全球開發者競賽 **Build with AI – PICO Space Program**，總獎金達 **$51,000 USD 現金**，並特別設有 **30 個以上現金得獎名額**，截稿日為 **2027 年 2 月 1 日 12:00 PM PST**（尚有約 1.5 個月充裕開發時間，2027 年 2 月 25 日公布得獎名單）。\n  - **極佳競爭密度＋AI 開發友善**：相較同期純網頁 AI 黑客松（如 Open Agentic Web Challenge 已逾 5,700 人報名且僅取 3 名現金獎），本賽道目前僅約 **1,088 人報名**，且前 10 名都有現金獎：\n    - **Android 空間應用賽道（PICO Spatial SDK / Kotlin）**：第 1 名 **$10,000**、第 2 名 **$5,000**、第 3–10 名（8 名）各 **$1,000 USD**。\n    - **Unity 賽道**：第 1 名 **$5,000**、第 2 名 **$2,000**、第 3–10 名（8 名）各 **$1,000 USD**。\n    - **AI 與移植特別獎（無須硬拼主賽道前三名！）**：Best Use of Frontier Models（**$1,500 / $1,000**）、Best Use of Agentic Workflow（**$1,500 / $1,000**）、Best Mobile App Port 將既有 iOS/Android App 移植至 PICO（**$1,500 / $1,000**）、Best XR App Port（**$1,500 / $1,000**），以及學生／實驗室特別獎（$300 – $1,000）。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：中～高（需使用 PICO Spatial SDK / Kotlin 或 Unity 開發空間應用，但官方大力鼓勵搭配 **PICO CLI + AI Coding Agent** 進行 Agentic 開發，大幅降低門檻）\n  - **可行性評估**：中高（3.5 / 5 — 現金名額高達 30+ 個、零報名費、時間充裕，特別適合原本就有 Android/Kotlin、Unity 或 AI Agent 開發經驗的台灣工程師，甚至可直接拿既有手機 App 進行空間移植搶攻特別獎）\n  - **門檻與條件**：需註冊免費 Devpost、Discord 與 PICO Developer 帳號，使用官方模擬器或 PICO 裝置完成實機／模擬器功能錄影與開源／專案提交。\n- **潛在價值評估（USD）**：\n  - **預估得獎收益**：\n    - 進入 Android／Unity 前 10 名或奪下特別獎：**$1,000 – $1,500 USD**（現金，得獎率相對高）\n    - 搶攻主賽道冠亞軍（或疊加特別獎）：**$5,000 – $11,500+ USD**（現金）\n  - **估算依據**：直接採用 Devpost 官方規則頁面（2026 年 12 月 11 日更新）公告之 $51,000 USD 現金獎項分配表。\n- **具體執行步驟與台灣落地切入點**：\n  1. 前往 `pico-space-program.devpost.com` 免費報名，加入官方 Discord 並安裝 **PICO Spatial SDK** 與 **PICO CLI**（配合 Cursor／Claude Code 等 AI Coding Agent 加速開發）。\n  2. **高勝率選題策略（避開重度 3D 遊戲，直攻 AI × 生產力空間應用）**：\n     - **Android Spatial SDK + Frontier Models**：打造「多視窗空間交易／財經戰情室」或「AI 語音驅動的 3D 空間會議白板／數據儀表板」，同時具備角逐 Android 前 10 名（$1,000–$10,000）與 Best Use of Frontier Models／Agentic Workflow（$1,000–$1,500）的雙重資格。\n     - **既有 App 移植捷徑**：若手上已有現成的 Android / Flutter / Kotlin 實用工具，直接針對 PICO 空間視窗與手勢優化，主攻 **Best Mobile App Port（$1,500 / $1,000）**，開發工時最短。\n  3. 完整記錄使用 AI Coding Agent 搭配 PICO CLI 的開發工作流（評審特別加分項目），於 **2027 年 2 月 1 日 12:00 PM PST** 前完成 Demo 影片與專案提交。\n- **主要風險與注意事項**：\n  - 須先確認官方條款中對台灣地區領獎資格與稅務表格（如 W-8BEN）之規定，且務必確認所選開發環境可透過官方模擬器正常展示（若無實體 PICO 頭顯）。\n  - 競賽仍具淘汰風險，建議以「可轉化為長期上架 PICO Store 或作品集」的實用點子參賽。\n- **驗證來源**：\n  - [Build with AI – PICO Space Program Official Rules & Prizes — Devpost](https://pico-space-program.devpost.com/rules)（更新日期：2026-12-11，完整 $51,000 獎金表與 2027-02-01 截止日）\n  - [Devpost Active AI Hackathons — Devpost](https://zyrelyx-global-ai-hackathon.devpost.com/)（核實參賽人數約 1,088 人）"
+    },
+    {
+      "id": "2026-12-16_2026-12-16_money_ideas_3",
+      "date": "2026-12-16",
+      "source_file": "2026-12-16_money_ideas.md",
+      "index_in_day": 3,
+      "title": "Whop「Content Rewards（海外短影音切片賞金）」—— 零本金剪輯歐美網紅長片賺取美元播放 CPM",
+      "category": "bounty",
+      "category_label": "獎勵與賞金機會",
+      "category_raw": "海外資訊差／可變現新點子（零本金短影音切片賞金套利）",
+      "difficulty": "低",
+      "difficulty_detail": "低（一台筆電＋免費 CapCut／DaVinci Resolve 即可起步，零本金風險，是最快賺到第一筆美元的入門路徑之一）",
+      "feasibility_score": 4.0,
+      "feasibility_label": "高",
+      "value_summary": "初期兼職測試（每日花 1 小時剪輯 2–3 支切片）：$100 – $500 USD / 月",
+      "summary": "- 在歐美 2026 年爆發、但台灣創作者圈極少討論的零本金副業模式：Content Clipping（短影音切片賞金）。歐美大網紅、Podcast 主持人、音樂廠牌、電商與加密項目方，會在 Whop Content Rewards 市集設立公開賞金池，開放全球剪輯師將其長影片／直播剪輯成 15–60 秒高留存短影音，發佈到 TikTok、Instagram…",
+      "sources": [
+        {
+          "label": "Whop Review 2026: Pricing, Clipping Economics & Real Earnings — FORKOFF",
+          "url": "https://forkoff.xyz/blog/clipping/whop-review-deep-dive"
+        },
+        {
+          "label": "107 Online Business Ideas for 2027: Content Clipping Costs & Earnings — Whop",
+          "url": "https://whop.com/blog/online-business-ideas/"
+        }
+      ],
+      "markdown": "## 點子 3：Whop「Content Rewards（海外短影音切片賞金）」—— 零本金剪輯歐美網紅長片賺取美元播放 CPM\n\n- **類型標籤**：海外資訊差／可變現新點子（零本金短影音切片賞金套利）\n- **核心概念與變現邏輯**：\n  - 在歐美 2026 年爆發、但台灣創作者圈極少討論的零本金副業模式：**Content Clipping（短影音切片賞金）**。歐美大網紅、Podcast 主持人、音樂廠牌、電商與加密項目方，會在 **Whop Content Rewards** 市集設立公開賞金池，開放全球剪輯師將其長影片／直播剪輯成 15–60 秒高留存短影音，發佈到 TikTok、Instagram Reels 或 YouTube Shorts，**直接依觀看次數（CPM）結算美元現金**。\n  - **零門檻＋免露臉＋美元匯率套利**：Whop 免費註冊啟動、無月費（僅每筆交易抽 2.7% + $0.30 USD）。剪輯師**完全不需拍片、不需露臉、不需英文口說**，只需看得懂英文字幕並抓住爆點節奏，就能吃下歐美品牌方遠高於台灣中文流量的美元 CPM 預算（WARC 2026 年 7 月預測 TikTok 全球廣告營收將於 2030 年超越 YouTube，品牌正瘋狂把預算灌入切片分發）。\n  - **2026 年真實收益分層（參考第三方獨立審計 FORKOFF）**：\n    - 兼職中段切片手（最大宗）：每月約 **$200 – $2,000 USD**（Reddit 公開實測案例：發佈 166 支切片累計約 880 萬–1,270 萬播放，實領 **$1,867 USD**）。\n    - 前 10% 全職自動化工作室：搭配 AI 切片工具（如 OpusClip）批量經營多個垂直帳號，月收可達 **$5,000 – $20,000+ USD**（淨利率約 40%–70%）。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：低（一台筆電＋免費 CapCut／DaVinci Resolve 即可起步，零本金風險，是最快賺到第一筆美元的入門路徑之一）\n  - **可行性評估**：高（4 / 5 — 商業模式已由 Whop 大規模驗證、隨時可上工領美元；關鍵在於挑選「審核透明、給薪紀錄良好」的賞金池，並掌握短影音前 3 秒留存節奏）\n  - **門檻與條件**：需建立專攻英文受眾的 TikTok / Reels / Shorts 帳號（建議鎖定單一垂直題材如商業創業、AI 科技、加密貨幣或熱門 Podcast），並仔細閱讀每個賞金活動的觀看量計算門檻與結算規則。\n- **潛在價值評估（USD）**：\n  - **預估月收區間**：\n    - 初期兼職測試（每日花 1 小時剪輯 2–3 支切片）：**$100 – $500 USD / 月**\n    - 穩定熟手（掌握爆款模板＋經營 2–3 個垂直到位帳號）：**$500 – $2,500 USD / 月**\n    - 進階 AI 批量化工作室（多帳號＋團隊協作）：**$5,000 – $20,000+ USD / 月**\n  - **估算依據**：對照 Whop 2026 年 11 月公開區間（$50 – $5,000+/月，頂尖達 $10K–$30K/月）與 FORKOFF 2026 年第三方營運審計中段實測數據（$1,000/月級距手續費僅約 $27 USD）。\n- **具體執行步驟與台灣落地切入點**：\n  1. 免費註冊 **Whop** 帳號，瀏覽 **Content Rewards / Clipping** 專區，篩選「總預算充足、剩餘額度高、過往已發放金額大且明確標註 CPM 費率」的歐美創作者或品牌活動（優先選擇財經、商業、AI、加密或熱門 Podcast 類，單價與觀看黏著度較佳）。\n  2. 建立專屬英文短影音分發帳號（YouTube Shorts／Instagram Reels 對台灣 IP 最友善；若操作 TikTok 歐美流量需留意地區推送設定），將原創長片丟入 AI 切片工具（或自行挑選最具爭議性／金句／反轉的 20–45 秒片段）。\n  3. 用 **CapCut** 加上醒目動態英文字幕、前 2 秒視覺鉤子（Hook 標題）與快節奏切鏡，務必符合活動方要求的浮水印、標註帳號或置頂連結規範。\n  4. 發佈後立刻將連結提交至 Whop 活動後台鎖定追蹤，持續覆盤高觀看切片的開場句型，並將這套「歐美切片分發代操」延伸回台灣——幫台灣大型 YouTuber 或企業老闆代做同樣的「切片矩陣分發」收月費！\n- **主要風險與注意事項**：\n  - **品牌審核拒付風險（FORKOFF 審計重點提醒）**：Whop 切片活動是由品牌方人工審核提交的觀看數是否合格（例如剔除異常流量、非目標地區流量或未照規範標註的影片），新手常因沒看清規則或誤選無良小活動而白忙；務必優先挑選**已支付紀錄良好、大額預算池**的活動，且切勿買假流量。\n  - 初期新帳號可能面臨 200–500 觀看的冷啟動期，前 2–4 週需穩定日更養號。\n- **驗證來源**：\n  - [Whop Review 2026: Pricing, Clipping Economics & Real Earnings — FORKOFF](https://forkoff.xyz/blog/clipping/whop-review-deep-dive)（獨立實測分析：2.7% + $0.30 費率、中段與前 10% 收益分佈及審核拒付風險）\n  - [107 Online Business Ideas for 2027: Content Clipping Costs & Earnings — Whop](https://whop.com/blog/online-business-ideas/)（發布日期：2026-11-02，典型收益 $50–$5,000+/月與啟動成本 $0–$200）"
+    },
+    {
+      "id": "2026-12-15_2026-12-15_money_ideas_1",
+      "date": "2026-12-15",
+      "source_file": "2026-12-15_money_ideas.md",
+      "index_in_day": 1,
+      "title": "Saturn Credit（USDat / sUSDat）Season 3「Titan Points」—— 鏈上承接 Nasdaq STRC 約 11.5% 股息＋瓜分 5% 已上幣 $STRN 空投池",
+      "category": "airdrop",
+      "category_label": "空投與早期獎勵",
+      "category_raw": "空投／早期獎勵（RWA 收益型穩定幣＋已上幣項目第 3 季空投）",
+      "difficulty": "低",
+      "difficulty_detail": "低（僅需 EVM 錢包與 USDC，透過 Saturn 應用鑄造 USDat 並質押為 sUSDat 即可自動生息＋累積 Titan Points）",
+      "feasibility_score": 4.0,
+      "feasibility_label": "高",
+      "value_summary": "- 預估收益區間（以投入 $10,000 USD 本金配置一季為例）：",
+      "summary": "- Saturn Credit（獲 YZi Labs、Sora Ventures 等投資，智能合約經 Three Sigma 與 Certora 審計）將 Strategy 於 Nasdaq 掛牌的短期高收益信用工具 STRC（目前年化現金股息約 11.50%，每月調整股息率以維持價格錨定 $100 附近）帶上鏈。 運作方式為雙層結構：以 $USDC 1:1…",
+      "sources": [
+        {
+          "label": "Saturn Credit Airdrop & Season 3 Titan Points — AirdropAlert",
+          "url": "https://airdropalert.com/airdrops/saturn-credit-strategy-strc-yield/"
+        },
+        {
+          "label": "Saturn Credit Airdrop: STRN Vesting Rules Eased — Airdrops.io",
+          "url": "https://airdrops.io/saturn-credit/"
+        }
+      ],
+      "markdown": "## 點子 1：Saturn Credit（USDat / sUSDat）Season 3「Titan Points」—— 鏈上承接 Nasdaq STRC 約 11.5% 股息＋瓜分 5% 已上幣 $STRN 空投池\n\n- **類型標籤**：空投／早期獎勵（RWA 收益型穩定幣＋已上幣項目第 3 季空投）\n- **核心概念與變現邏輯**：\n  - **Saturn Credit**（獲 YZi Labs、Sora Ventures 等投資，智能合約經 Three Sigma 與 Certora 審計）將 Strategy 於 Nasdaq 掛牌的短期高收益信用工具 **STRC**（目前年化現金股息約 **11.50%**，每月調整股息率以維持價格錨定 $100 附近）帶上鏈。\n  - 運作方式為雙層結構：以 `$USDC` 1:1 鑄造由美國國債（M0）支撐的基礎穩定幣 **USDat**，再質押成 **sUSDat**，系統將底層配置轉入 STRC 相關數位信用收益，並以 sUSDat 匯率持續上升的方式自動複利。\n  - **已上幣驗證＋第 3 季新紅利**：原生代幣 **`$STRN` 已於 2026 年 12 月 9 日在 Binance Alpha 正式上線交易**（市值約 1,387 萬美元、24 小時成交量逾 5,245 萬美元），前兩季（各 5% 總量）已自動發放至用戶錢包，免去「空投遙遙無期」的不確定性；緊接著官方啟動 **Season 3（Titan Points）**，明確再撥出**最高 5% `$STRN` 總量（5,000 萬顆）**！且專案排除美國與歐洲經濟區（EEA）用戶，**台灣用戶可正常參與**，邊領約 11.5% 美元複利邊挖已上市代幣空投。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：低（僅需 EVM 錢包與 USDC，透過 Saturn 應用鑄造 USDat 並質押為 sUSDat 即可自動生息＋累積 Titan Points）\n  - **可行性評估**：高（4 / 5 — 代幣已正式上線交易並有前兩季實際發放紀錄，具明確收益底層與合約審計，適合已有閒置美元穩定幣配置需求者）\n  - **門檻與條件**：需投入自有 USDC 本金（收益與積分皆與資金規模及持有天數成正比），並承擔 DeFi 智能合約與底層信用工具風險。\n- **潛在價值評估（USD）**：\n  - **預估收益區間（以投入 $10,000 USD 本金配置一季為例）**：\n    - 底層 sUSDat 年化複利收益（約 11.5% APY）：每季約 **$280 – $290 USD**（全年約 **$1,150 USD**）\n    - Season 3「Titan Points」`$STRN` 空投加成：按目前 `$STRN` 約 $1,387 萬美元市值估算，5% 總量池約值 **$690,000+ USD**（若市值回升則更高），中小型資金（$5,000–$20,000 USD）預估可額外增厚年化報酬 **5% – 20%+**，單季合計預估 **$200 – $1,200+ USD**。\n  - **估算依據**：直接依 Saturn 官方 11.50% STRC 股息基準、2026 年 12 月 9 日 `$STRN` 上市市值與 Season 3 最高 5% 總量配額推算。\n- **具體執行步驟與台灣落地切入點**：\n  1. 準備支援的 EVM 錢包（如 Rabby / MetaMask）與 `$USDC`（切勿使用美國或 EEA IP／VPN）。\n  2. 前往 Saturn Credit 官方應用，詳閱 Season 3「Titan Points」最新規則與倍率加成（例如單純持有 sUSDat 與提供外部 DeFi 流動性的積分權重差異）。\n  3. 以 `$USDC` 1:1 鑄造 `USDat`，再質押為 `sUSDat` 開始同時累積複利收益與 Titan Points。\n  4. 定期檢視 Accountable 提供的底層儲備驗證報告，並留意 Season 3 截止日期與 `$STRN` 鎖倉／解鎖新規。\n- **主要風險與注意事項**：\n  - **底層信用風險**：官方特別提醒，Strategy 的 STRC 雖於 Nasdaq 掛牌，但**並非由 Strategy 的比特幣持倉直接抵押擔保**，若市場信用利差擴大或發行人出現流動性風險，sUSDat 存在脫錨或本金虧損風險。\n  - `$STRN` 代幣價格具高波動性，Season 3 實際美元價值視發幣時幣價與參與 TVL 稀釋程度而定，切勿將全數流動資產單押單一協議。\n- **驗證來源**：\n  - [Saturn Credit Airdrop & Season 3 Titan Points — AirdropAlert](https://airdropalert.com/airdrops/saturn-credit-strategy-strc-yield/)（更新日期：2026-12-09，含 `$STRN` 上幣、11.5% STRC 與 Season 3 5% 配額）\n  - [Saturn Credit Airdrop: STRN Vesting Rules Eased — Airdrops.io](https://airdrops.io/saturn-credit/)（發布日期：2026-12-11，確認 Binance Alpha 上線交易）"
+    },
+    {
+      "id": "2026-12-15_2026-12-15_money_ideas_2",
+      "date": "2026-12-15",
+      "source_file": "2026-12-15_money_ideas.md",
+      "index_in_day": 2,
+      "title": "跨國高時薪 AI 專家評測平台（Mercor / micro1 / Alignerr）—— 搶攻 Audio/Voice（均薪 $173/hr）與工程／金融 Rubrics 美元專案",
+      "category": "bounty",
+      "category_label": "獎勵與賞金機會",
+      "category_raw": "獎勵與賞金機會（高時薪遠端 AI 模型評測與黃金標準 Rubrics 專案）",
+      "difficulty": "中",
+      "difficulty_detail": "中（須具備真實垂直領域專業背景與英文書寫／溝通能力，並通過平台約 15–30 分鐘的 AI 結構化面試或 4–6 小時付費試作評估）",
+      "feasibility_score": 4.0,
+      "feasibility_label": "高",
+      "value_summary": "語言／一般專家專案（$35 – $60/hr，每週 10 小時）：$1,400 – $2,400 USD / 月",
+      "summary": "- 根據 AI Gig Jobs Salary Report（2026 年 12 月 13 日最新發布）追蹤逾 2,500 個公開薪資的 AI 遠端專家職缺，2026 年 3 月至 12 月間 AI 專家平均最高時薪大漲 46%（由 $57/hr 升至 $83/hr），其中頂尖平台平均時薪為：micro1（$106/hr）、Mercor（$100/hr，中位…",
+      "sources": [
+        {
+          "label": "AI Gig Jobs Salary Report 2026 — AI Gig Jobs",
+          "url": "https://www.aigigjobs.com/salary-report"
+        },
+        {
+          "label": "Mercor Review (2026): Pay, AI Interview, Payments & Rules — AI Training Jobs",
+          "url": "https://www.aitrainingjobs.it/mercor-review-ai-training-jobs-projects-and-how-it-works/"
+        }
+      ],
+      "markdown": "## 點子 2：跨國高時薪 AI 專家評測平台（Mercor / micro1 / Alignerr）—— 搶攻 Audio/Voice（均薪 $173/hr）與工程／金融 Rubrics 美元專案\n\n- **類型標籤**：獎勵與賞金機會（高時薪遠端 AI 模型評測與黃金標準 Rubrics 專案）\n- **核心概念與變現邏輯**：\n  - 根據 **AI Gig Jobs Salary Report（2026 年 12 月 13 日最新發布）**追蹤逾 2,500 個公開薪資的 AI 遠端專家職缺，2026 年 3 月至 12 月間 AI 專家平均最高時薪大漲 **46%**（由 $57/hr 升至 **$83/hr**），其中頂尖平台平均時薪為：**micro1（$106/hr）**、**Mercor（$100/hr，中位數 $85/hr，最高 $470/hr）**、**Handshake AI（$96/hr）**、**Alignerr（$84/hr）**。\n  - **驚人領域薪資資訊差**：多數台灣專業人士仍以為 AI 訓練副業是 $15–$20/hr 的低階資料標註，但 2026 年底前線實驗室最缺的是「撰寫黃金標準評分準則（Rubrics）、測試 Agent 邊界漏洞與語音／音訊專家評測」。最新報告顯示 **Audio/Voice（語音／音訊領域）以平均 $173/hr（$40–$200/hr）高居全領域第一名**（比一般入門職缺高出 765%！），此外**數據分析均薪 $97/hr**、**金融 $89/hr（Mercor $60–$180/hr）**、**軟體工程 $88/hr（Mercor $70–$150/hr）**、**晶片設計／資安最高達 $250/hr**，且部分專家訪談（Paid Interview）單次即付 **$1,150 – $2,150 USD**！\n  - 採**每週美元撥款**（多透過 Stripe Connect 或 Wise 週結），每週利用下班或週末投入 10–15 小時，即可穩定賺取媲美歐美全職薪資的美元副業現金流。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：中（須具備真實垂直領域專業背景與英文書寫／溝通能力，並通過平台約 15–30 分鐘的 AI 結構化面試或 4–6 小時付費試作評估）\n  - **可行性評估**：高（4 / 5 — 零資金成本、週結美元現金，特別適合具備語音／AI 工程、軟體開發、晶片設計或金融分析實務背景的台灣專業人士）\n  - **門檻與條件**：需確認個別專案的開放地區（部分專案限美加，但 micro1、Alignerr、Mercor 均有大量標註 `Remote / Worldwide` 的工程、研究、多語系與音訊職缺）；工作時通常需開啟計時追蹤軟體（如 Insightful）紀錄工時。\n- **潛在價值評估（USD）**：\n  - **預估每週／每月副業收益**：\n    - 語言／一般專家專案（$35 – $60/hr，每週 10 小時）：**$1,400 – $2,400 USD / 月**\n    - 語音音訊／軟體工程／金融 Rubrics 專家專案（$80 – $170/hr，每週 10–15 小時）：**$3,200 – $10,200 USD / 月**\n    - 另有推薦獎勵（如 Mercor 推薦成功可拿被推薦者收入的 20%，最高達其時薪 4 倍）與單次深度專家訪談（**$1,150 – $2,150 USD/次**）。\n  - **估算依據**：直接採自 2026 年 12 月 13 日《AI Gig Jobs Salary Report》與 2026 年 11 月 30 日 Mercor 實測薪資與結算規則。\n- **具體執行步驟與台灣落地切入點**：\n  1. **同時註冊 3 大高薪平台搶先建檔**：前往 **micro1**、**Mercor** 與 **Alignerr** 建立英文專業履歷，重點突出你在 **Audio/Voice（語音／聲學／ASR/TTS 工程）**、**AI/ML 軟體工程**、**金融衍生品／量化**或**繁中／英文雙語專家**的實戰履歷與專案成果。\n  2. 優先篩選標示 `Remote`（非 US-only）且時薪 $70/hr 以上的 **Audio/Voice**、**Engineering / ML**、**Finance Rubrics** 職缺投遞，完成 AI 面試時務必展現清晰的評分邏輯（拆解邊界條件、指出模型幻覺與提供可驗證的黃金標準解法）。\n  3. 預先設定好可收美元的 **Stripe Connect / Wise** 收款方式，並嚴格遵守每週五截止前的工時紀錄規範（避免漏報工時不計薪）。\n  4. 切忌只押單一專案（AI 訓練專案常會階段性暫停或提前結案），應在 2–3 個平台維持候選池資格，隨時銜接高時薪新專案。\n- **主要風險與注意事項**：\n  - 屬獨立承攬（Independent Contractor），**無保證工時**，專案可能因客戶訓練階段結束而臨時暫停（時數上限歸零），只適合作為高時薪副業現金流，不宜取代正職穩定保障。\n  - 部分專案要求使用會定時截圖的桌面計時軟體（如 Insightful），**切勿在公司配發筆電上操作**，並須注意與正職合約之競業／保密條款界線。\n- **驗證來源**：\n  - [AI Gig Jobs Salary Report 2026 — AI Gig Jobs](https://www.aigigjobs.com/salary-report)（發布日期：2026-12-13，完整平台與領域時薪排行：Audio/Voice 均薪 $173/hr、micro1 $106/hr、Mercor $100/hr）\n  - [Mercor Review (2026): Pay, AI Interview, Payments & Rules — AI Training Jobs](https://www.aitrainingjobs.it/mercor-review-ai-training-jobs-projects-and-how-it-works/)（更新日期：2026-11-30，確認週結美元、Stripe/Wise 撥款與各領域實領時薪）"
+    },
+    {
+      "id": "2026-12-15_2026-12-15_money_ideas_3",
+      "date": "2026-12-15",
+      "source_file": "2026-12-15_money_ideas.md",
+      "index_in_day": 3,
+      "title": "「歐美 Tier-1 免費計算機／微工具站＋網頁激勵廣告（Web Rewarded Ads）」5–7 倍 eCPM 流量套利模式",
+      "category": "arbitrage",
+      "category_label": "海外資訊差與變現",
+      "category_raw": "海外資訊差／可變現新點子（高 RPM 英文微工具矩陣＋激勵影片廣告變現）",
+      "difficulty": "低～中",
+      "difficulty_detail": "低～中（純前端靜態頁面＋基礎 SEO 即可上線，無須維護複雜後端或客服；核心挑戰在於精準挑選「美區有搜尋量、大站懶得細分」的長尾計算機／微工具關鍵字）",
+      "feasibility_score": 4.0,
+      "feasibility_label": "高",
+      "value_summary": "單一工具站達 30,000 – 75,000 美區月瀏覽量：展示廣告（$18–$35 RPM）約 $600 – $2,000 USD/月 ＋ 結果頁疊加 Web Rewarded Ads（約 6 倍 eCPM、10% 點看率）額外增厚 $300 – $1,200 USD/月 ＋ ",
+      "summary": "- 台灣多數做內容或工具站的開發者只做中文流量掛 AdSense（台灣／亞洲區 RPM 往往不到 $1–$3 USD），但 Tier-1 歐美市場（美／英／加／澳）的財稅、SaaS 成本、廣告收益、貸款與商業計算機工具頁，單純一般展示廣告（AdSense）的 RPM 就可高達 $18 – $35 USD（僅需 30,000–75,000 美國月瀏覽量，廣告收…",
+      "sources": [
+        {
+          "label": "Rewarded Ads Revenue Calculator for Websites — Publisher Growth",
+          "url": "https://publishergrowth.io/tools/rewarded-ads-calculator/"
+        },
+        {
+          "label": "AdSense Revenue Calculator & Tier-1 RPM Benchmarks — KhrisDigital",
+          "url": "https://khrisdigital.com/tools/adsense-revenue-calculator/"
+        },
+        {
+          "label": "50 Best High-CPM Niches & Affiliate Benchmarks (2026) — YouTubeToolsHub",
+          "url": "https://www.youtubetoolshub.com/blog/best-youtube-niches-2026"
+        }
+      ],
+      "markdown": "## 點子 3：「歐美 Tier-1 免費計算機／微工具站＋網頁激勵廣告（Web Rewarded Ads）」5–7 倍 eCPM 流量套利模式\n\n- **類型標籤**：海外資訊差／可變現新點子（高 RPM 英文微工具矩陣＋激勵影片廣告變現）\n- **核心概念與變現邏輯**：\n  - 台灣多數做內容或工具站的開發者只做中文流量掛 AdSense（台灣／亞洲區 RPM 往往不到 $1–$3 USD），但 **Tier-1 歐美市場（美／英／加／澳）**的財稅、SaaS 成本、廣告收益、貸款與商業計算機工具頁，單純一般展示廣告（AdSense）的 **RPM 就可高達 $18 – $35 USD**（僅需 30,000–75,000 美國月瀏覽量，廣告收入即可達 **$1,350 – $3,125 USD/月**，遠勝低價區 200,000 瀏覽量）。\n  - **2026 年最新變現槓桿——Web Rewarded Ads（網頁激勵廣告）**：過去「看 15–30 秒短影片解鎖進階功能／下載」多用於手遊 App，但隨著 Google Ad Manager 網頁激勵廣告在 2025–2026 年成熟（如 Softonic 公開案例），海外站長開始將其導入免費工具網站的「結果頁／PDF 報告匯出／CSV 下載頁」。根據 **Publisher Growth（2026 年 12 月 7 日更新）**估算模型，**網頁激勵廣告的 eCPM 約為一般展示廣告的 5–7 倍（基準約 6 倍）**，且只要解鎖價值明確，用戶主動點看率（Opt-in Rate）可達 **10% 以上**！\n  - 結合 AI 程式開發（Vercel / Cloudflare Pages 幾乎零主機費），一人可快速部署數十個鎖定歐美長尾高意圖關鍵字的免費英文計算機／轉換器頁面，免強迫註冊刷卡，直接靠「高 RPM 展示廣告＋高倍數網頁激勵廣告＋高佣金聯盟（如 SaaS／金融工具 CPA $20–$200）」疊加變現。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：低～中（純前端靜態頁面＋基礎 SEO 即可上線，無須維護複雜後端或客服；核心挑戰在於精準挑選「美區有搜尋量、大站懶得細分」的長尾計算機／微工具關鍵字）\n  - **可行性評估**：高（4 / 5 — 啟動成本僅網域費約 $10–$15 USD/年，不涉及收單金流或退款糾紛，且一旦排上 Google 自然搜尋即成為 24 小時自動印鈔的數位資產）\n  - **門檻與條件**：前 2–4 個月為 SEO 索引與累積流量期；導入 Google Ad Manager 網頁激勵廣告需網站先累積一定自然流量與通過廣告合規審核（初期可先掛 AdSense＋聯盟連結驗證流量）。\n- **潛在價值評估（USD）**：\n  - **預估月收區間**：\n    - 單一工具站達 30,000 – 75,000 美區月瀏覽量：展示廣告（$18–$35 RPM）約 **$600 – $2,000 USD/月** ＋ 結果頁疊加 Web Rewarded Ads（約 6 倍 eCPM、10% 點看率）額外增厚 **$300 – $1,200 USD/月** ＋ 高單價 SaaS／金融聯盟連結，合計約 **$1,000 – $3,500 USD / 月**。\n    - 經營 3–5 個垂直微工具站矩陣：**$3,000 – $10,000+ USD / 月**（且具備在 Acquire.com／Flippa 以 24–36 倍月利潤出場的資產價值）。\n  - **估算依據**：參考 KhrisDigital 2026 年美區 AdSense RPM 模型（75,000 瀏覽量 × $18 RPM \\= $1,350/月；Tier-1 高價值區 $20–$35 RPM）與 Publisher Growth 2026 年 12 月 7 日網頁激勵廣告 5–7 倍 eCPM 計算基準。\n- **具體執行步驟與台灣落地切入點**：\n  1. **鎖定美區高 CPC 利基計算機題目（避開紅海通用計算機）**：優先挑選高商業意圖但細分的英文計算需求，例如：\n     - **跨境／創作者收益類**：特定平台抽成與淨利計算機（Etsy / Shopify / TikTok Shop / Substack / Stripe 跨境手續費與毛利計算機）。\n     - **美國各州／特定行業財稅與合規類**：美國 50 州獨立承攬稅（1099 Tax）、特定州房產過戶費、商業太陽能／電動車回本試算（搭配 Programmatic SEO 一次生成 50 州專屬頁面）。\n     - **AI / 雲端成本類**：各家 LLM Token 費用、GPU 租用與雲端架構月費比價試算工具。\n  2. 用 AI 工具在 Cloudflare Pages／Vercel 上打造極速載入的純前端英文計算機網站，確保介面乾淨、即時互動，並在下方附上公式說明、常見問題（FAQ）與可下載的 PDF／CSV 報表按鈕。\n  3. **分階段變現**：初期上線先配置 Google AdSense 與對應高佣金聯盟連結（如財稅軟體、雲端服務、VPS 或金融帳戶 CPA $20–$200/單）；待自然流量突破 10,000–30,000 月瀏覽量後，透過 Google Ad Manager 或合規發布商夥伴在「匯出完整 PDF 報告／批次 CSV 下載」按鈕掛上 **Web Rewarded Ads**，讓免費用戶自願看 15 秒廣告解鎖進階報表。\n  4. 追蹤 Google Search Console 中表現最好的長尾查詢詞，針對高轉化主題持續擴充子工具頁面，形成複利流量池。\n- **主要風險與注意事項**：\n  - Google 近年嚴格打擊純 AI 拼湊的「低品質大量生成頁面（Scaled Content Abuse）」，每個工具頁必須提供**真實可互動、公式準確且有明確數據來源**的實用計算體驗，切忌產出空殼文字頁。\n  - 網頁激勵廣告必須明確標示「觀看廣告即可解鎖下載」，不可誘導誤觸或遮蔽核心內容，以防違反 Google 廣告政策遭停權。\n- **驗證來源**：\n  - [Rewarded Ads Revenue Calculator for Websites — Publisher Growth](https://publishergrowth.io/tools/rewarded-ads-calculator/)（更新日期：2026-12-07，確認網頁激勵廣告約為展示 eCPM 5–7 倍與 10%+ 點看率）\n  - [AdSense Revenue Calculator & Tier-1 RPM Benchmarks — KhrisDigital](https://khrisdigital.com/tools/adsense-revenue-calculator/)（美區 Tier-1 RPM $18–$35 與流量收益公式核實）\n  - [50 Best High-CPM Niches & Affiliate Benchmarks (2026) — YouTubeToolsHub](https://www.youtubetoolshub.com/blog/best-youtube-niches-2026)（更新日期：2026-12-05，高價值財稅／SaaS／保險主題與聯盟佣金對照）"
+    },
+    {
+      "id": "2026-12-14_2026-12-14_money_ideas_1",
+      "date": "2026-12-14",
+      "source_file": "2026-12-14_money_ideas.md",
+      "index_in_day": 1,
+      "title": "Kaisar Network（Base 鏈可驗證交易智能 DePIN）免 GPU 閒置 CPU 掛機賺 $vKAI 空投",
+      "category": "airdrop",
+      "category_label": "空投與早期獎勵",
+      "category_raw": "空投／早期獎勵（Base 鏈上 DePIN 算力掛機節點）",
+      "difficulty": "低",
+      "difficulty_detail": "低（安裝桌面端節點軟體、輸入 6 位數配對碼即可掛機，搭配每日簽到領 20 XP 與常態任務）",
+      "feasibility_score": 4.0,
+      "feasibility_label": "高",
+      "value_summary": "- 預估單一節點帳號收益：$50 – $500 USD（單次 TGE 空投；若搭配穩定多日簽到與有效邀請最高 50 人/月，有機會上探 $500 – $1,500+ USD）",
+      "summary": "- Kaisar 是部署於 Base 生態的去中心化算力網路，專注提供「可驗證交易智能（Verifiable Trading Intelligence）」運算。團隊於 2026 年 5 月宣布累計籌集與創造 400 萬美元資金（包含 Outlier Ventures、Borderless Capital、Arche Fund 參與的 100 萬美元 Pre-…",
+      "sources": [
+        {
+          "label": "Kaisar Airdrop: Earn vKAI for $KAI Rewards Post-TGE — AirdropAlert",
+          "url": "https://airdropalert.com/airdrops/kaisar-depin-protocol/"
+        },
+        {
+          "label": "Base Airdrops — AirdropAlert",
+          "url": "https://airdropalert.com/base-airdrops/"
+        }
+      ],
+      "markdown": "## 點子 1：Kaisar Network（Base 鏈可驗證交易智能 DePIN）免 GPU 閒置 CPU 掛機賺 $vKAI 空投\n\n- **類型標籤**：空投／早期獎勵（Base 鏈上 DePIN 算力掛機節點）\n- **核心概念與變現邏輯**：\n  - **Kaisar** 是部署於 Base 生態的去中心化算力網路，專注提供「可驗證交易智能（Verifiable Trading Intelligence）」運算。團隊於 2026 年 5 月宣布累計籌集與創造 **400 萬美元**資金（包含 Outlier Ventures、Borderless Capital、Arche Fund 參與的 100 萬美元 Pre-Seed 輪）。\n  - **零本金、免高階顯卡**：舊版 ZeroNode／OneNode 已於 2026 年 11 月退役（舊版紀錄與未領 `$USDC` 獎勵保留並承諾最晚於 2027/6/30 開放領取），現已全面轉入新版 **Kaisar Node**（2026 年 12 月 9 日更新）。Provider 節點僅需使用一般電腦的閒置 **CPU**（支援 Windows、macOS、Linux），無須購買 GPU 或付費授權，掛機即可持續累積 **`vKAI`**、XP 與 Season Tickets。\n  - 官方已明確確認 TGE 後將把 **`vKAI` 轉換為 Base 鏈上的 `$KAI` 空投獎勵**，且兌換比例將於上幣前至少 30 天公告。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：低（安裝桌面端節點軟體、輸入 6 位數配對碼即可掛機，搭配每日簽到領 20 XP 與常態任務）\n  - **可行性評估**：高（4 / 5 — 零資金成本、免獨立顯卡，且專案具備機構融資與舊版 `$USDC` 兌現條款，適合利用閒置電腦或備用機低耗能累積）\n  - **門檻與條件**：需自備可長時間開機的電腦或輕量主機，以及 Google 帳號與 Passkey 安全驗證（軟體尚未完成系統簽章，安裝時可能觸發 Windows SmartScreen 或 macOS Gatekeeper 提示，建議部署於專用備用機或隔離虛擬機）。\n- **潛在價值評估（USD）**：\n  - **預估單一節點帳號收益**：**$50 – $500 USD**（單次 TGE 空投；若搭配穩定多日簽到與有效邀請最高 50 人/月，有機會上探 **$500 – $1,500+ USD**）\n  - **估算依據**：參考同類 Base／Solana 輕量 DePIN 節點空投（如早期 Grass 掛機節點）之單號分配區間與 Kaisar 400 萬美元融資量級保守估算，屬「近乎零邊際成本」的非對稱報酬。\n- **具體執行步驟與台灣落地切入點**：\n  1. 前往 Kaisar 平台以 Google 帳號註冊並設定 Passkey（若有邀請碼可直接跳過排隊）。\n  2. 在隔離的備用電腦、舊筆電或虛擬機上下載對應系統（Windows / macOS / Linux）的 **Kaisar Node**，啟動後選擇 `Provider` 並輸入 Node Hub 產生的 6 位數配對碼完成綁定。\n  3. 每日花 1 分鐘完成 Missions 頁面簽到（20 XP＋連續簽到加成）與每週／賽季任務，於 Rewards 頁面追蹤 `vKAI` 累積進度。\n  4. 若有社群影響力，可分享實測教學邀請真實好友（每季推薦上限約 2,000 XP 與 10 張 Season Tickets，邀請 3 位皆有掛節點的好友另加 150 XP）。\n- **主要風險與注意事項**：\n  - 節點客戶端目前尚待官方完成 OS 程式碼簽章，**強烈建議安裝於獨立備用機或虛擬機**，避免與存放私鑰或敏感資料的主力工作機混用。\n  - `vKAI` 轉 `$KAI` 的最終兌換比例與 TGE 日期尚未定案，須承擔電費與時間機會成本。\n- **驗證來源**：\n  - [Kaisar Airdrop: Earn vKAI for $KAI Rewards Post-TGE — AirdropAlert](https://airdropalert.com/airdrops/kaisar-depin-protocol/)（2026-12-09 更新，完整節點與獎勵規則）\n  - [Base Airdrops — AirdropAlert](https://airdropalert.com/base-airdrops/)（Base 生態 DePIN 列表核實）"
+    },
+    {
+      "id": "2026-12-14_2026-12-14_money_ideas_2",
+      "date": "2026-12-14",
+      "source_file": "2026-12-14_money_ideas.md",
+      "index_in_day": 2,
+      "title": "ElevenLabs Voice Library「稀缺繁中／雙語專業聲紋」授權被動美元分潤（含實測折損避坑策略）",
+      "category": "bounty",
+      "category_label": "獎勵與賞金機會",
+      "category_raw": "獎勵與賞金機會（AI 語音素材長期版稅分潤）",
+      "difficulty": "低～中",
+      "difficulty_detail": "低～中（無須寫程式，門檻在於具備安靜錄音環境、電容式麥克風，以及 1–3 小時穩定語調與發音的專業朗讀品質）",
+      "feasibility_score": 4.0,
+      "feasibility_label": "高",
+      "value_summary": "單一一般聲紋（長尾使用）：$50 – $300 USD / 月",
+      "summary": "- 全球領先語音 AI 平台 ElevenLabs 開放創作者錄製個人專業聲紋克隆（Professional Voice Clone）並上架至 Voice Library，授權給 ElevenLabs Reader App（有聲書與文章朗讀）與 ElevenAgents（企業 AI 語音客服與代理）使用，每當付費用戶選用你的聲音生成語音，系統即按每 1,00…",
+      "sources": [
+        {
+          "label": "The ElevenLabs Voice Library Addendum — ElevenLabs",
+          "url": "https://elevenlabs.io/vla"
+        },
+        {
+          "label": "ElevenLabs Has a Creator Problem: Real Payout Audit — 11laudit.com",
+          "url": "https://11laudit.com/"
+        },
+        {
+          "label": "ElevenLabs API & Plan Pricing 2026 — Katteb",
+          "url": "https://katteb.com/blog/elevenlabs-ai-agent/"
+        }
+      ],
+      "markdown": "## 點子 2：ElevenLabs Voice Library「稀缺繁中／雙語專業聲紋」授權被動美元分潤（含實測折損避坑策略）\n\n- **類型標籤**：獎勵與賞金機會（AI 語音素材長期版稅分潤）\n- **核心概念與變現邏輯**：\n  - 全球領先語音 AI 平台 **ElevenLabs** 開放創作者錄製個人專業聲紋克隆（Professional Voice Clone）並上架至 **Voice Library**，授權給 **ElevenLabs Reader App**（有聲書與文章朗讀）與 **ElevenAgents**（企業 AI 語音客服與代理）使用，每當付費用戶選用你的聲音生成語音，系統即按**每 1,000 字元**結算美元現金分潤。\n  - **2026 年海外實測真相（去除浮誇預期）**：官方對選擇 2 年通知期（Notice Period）的創作者顯示預估費率為每 1,000 字元 **$0.03 USD**；根據 2026 年 1 月一位上架 6 組聲紋、吸引逾 18 萬名用戶與 14.9 億字元調用的海外創作者公開查核數據（`11laudit.com`），因大量調用來自不計費的免費用戶，實際入帳金額比官方預估低 64%（官方預估 $44,878 USD，**實際領到 $15,401 USD**）。即使大幅打折，這仍代表「**一次性錄音數小時，兩年內換取逾 $15,000 USD 的純被動美元現金流**」。\n  - **台灣資訊差**：Voice Library 上的英文通用男／女聲已極度擁擠，但**高品質、無雜音的「自然台灣腔繁體中文」「中英雙語無縫切換（適合科技、財經解說或企業客服）」**仍高度稀缺！隨著 ElevenAgents 企業語音代理在亞洲市場擴張，乾淨且具辨識度的中文／雙語聲紋更容易被企業付費 API 選中（付費用戶佔比遠高於一般免費用戶）。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：低～中（無須寫程式，門檻在於具備安靜錄音環境、電容式麥克風，以及 1–3 小時穩定語調與發音的專業朗讀品質）\n  - **可行性評估**：高（4 / 5 — 一次錄製上架後即可全自動領取被動版稅，無須日常維運，特別適合聲音清晰或熟悉語音處理／收音技術者）\n  - **門檻與條件**：需訂閱 ElevenLabs Creator 方案（$22 USD/月，錄製訓練上架完成後可視需要評估方案），並完成真人聲紋身分驗證與同意 Voice Library Addendum 授權條款。\n- **潛在價值評估（USD）**：\n  - **預估被動收益區間**：\n    - 單一一般聲紋（長尾使用）：**$50 – $300 USD / 月**\n    - 命中高需求場景（如企業客服 ElevenAgents、財經／有聲書專屬繁中或雙語聲紋，多組角色配置）：**$300 – $1,500+ USD / 月**（兩年累計可達 **$3,000 – $15,000+ USD**）\n  - **估算依據**：參考 `11laudit.com` 2026 年 1 月公開之實領對帳單（6 組聲紋實領 $15,401 USD，已扣除 64% 免費層折損），以保守實領率推估。\n- **具體執行步驟與台灣落地切入點**：\n  1. **鎖定「付費企業愛用」的聲紋定位**：不要錄製平淡無奇的通用朗讀，針對高付費率場景設計 2–3 種差異化人設：\n     - **專業台灣腔企業客服／助理音**（語速適中、親切清晰、擅長中英夾雜唸法，專攻 ElevenAgents 付費 API 調用）。\n     - **沉穩財經／科技說書人音**（專攻 YouTube 解說、Podcast 與 Reader App 長文朗讀）。\n  2. 在低底噪環境使用專業麥克風錄製 30 分鐘至 2 小時高品質乾聲（44.1kHz/48kHz WAV，做好基礎降噪與音量標準化，切忌過度壓縮或加殘響）。\n  3. 訂閱 Creator 方案（$22 USD/月）建立 Professional Voice Clone，通過驗證後上架 Voice Library，**務必勾選開啟 Reader App 與 ElevenAgents 授權**，並撰寫精準的英文＋中文標籤（如 `Taiwanese Mandarin`, `Bilingual Chinese English`, `Conversational`, `Customer Support`）提升搜尋能見度。\n  4. 根據自身意願設定合適的通知期（Notice Period 越長分潤比例越高，但下架等待期也越長），每月追蹤後台付費字元消耗與各場景轉化率。\n- **主要風險與注意事項**：\n  - **版稅縮水風險**：免費用戶調用不計分潤，切勿以官方預估計算機直接當作保底收入；應刻意優化標籤與音質以吸引付費商業／API 客戶。\n  - **肖像與聲紋授權條款**：上架即代表授權平台付費用戶於合規範圍內使用你的 AI 聲紋，且若設定較長 Notice Period，未來想撤回聲音須等待期滿，上傳前務必詳閱《Voice Library Addendum》。\n- **驗證來源**：\n  - [The ElevenLabs Voice Library Addendum — ElevenLabs](https://elevenlabs.io/vla)（更新日期：2026-03-06，Reader App 與 ElevenAgents 美元分潤條款）\n  - [ElevenLabs Has a Creator Problem: Real Payout Audit — 11laudit.com](https://11laudit.com/)（2026-01 公開實測數據：6 組聲音實領 $15,401 USD 與免費層折損分析）\n  - [ElevenLabs API & Plan Pricing 2026 — Katteb](https://katteb.com/blog/elevenlabs-ai-agent/)（更新日期：2026-10-12，Creator 方案 $22/月成本核實）"
+    },
+    {
+      "id": "2026-12-14_2026-12-14_money_ideas_3",
+      "date": "2026-12-14",
+      "source_file": "2026-12-14_money_ideas.md",
+      "index_in_day": 3,
+      "title": "「3,000 人高淨值垂直 B2B 電子報＋贊助／職缺牆」AI 輔助輕資產媒體模式",
+      "category": "arbitrage",
+      "category_label": "海外資訊差與變現",
+      "category_raw": "海外資訊差／可變現新點子（高 CPM 垂直 B2B 電子報與利基職缺牆）",
+      "difficulty": "低～中",
+      "difficulty_detail": "低～中（Beehiiv 內建開箱即用的訂閱頁、推薦裂變機制、Ad Network 與收款系統；核心壁壘在於選定高付費意願受眾與維持每週 1–2 期的高含金量洞察）",
+      "feasibility_score": 4.0,
+      "feasibility_label": "高",
+      "value_summary": "1,000 – 3,000 名精準 B2B 訂戶階段：$1,000 – $5,000 USD / 月（每月 2–4 檔直接贊助 $500–$1,000/檔 ＋ Beehiiv Ad Network／Boosts ＋ 聯盟或職缺刊登）",
+      "summary": "- 多數台灣內容創作者仍認為電子報要養到數萬、十萬訂戶才能靠廣告賺錢，但 2026 年海外 Beehiiv 創作者生態已驗證「超精準小名單高變現」公式：電子報代理 In-box 創辦人 Gavin Hewitson 於 2026 年 10 月公開實績，僅憑 2,415 – 3,000 名精準 B2B 訂戶，透過直接贊助、推薦網絡與延伸服務，每月穩定創造 $1…",
+      "sources": [
+        {
+          "label": "An Honest Review of Beehiiv for B2B and Newsletters — In-box",
+          "url": "https://in-box.com/insights/beehiiv-email-platform-honest-review"
+        },
+        {
+          "label": "12 Newsletter Business Ideas (2026) — IdeaProof",
+          "url": "https://ideaproof.io/lists/newsletter-business-ideas-2026"
+        }
+      ],
+      "markdown": "## 點子 3：「3,000 人高淨值垂直 B2B 電子報＋贊助／職缺牆」AI 輔助輕資產媒體模式\n\n- **類型標籤**：海外資訊差／可變現新點子（高 CPM 垂直 B2B 電子報與利基職缺牆）\n- **核心概念與變現邏輯**：\n  - 多數台灣內容創作者仍認為電子報要養到數萬、十萬訂戶才能靠廣告賺錢，但 2026 年海外 **Beehiiv** 創作者生態已驗證「**超精準小名單高變現**」公式：電子報代理 In-box 創辦人 Gavin Hewitson 於 **2026 年 10 月**公開實績，僅憑 **2,415 – 3,000 名精準 B2B 訂戶**，透過直接贊助、推薦網絡與延伸服務，每月穩定創造 **$1,000 – $5,000 USD/月**。\n  - 根據 **IdeaProof 2026 年電子報商業模式數據**，垂直行業 B2B 電子報的廣告千次曝光成本（CPM）高達 **$50+ USD**，單篇贊助報價落在 **$500 – $3,000 USD**；若再整合「**付費利基職缺牆（Paid Job Board Add-On）**」，每筆企業刊登費更可收 **$299 – $999 USD**。\n  - **資訊差與 AI 槓桿**：結合自動化情報蒐集與整理管線（每天／每週自動抓取、去噪、結構化整理垂直領域最新情報），一人即可用極低時間成本維持媲美專業分析師的出刊品質。台灣在「英文跨境細分領域」（如台灣／亞洲半導體與 AI 硬體供應鏈週報、亞太加密量化與鏈上動態）擁有天然地理與語言資訊差，向歐美 B2B 廠商收取美元贊助費具極高匯率與客單價優勢。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：低～中（Beehiiv 內建開箱即用的訂閱頁、推薦裂變機制、Ad Network 與收款系統；核心壁壘在於選定高付費意願受眾與維持每週 1–2 期的高含金量洞察）\n  - **可行性評估**：高（4 / 5 — 啟動成本低於 $100 USD/月，結合既有的 AI 自動化研究流程即可將每期寫作時間壓縮至 1–2 小時，且不依賴單一社群演算法）\n  - **門檻與條件**：前 3–6 個月為冷啟動期，需透過 X / LinkedIn / Reddit 拆解高價值圖表或數據帖將精準讀者導流至電子報，目標先突破 1,000–2,000 名高開信率（40%+）訂戶。\n- **潛在價值評估（USD）**：\n  - **預估月收區間**：\n    - 1,000 – 3,000 名精準 B2B 訂戶階段：**$1,000 – $5,000 USD / 月**（每月 2–4 檔直接贊助 $500–$1,000/檔 ＋ Beehiiv Ad Network／Boosts ＋ 聯盟或職缺刊登）\n    - 5,000+ 名訂戶成熟期：**$5,000 – $15,000+ USD / 月**\n  - **估算依據**：直接對標 In-box 創辦人 2026 年 10 月公開之 3,000 訂戶月收 $1,000–$5,000 USD 實績，以及 IdeaProof 2026 年整理之 B2B 電子報贊助（$500–$3,000/檔）與付費職缺牆（$299–$999/筆）市場行情。\n- **具體執行步驟與台灣落地切入點**：\n  1. **選定具「高客單價贊助商」的垂直主題（二選一）**：\n     - **英文全球市場（高美元 CPM 首推）**：例如 *Taiwan & Asia AI Hardware / Semiconductor Supply Chain Brief*（面向歐美避險基金、硬體創投、晶片採購主管）或 *Quant & On-Chain Perps Weekly*（面向加密交易員與協議方，贊助商預算最豐厚）。\n     - **台灣在地高客單價 B2B**：例如「台灣中小企業 AI 自動化與降本實戰週報」，贊助商可對接 SaaS 代理商、雲端廠商與企業培訓機構。\n  2. 以 **Beehiiv** 建立品牌電子報網站，啟用內建的推薦獎勵機制（邀請 3 位同行送一份獨家資料表／模板）與 Boosts 跨報互推成長。\n  3. **AI 自動化研究＋人工提煉觀點**：利用自動化情報腳本每週彙整一手財報、法說會、鏈上數據或海外論壇訊號，人工只專注加上「3 句別人沒看到的犀利解讀與可執行結論」，確保開信率維持在 40%–50% 以上。\n  4. 訂戶突破 1,000 人即可開放「贊助媒體包（Media Kit）」並主動寄信給該領域剛拿融資的 SaaS／AI／Web3 專案方，搭配在電子報底部嵌入付費職缺牆（首推免費換轉發，累積流量後改收 $299+/筆）。\n- **主要風險與注意事項**：\n  - 前 2–3 個月幾乎無現金流，最常見失敗原因為「主題太寬泛（如泛 AI 新聞）」導致淪為紅海競爭或中途斷更；務必把受眾切得極窄、極具體。\n  - 若純由 AI 生成缺乏獨家數據或實戰觀點，開信率會迅速下滑，將無法賣出高單價 B2B 贊助。\n- **驗證來源**：\n  - [An Honest Review of Beehiiv for B2B and Newsletters — In-box](https://in-box.com/insights/beehiiv-email-platform-honest-review)（更新日期：2026-10-30，實證 2,415–3,000 訂戶月收 $1,000–$5,000 USD）\n  - [12 Newsletter Business Ideas (2026) — IdeaProof](https://ideaproof.io/lists/newsletter-business-ideas-2026)（2026 年 B2B 電子報 $50+ CPM、$500–$3,000 贊助與 $299–$999 職缺牆定價）"
+    },
+    {
+      "id": "2026-12-13_2026-12-13_money_ideas_1",
+      "date": "2026-12-13",
+      "source_file": "2026-12-13_money_ideas.md",
+      "index_in_day": 1,
+      "title": "Ghostdrive（Base 鏈去中心化私密 AI 記憶網路）激勵測試網（9.63% $DRIVE 總量社群池，2027/3/6 主網目標）",
+      "category": "airdrop",
+      "category_label": "空投與早期獎勵",
+      "category_raw": "空投／早期獎勵（Base Sepolia AI 隱私儲存與 DePIN 測試網）",
+      "difficulty": "低",
+      "difficulty_detail": "低（基礎互動零成本、免本金）；若進階運行儲存節點或提交開源 PR 則為中。",
+      "feasibility_score": 4.0,
+      "feasibility_label": "高",
+      "value_summary": "一般日常互動＋節點上線帳號：$50 – $500 USD（單次）",
+      "summary": "- Ghostdrive 是部署於 Base 生態的去中心化資料與「私密 AI 記憶（Private AI Memory）」網路，讓個人、企業與 AI Agent 能安全儲存、管理與共享資料。團隊已入選 Cointelegraph Accelerator 並獲得 Filecoin Foundation 5 萬美元 Open Grant。 代幣 $DRIVE …",
+      "sources": [
+        {
+          "label": "Ghostdrive Airdrop: Earn Points for $DRIVE on Testnet — AirdropAlert",
+          "url": "https://airdropalert.com/airdrops/ghostdrive-testnet/"
+        },
+        {
+          "label": "Base Airdrops & News — AirdropAlert",
+          "url": "https://airdropalert.com/blogs/blockchain/base/"
+        }
+      ],
+      "markdown": "## 點子 1：Ghostdrive（Base 鏈去中心化私密 AI 記憶網路）激勵測試網（9.63% $DRIVE 總量社群池，2027/3/6 主網目標）\n\n- **類型標籤**：空投／早期獎勵（Base Sepolia AI 隱私儲存與 DePIN 測試網）\n- **核心概念與變現邏輯**：\n  - **Ghostdrive** 是部署於 Base 生態的去中心化資料與「私密 AI 記憶（Private AI Memory）」網路，讓個人、企業與 AI Agent 能安全儲存、管理與共享資料。團隊已入選 **Cointelegraph Accelerator** 並獲得 **Filecoin Foundation 5 萬美元 Open Grant**。\n  - 代幣 `$DRIVE` 總量固定為 **3.69 億顆**，官方明確保留 **9.63%（35,534,700 顆 `$DRIVE`）**作為社群獎勵池。目前激勵測試網完全免費開放，**公開主網目標上線日為 2027 年 3 月 6 日**（尚有近 3 個月累積窗口）。\n  - **工程師與進階用戶高分套利（資訊差）**：不同於一般只靠枯燥點擊的測試網，Ghostdrive 官方積分體系大幅獎勵實質貢獻——除了每日零成本領水（369 `tDRIVE`/天）、上傳測試檔與 Ghost AI 對話外，還可透過**運行儲存節點（驗證上線每日 +10 分）**、**提交 Bug 回報（50 / 200 / 1,000 分）**、**開源 PR 程式碼貢獻（100–500 分）**、**知識庫貢獻（150 分）**與 **DAO 提案（100 分）**拉開與一般撸毛帳號的差距。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：低（基礎互動零成本、免本金）；若進階運行儲存節點或提交開源 PR 則為中。\n  - **可行性評估**：高（4 / 5 — 具 Filecoin 基金會補助與明確的 2027 年 3 月主網目標日，且開源貢獻／Bug 回報積分權重極高，對有技術背景的參與者極為有利）\n  - **門檻與條件**：使用獨立測試用錢包註冊並妥善離線備份 24 組助記詞，測試期切勿上傳真實機密個資（僅用測試檔案）。\n- **潛在價值評估（USD）**：\n  - **預估單一帳號收益**：\n    - 一般日常互動＋節點上線帳號：**$50 – $500 USD**（單次）\n    - 進階提交 Bug 回報／合併 GitHub PR 技術貢獻者：**$500 – $3,000+ USD**（依最終 DAO 分配比例與 `$DRIVE` 上線市值而定）\n  - **估算依據**：以 9.63% 社群獎勵池（3,553 萬顆 `$DRIVE`）對應一般 Base 生態 AI/DePIN 項目初始 FDV（$2,000 萬 – $1 億美元）推估，社群池總值約 $190 萬 – $960 萬 USD，高權重技術貢獻者與早期節點通常分得顯著超額配額。\n- **具體執行步驟與台灣落地切入點**：\n  1. 使用專用測試錢包前往 Ghostdrive 官網點擊 `Start free` 完成註冊，並立即至 `Settings → Profile → Back up now` 離線備份 24 組助記詞。\n  2. 完成初始激活任務：上傳非敏感範例檔至 Drive、打開 Terminal 與 Ghost AI 對話、鑄造 Ghost Name，並於首頁 First steps 領取每日 **369 顆 `tDRIVE`**（Base Sepolia 測試網）。\n  3. **高分差異化策略**：優先嘗試建立個人化 Agent Skill、測試產品邊界條件提交有價值的 Bug Report（單筆最高 1,000 分），或檢視其開源儲存庫提交實質 PR（100–500 分），同時評估在閒置主機／VPS 上部署儲存節點賺取每日 10 分穩定上線積分。\n  4. 解鎖個人邀請碼後，可於社群分享教學筆記累積確認推薦（被邀請者完成初始任務並滿 7 天後生效）。\n- **主要風險與注意事項**：\n  - 專案智能合約與網路獨立審計目前仍在進行中，且最終 `tDRIVE` 與 Points 轉為 `$DRIVE` 的兌換比例將由 DAO 決定，非保證固定收益。\n  - 嚴禁上傳個人身分證件、私鑰或商業機密至測試網空間，並全程使用與主網資產隔離的測試錢包。\n- **驗證來源**：\n  - [Ghostdrive Airdrop: Earn Points for $DRIVE on Testnet — AirdropAlert](https://airdropalert.com/airdrops/ghostdrive-testnet/)（完整積分規則、9.63% 總量與 2027-03-06 主網目標）\n  - [Base Airdrops & News — AirdropAlert](https://airdropalert.com/blogs/blockchain/base/)（更新日期：2026-12-01）"
+    },
+    {
+      "id": "2026-12-13_2026-12-13_money_ideas_2",
+      "date": "2026-12-13",
+      "source_file": "2026-12-13_money_ideas.md",
+      "index_in_day": 2,
+      "title": "Google Kaggle「Name That LLM」AI 模型指紋辨識競賽（$50,000 USD 現金池，前 10 名皆獲 $5,000 USD）",
+      "category": "bounty",
+      "category_label": "獎勵與賞金機會",
+      "category_raw": "獎勵與賞金機會（Kaggle 官方 NLP / AI 文本溯源競賽）",
+      "difficulty": "中～高",
+      "difficulty_detail": "中～高（需具備 NLP 文本分類、微調開源 Encoder/LLM、文體特徵工程與模型集成 Ensemble 能力）",
+      "feasibility_score": 3.5,
+      "feasibility_label": "中",
+      "value_summary": "- 預估得獎收益：$5,000 USD（第 1–10 名固定現金獎；單人獨得 $5,000 USD，2–3 人組隊每人約 $1,667 – $2,500 USD）",
+      "summary": "- 由 Kaggle（Google） 主辦的國際機器學習競賽 Name That LLM，挑戰參賽者僅憑單一段匿名短文，利用用詞習慣、語氣、句構與統計指紋特徵，準確辨識出是由 6 大機構共 18 款前沿語言模型中的哪一款所生成（涵蓋 OpenAI GPT-5.5/5.6/6-astra、Google Gemini 3.1/3.6/3.7/3.8、Anthro…",
+      "sources": [
+        {
+          "label": "Name That LLM — Kaggle Official Competition",
+          "url": "https://www.kaggle.com/competitions/name-that-llm"
+        },
+        {
+          "label": "Name That LLM Kaggle Competition (2027): $50,000 Prizes — Startup Grants India",
+          "url": "https://www.startupgrantsindia.com/google-name-that-llm-kaggle-competition"
+        },
+        {
+          "label": "Name That LLM Competition Details — Internshala",
+          "url": "https://internshala.com/competitions/name-that-llm/"
+        }
+      ],
+      "markdown": "## 點子 2：Google Kaggle「Name That LLM」AI 模型指紋辨識競賽（$50,000 USD 現金池，前 10 名皆獲 $5,000 USD）\n\n- **類型標籤**：獎勵與賞金機會（Kaggle 官方 NLP / AI 文本溯源競賽）\n- **核心概念與變現邏輯**：\n  - 由 **Kaggle（Google）** 主辦的國際機器學習競賽 **Name That LLM**，挑戰參賽者僅憑單一段匿名短文，利用用詞習慣、語氣、句構與統計指紋特徵，準確辨識出是由 **6 大機構共 18 款前沿語言模型**中的哪一款所生成（涵蓋 OpenAI GPT-5.5/5.6/6-astra、Google Gemini 3.1/3.6/3.7/3.8、Anthropic Claude Opus 4.6/4.8/5 與 Sonnet 5、Qwen 3.8 Max、ZAI GLM-5.3、Moonshot Kimi-K3）。\n  - **前 10 名皆有現金獎（友善獎金結構）**：總獎金 **$50,000 USD**，**第 1 至第 10 名平均分配、每隊皆可獲得 $5,000 USD 現金**（相較只取前三名的競賽，獲獎面寬出許多），且不佔股權、獲獎文件確認後約 30 天內撥款。\n  - **零算力成本門檻**：全程透過 Kaggle 免費提供的 CPU/GPU Notebook 提交運行（單次執行上限 9 小時、離線評測約 4,000 段隱藏測試集），並**允許使用公開免費的預訓練模型與外部公開資料集**。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：中～高（需具備 NLP 文本分類、微調開源 Encoder/LLM、文體特徵工程與模型集成 Ensemble 能力）\n  - **可行性評估**：中（3.5 / 5 — 免費算力即可參賽、最多可 5 人組隊且前 10 名皆有 $5,000 USD 獎金，但目前已有 8,500+ 隊註冊，需靠細緻的數據擴增與跨模型集成突圍）\n  - **門檻與條件**：報名與組隊合併截止日為 **2027 年 1 月 6 日 23:59 UTC**，最終提交截止日為 **2027 年 1 月 13 日 23:59 UTC**（尚有約 1 個月）；每日最多提交 5 次，最終可選 2 份模型計分。\n- **潛在價值評估（USD）**：\n  - **預估得獎收益**：**$5,000 USD**（第 1–10 名固定現金獎；單人獨得 $5,000 USD，2–3 人組隊每人約 **$1,667 – $2,500 USD**）\n  - **估算依據**：直接依 Kaggle 官方公告之 $50,000 USD 總獎金平分予前 10 名規則。此外，AI 文本溯源與模型指紋技術（AI Provenance / Watermarking / Benchmark Auditing）正值高度商業需求，競賽解法（採 CC-BY 4.0 授權）亦可直接延伸為個人技術作品集或顧問切入點。\n- **具體執行步驟與台灣落地切入點**：\n  1. 立即前往 Kaggle「Name That LLM」主頁接受規則並下載訓練資料，先確認 18 個目標模型的類別分佈與評分指標 **Balanced Accuracy（各模型平均召回率）**。\n  2. **技術切入點**：由於評分看重 Balanced Accuracy（對容易混淆的同家族相近版本如 Gemini 3.6/3.7/3.8 或 GPT-5.6-luna/sol/terra 極為敏感），除了微調開源 DeBERTa / Qwen / ModernBERT 分類器外，可結合**統計文體特徵（標點頻率、Markdown 排版習慣、詞彙多樣性、句長分佈、Perplexity 分數）**搭配 GBDT 與神經網路做多層 Stacking Ensemble。\n  3. 善用「允許公開外部資料」規則，檢視 Kaggle 討論區共享的高品質多模型基準語料，強化同家族細微版本的辨識度，同時確保推論 Notebook 在離線無網路環境下於 9 小時內穩定輸出 `submission.parquet`。\n  4. 務必於 **2027 年 1 月 6 日**前完成規則簽署與組隊，並於 **2027 年 1 月 13 日 23:59 UTC** 前選定最佳 2 份提交。\n- **主要風險與注意事項**：\n  - 參賽隊伍數龐大（逾 8,500 隊），前 10 名競爭極度白熱化，須做好未得獎的心理準備，將其視為「高期望值獎金＋實戰 AI 溯源技術升級」雙重投資。\n  - 嚴禁於提交 Notebook 內啟用外部網路連線，並須確認所有使用的外部預訓練模型皆為免費公開授權。\n- **驗證來源**：\n  - [Name That LLM — Kaggle Official Competition](https://www.kaggle.com/competitions/name-that-llm)（18 款模型清單、評估指標與 2027-01-06 / 01-13 時程）\n  - [Name That LLM Kaggle Competition (2027): $50,000 Prizes — Startup Grants India](https://www.startupgrantsindia.com/google-name-that-llm-kaggle-competition)（前 10 名各 $5,000 USD 分配與條款彙整）\n  - [Name That LLM Competition Details — Internshala](https://internshala.com/competitions/name-that-llm/)（規則與團隊上限說明）"
+    },
+    {
+      "id": "2026-12-13_2026-12-13_money_ideas_3",
+      "date": "2026-12-13",
+      "source_file": "2026-12-13_money_ideas.md",
+      "index_in_day": 3,
+      "title": "「批次 AI UGC 效能廣告素材包（多角色 × 多開場鉤子）」跨境電商與品牌代工服務",
+      "category": "arbitrage",
+      "category_label": "海外資訊差與變現",
+      "category_raw": "海外資訊差／可變現服務（AI 短影音廣告素材量產代工）",
+      "difficulty": "低～中",
+      "difficulty_detail": "低～中（無須攝影棚與寫程式，核心門檻為「寫出高轉換率前 3 秒廣告腳本（Hook）」、熟練操作 HeyGen／剪輯軟體做商品 B-roll 混剪，消除純 AI 感）",
+      "feasibility_score": 4.5,
+      "feasibility_label": "高",
+      "value_summary": "單次試水溫素材包（15–20 支多鉤子測試短影音）：$400 – $800 USD / 批",
+      "summary": "- 根據 Talentir 2026 年 UGC 白皮書，海外最大開放創作者市集 Collabstr 上的 UGC（用戶生成風格）廣告發案量在一年內暴增 133%，佔比從 15% 跳升至 35%（已超越傳統 TikTok 網紅發案成為第一大類目），且 87% 的行銷主管預期持續增加創作者與 UGC 預算（主要由傳統高成本攝影棚與付費廣告預算轉移而來）。 極致…",
+      "sources": [
+        {
+          "label": "The New Wave of UGC (2026 Whitepaper) — Talentir",
+          "url": "https://www.talentir.com/whitepapers/the-new-wave-of-ugc.pdf"
+        },
+        {
+          "label": "Best AI UGC Video Generator in 2026: HeyGen vs Creators — HeyGen",
+          "url": "https://www.heygen.com/blog/best-ai-ugc-video-generators"
+        },
+        {
+          "label": "AI Side Hustles: 8 Ranked by Real Revenue Data (2026) — BigIdeasDB",
+          "url": "https://bigideasdb.com/ai-side-hustles"
+        }
+      ],
+      "markdown": "## 點子 3：「批次 AI UGC 效能廣告素材包（多角色 × 多開場鉤子）」跨境電商與品牌代工服務\n\n- **類型標籤**：海外資訊差／可變現服務（AI 短影音廣告素材量產代工）\n- **核心概念與變現邏輯**：\n  - 根據 **Talentir 2026 年 UGC 白皮書**，海外最大開放創作者市集 Collabstr 上的 **UGC（用戶生成風格）廣告發案量在一年內暴增 133%**，佔比從 15% 跳升至 **35%**（已超越傳統 TikTok 網紅發案成為第一大類目），且 **87% 的行銷主管預期持續增加創作者與 UGC 預算**（主要由傳統高成本攝影棚與付費廣告預算轉移而來）。\n  - **極致的成本與時間套利**：在海外請真人 UGC 創作者拍攝，入門價約 **$99 – $180 USD/支**（市集平均實際支付 **$154.2 USD/支**；進階評測達 $200 – $800/支）。對需要高頻 A/B 測試 Meta／TikTok 廣告的品牌而言，製作 **40 支變體素材（5 種目標客群角色 × 8 種前 3 秒開場鉤子 Hook）**，找真人拍攝動輒花費 **$6,000 – $47,520+ USD** 且耗時數週；而運用 **HeyGen Pro（年費僅 $588 USD，折合 $49 USD/月）** 的 UGC 虛擬化身、產品畫面植入與 Batch Mode，幾小時內即可產出 40 支高轉換測試素材。\n  - **台灣資訊差**：台灣大量出海品牌（Amazon／Shopify 跨境賣家、Kickstarter／嘖嘖群眾募資團隊、SaaS／App 出海團隊）與本地高頻投廣電商（保健品、美妝、3C 配件），普遍面臨「廣告素材疲乏極快、找外籍真人拍英文 UGC 既貴又慢」的痛點，但台灣市場極少有人提供「**專攻前 3 秒鉤子 A/B 測試的批次 AI UGC＋真人實拍混剪素材包**」月費代工服務。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：低～中（無須攝影棚與寫程式，核心門檻為「寫出高轉換率前 3 秒廣告腳本（Hook）」、熟練操作 HeyGen／剪輯軟體做商品 B-roll 混剪，消除純 AI 感）\n  - **可行性評估**：高（4.5 / 5 — 市場需求由 2026 年實證數據驗證、初期工具投入極低，且能直接幫客戶省下 70%–90% 素材測試成本，極易以小額試單成交）\n  - **門檻與條件**：核心工具年費約 $588 USD（或先以月繳 $50–$100 USD 起步）；成敗關鍵不在「生成 AI 影片」，而在「**商品開箱實拍 B-roll＋AI 角色自然口播＋數據導向鉤子腳本**」的結合品質。\n- **潛在價值評估（USD）**：\n  - **預估收益區間**：\n    - 單次試水溫素材包（15–20 支多鉤子測試短影音）：**$400 – $800 USD / 批**\n    - 品牌每月常態投廣測試包（40 支變體素材／月，含英文／繁中多語系）：**$1,000 – $2,000 USD / 月 / 客戶**\n    - **穩定月收潛力**：服務 3–5 家跨境電商或投廣品牌，即可達 **$3,000 – $8,000 USD/月**（扣除工具與剪輯成本，個人操作毛利率可達 85% 以上）\n  - **估算依據**：對標海外真人 UGC 市集均價（$154.2 USD/支，50 支約 $7,700 USD）與 HeyGen 2026 年 11 月公開之成本對照，以真人成本的 15%–25% 定價對品牌方具備壓倒性性價比。\n- **具體執行步驟與台灣落地切入點**：\n  1. **選定最缺多語系素材的目標客戶**：優先鎖定「台灣出海做歐美／東南亞市場的 Amazon 與 Shopify 賣家」「正在跑 Kickstarter／Indiegogo 預熱的台灣硬體團隊」「出海工具類 App／SaaS 團隊」——這群人最痛恨找歐美真人拍攝溝通成本高、重拍慢。\n  2. **製作 3 支「真假難辨」的樣品作品集**：挑選 3 個熱門電商單品，用「AI 角色前 3 秒痛點鉤子（HeyGen 虛擬化身）＋ 實際產品特寫 B-roll ＋ 動態字幕與節奏音效」剪出 15–30 秒短影音，直接展示「48 小時交件、一次測 8 種開場鉤子」的威力。\n  3. **低門檻試單切入**：主動聯繫品牌行銷負責人或跨境代營運商，推出 **$399 USD 首購測試包（交付 12 支不同 Hook 變體，含 3 種受眾人設 × 4 種開場）**，並承諾交期 72 小時內；一旦其中 1–2 支跑出高 ROAS，立刻順勢升級為每月 **$1,000 – $1,500 USD** 的月費素材供應商。\n  4. **延伸跨語系加值**：同一支跑贏的英文爆款腳本，利用 AI 語音對嘴與翻譯一鍵產出日文、西文、繁中版本，幫客戶低成本複製到多國廣告帳戶，進一步提高客單價。\n- **主要風險與注意事項**：\n  - **切忌交付「100% 僵硬純 AI 頭像唸稿」**：根據 BigIdeasDB 2026 年 11 月實證數據，同質化嚴重的低階 AI 影音產品變現極差；必須結合「真實產品畫面 B-roll、強節奏剪輯與經過驗證的廣告鉤子結構」才能幫客戶跑出 ROAS 並留住續約。\n  - 投放 Meta／TikTok／YouTube 廣告時須遵守各平台對「合成／AI 生成內容」的揭露規範與肖像授權條款（使用 HeyGen 合法授權化身或客戶授權之數位分身）。\n- **驗證來源**：\n  - [The New Wave of UGC (2026 Whitepaper) — Talentir](https://www.talentir.com/whitepapers/the-new-wave-of-ugc.pdf)（Collabstr UGC 發案年增 133%、平均支付 $154.2 USD/支、87% 行銷主管加碼預算）\n  - [Best AI UGC Video Generator in 2026: HeyGen vs Creators — HeyGen](https://www.heygen.com/blog/best-ai-ugc-video-generators)（發布日期：2026-11-04，40 支素材成本 $588/年 vs 真人市集對照）\n  - [AI Side Hustles: 8 Ranked by Real Revenue Data (2026) — BigIdeasDB](https://bigideasdb.com/ai-side-hustles)（發布日期：2026-11-20，實證數據提醒避開低階同質化 AI 影音陷阱）"
+    },
+    {
+      "id": "2026-12-12_2026-12-12_money_ideas_1",
+      "date": "2026-12-12",
+      "source_file": "2026-12-12_money_ideas.md",
+      "index_in_day": 1,
+      "title": "Clocked（Solana 鏈上美股／獨角獸選擇權）免費測試網交易大賽「Countdown Cup」（逾 $200,000 獎金池、冠軍獨得 $100,000 USDC）",
+      "category": "airdrop",
+      "category_label": "空投與早期獎勵",
+      "category_raw": "空投／早期獎勵（Solana 鏈上美股選擇權零本金測試網競賽）",
+      "difficulty": "低～中",
+      "difficulty_detail": "低～中（免入金、免承擔本金虧損，僅需具備 Solana 錢包與基本美股盤勢／價差選擇權判斷能力）",
+      "feasibility_score": 4.0,
+      "feasibility_label": "高",
+      "value_summary": "總冠軍：$100,000 USD（USDC）",
+      "summary": "- Clocked（由前 OptionsHouse CEO George Ruhana 擔任董事長，於 2026 年倫敦 Solana Breakpoint 正式發表）是建立在 Solana 上的鏈上選擇權平台，整合 Pyth Network 報價，讓用戶透過直覺的價差預測滑桿交易美股、ETF 以及未上市獨角獸（如 SpaceX、Anthropic）的每日收…",
+      "sources": [
+        {
+          "label": "Clocked Testnet Trading Competition: $200K+ in Prizes — AirdropAlert",
+          "url": "https://airdropalert.com/airdrops/clocked-testnet-competition/"
+        },
+        {
+          "label": "Testnet Airdrops – Live List & Farming Guides (December 2026) — AirdropAlert",
+          "url": "https://airdropalert.com/testnet-airdrops/"
+        }
+      ],
+      "markdown": "## 點子 1：Clocked（Solana 鏈上美股／獨角獸選擇權）免費測試網交易大賽「Countdown Cup」（逾 $200,000 獎金池、冠軍獨得 $100,000 USDC）\n\n- **類型標籤**：空投／早期獎勵（Solana 鏈上美股選擇權零本金測試網競賽）\n- **核心概念與變現邏輯**：\n  - **Clocked**（由前 OptionsHouse CEO George Ruhana 擔任董事長，於 2026 年倫敦 Solana Breakpoint 正式發表）是建立在 Solana 上的鏈上選擇權平台，整合 Pyth Network 報價，讓用戶透過直覺的價差預測滑桿交易美股、ETF 以及未上市獨角獸（如 SpaceX、Anthropic）的每日收盤價差，且採全額抵押、無追繳保證金與無爆倉設計。\n  - **零存款免費參賽＋超高現金獎金**：平台於主網上線前推出第一季免費測試網交易大賽 **Countdown Cup**，總獎金超過 **$200,000 USD**。賽制包含 **9 週資格賽**（每週免費發放 10,000 枚虛擬 Clocked Coins 測試策略），每週冠軍直接取得徽章與決賽優先資格，其餘依累計淨績效選出最多 **1,000 名決賽選手**。\n  - **決賽與聖誕加碼**：決賽將於 **2027 年 2 月 7 日至 12 日**舉行（每人配發 100,000 枚虛擬幣），2 月 14 日公布結果，**總冠軍獨得 $100,000 USDC（Solana 鏈上發放）**；此外，**2026 年 12 月 25 日**還設有聖誕節特別獎金活動（Christmas Bonus），且參賽者亦有機會獲得主網交易手續費抵用金與早期用戶紀錄。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：低～中（免入金、免承擔本金虧損，僅需具備 Solana 錢包與基本美股盤勢／價差選擇權判斷能力）\n  - **可行性評估**：高（4 / 5 — 2026 年 12 月 10 日剛獲海外空投站收錄、完全零資金風險，且最多 1,000 名可晉級決賽並有 12/25 聖誕加碼，非常適合熟悉美股的台灣投資人參戰）\n  - **門檻與條件**：需準備 Solana 錢包（如 Phantom / Backpack），利用美股開盤前後（台灣時間晚間至凌晨）追蹤美股主流標的與 ETF 走勢進行模擬下單。\n- **潛在價值評估（USD）**：\n  - **預估收益區間**：\n    - 總冠軍：**$100,000 USD**（USDC）\n    - 其餘得獎名次／聖誕特別獎與手續費抵用：**$100 – $10,000+ USD**（依 Season 1 總獎金池逾 $200,000 USD 與後續聖誕獎項分配而定）\n  - **估算依據**：直接引用官方公布之 Season 1 逾 $200,000 獎金池與總冠軍 $100,000 USDC 獎項；由於無須投入真實本金，時間報酬率與風險報酬比極佳。\n- **具體執行步驟與台灣落地切入點**：\n  1. 透過官方入口報名 Clocked「Countdown Cup」測試網交易大賽，領取當週 10,000 枚虛擬 Clocked Coins。\n  2. **台灣美股投資人策略切入**：由於標的涵蓋美股、ETF 及 SpaceX／Anthropic 相關市場，可結合台灣時間晚間美股財報、總經數據發布（CPI、聯準會決議）後的波動特性，鎖定高勝率價差區間累積每週淨績效，爭取搶進每週榜首或累計前 1,000 名決賽門票。\n  3. 特別留意 **2026 年 12 月 25 日**的聖誕節特別獎金規則，提前保持每週活躍度以確保符合加碼資格。\n  4. 同步保留測試網交易紀錄與徽章，作為未來 Clocked 主網上線後潛在回溯空投或手續費減免憑證。\n- **主要風險與注意事項**：\n  - 競賽屬技巧與績效排名制，若未進入週榜、聖誕獎或前 1,000 名決賽名單，實際現金收益可能為 $0（僅付出研究與操作時間）。\n  - 參與前請確認官方最終條款之地區與 KYC 領獎資格限制，並使用獨立錢包交互。\n- **驗證來源**：\n  - [Clocked Testnet Trading Competition: $200K+ in Prizes — AirdropAlert](https://airdropalert.com/airdrops/clocked-testnet-competition/)（發布日期：2026-12-10）\n  - [Testnet Airdrops – Live List & Farming Guides (December 2026) — AirdropAlert](https://airdropalert.com/testnet-airdrops/)（更新日期：2026-12-09）"
+    },
+    {
+      "id": "2026-12-12_2026-12-12_money_ideas_2",
+      "date": "2026-12-12",
+      "source_file": "2026-12-12_money_ideas.md",
+      "index_in_day": 2,
+      "title": "Neon Open Source Program 開源維護者常態現金贊助（年池至少 $200,000 USD，不限使用 Neon 或 Postgres）",
+      "category": "bounty",
+      "category_label": "獎勵與賞金機會",
+      "category_raw": "獎勵與賞金機會（開源專案常態性月付現金贊助）",
+      "difficulty": "中",
+      "difficulty_detail": "中（無須參加限時黑客松，但須擁有或打造出一個具真實使用量、活躍提交紀錄且採 OSI 授權的開源工具／套件）",
+      "feasibility_score": 3.5,
+      "feasibility_label": "中高",
+      "value_summary": "- 預估收益區間：$1,500 – $6,000+ USD / 6 個月（視審核核定之每月現金贊助額度，例如 $250 – $1,000 USD/月）＋ 選配最高 $5,000 USD Neon 額度與 $5,000 USD AI Gateway 額度。",
+      "summary": "- 知名 Serverless Postgres 平台 Neon 設立 Neon Open Source Program，每年承諾至少 $200,000 USD 現金池，針對採 OSI 核准開源授權（包含符合資格的商業開源專案）且持續活躍維護的開源專案，以 6 個月為一期透過 GitHub Sponsors 每月支付現金贊助。 關鍵資訊差（多數開發者不知道的…",
+      "sources": [
+        {
+          "label": "Active Open Source & Startup Programs (Neon Open Source Program) — grants.watch",
+          "url": "https://grants.watch/programs?mechanism=other&status=active&method=anytime&page=2"
+        },
+        {
+          "label": "PegBit Opportunities — Grants, Fellowships, Bounties & Research Calls",
+          "url": "https://pegbitstudio.com/opportunities"
+        }
+      ],
+      "markdown": "## 點子 2：Neon Open Source Program 開源維護者常態現金贊助（年池至少 $200,000 USD，不限使用 Neon 或 Postgres）\n\n- **類型標籤**：獎勵與賞金機會（開源專案常態性月付現金贊助）\n- **核心概念與變現邏輯**：\n  - 知名 Serverless Postgres 平台 **Neon** 設立 **Neon Open Source Program**，每年承諾至少 **$200,000 USD** 現金池，針對採 OSI 核准開源授權（包含符合資格的商業開源專案）且持續活躍維護的開源專案，以 **6 個月為一期**透過 **GitHub Sponsors 每月支付現金贊助**。\n  - **關鍵資訊差（多數開發者不知道的寬鬆條件）**：該計畫明訂申請專案**「不需要」使用 Neon 或 Postgres**！只要專案持續維護、開啟 GitHub Sponsors 並同意在專案頁面放置約定的贊助 Logo 即可提出申請，且採**滾動審核（Rolling Basis）**，全年隨時皆可送件。\n  - 除了每月現金贊助外，獲選專案還可額外申請最高各 **$5,000 USD** 的 Neon 與 AI Gateway 平台額度（與現金分開計算）。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：中（無須參加限時黑客松，但須擁有或打造出一個具真實使用量、活躍提交紀錄且採 OSI 授權的開源工具／套件）\n  - **可行性評估**：中高（3.5 / 5 — 滾動審核無截止日壓力、不綁定特定資料庫技術棧，對已有開源專案或願意開源 AI/開發者工具的台灣工程師極為友善）\n  - **門檻與條件**：需具備 GitHub 公開專案（OSI 授權如 MIT / Apache 2.0）、已開通 GitHub Sponsors 收款資格，並呈現穩定的維護紀錄與社群採用度。\n- **潛在價值評估（USD）**：\n  - **預估收益區間**：**$1,500 – $6,000+ USD / 6 個月**（視審核核定之每月現金贊助額度，例如 $250 – $1,000 USD/月）＋ 選配最高 **$5,000 USD** Neon 額度與 **$5,000 USD** AI Gateway 額度。\n  - **估算依據**：依 Neon 每年至少 $200,000 USD 現金池、6 個月期程與 GitHub Sponsors 企業級月付贊助行情推估；6 個月期滿後若維持活躍度通常可續約或同步申請其他企業 GitHub Sponsors 贊助。\n- **具體執行步驟與台灣落地切入點**：\n  1. **盤點或打造高需求開源小工具**：若手中已有 GitHub Stars 穩定成長的開發者工具、AI CLI、MCP 元件或自動化套件，直接整理 README、文件與近期 Commit 紀錄；若從零起步，可優先針對 AI Agent 開發痛點（如 Prompt 測試框架、Token 成本監控器、開源前端元件）發佈 MIT 授權專案並在 Hacker News / Reddit 累積初期用戶。\n  2. 開通個人或組織的 **GitHub Sponsors**（支援台灣銀行帳戶或 Stripe Connect 收款設定），設計清晰的贊助分級與 Logo 曝光版位。\n  3. 透過 Neon Open Source Program 官方申請管道送出提案，重點說明專案解決的開發者痛點、每週／每月下載量或活躍用戶數，以及能為贊助商帶來的開發者社群曝光價值。\n  4. 獲選後按約定放置贊助 Logo，並可將「獲 Neon 官方贊助」當作信任背書，進一步向其他基礎設施廠商（如 Cloudflare、Vercel、Supabase 等）複製相同模式爭取疊加月費贊助。\n- **主要風險與注意事項**：\n  - 單一專案具體月付金額由審核團隊依專案影響力與活躍度個別核定，並非固定保底金額；純玩具型或無人使用的空殼專案不易過審。\n  - 須持續維持專案活躍維護，且須遵守 GitHub Sponsors 稅務與跨境收款申報規定。\n- **驗證來源**：\n  - [Active Open Source & Startup Programs (Neon Open Source Program) — grants.watch](https://grants.watch/programs?mechanism=other&status=active&method=anytime&page=2)（核實條款：年池至少 $200,000、6 個月期、不限使用 Neon/Postgres）\n  - [PegBit Opportunities — Grants, Fellowships, Bounties & Research Calls](https://pegbitstudio.com/opportunities)（發布日期：2026-11-10，滾動審核中）"
+    },
+    {
+      "id": "2026-12-12_2026-12-12_money_ideas_3",
+      "date": "2026-12-12",
+      "source_file": "2026-12-12_money_ideas.md",
+      "index_in_day": 3,
+      "title": "「零伺服器（Zero-Server）」高頻工作流瀏覽器外掛（Chrome Web Store SEO＋Freemium 訂閱變現）",
+      "category": "arbitrage",
+      "category_label": "海外資訊差與變現",
+      "category_raw": "可變現新點子／海外資訊差（週末級 Micro-SaaS 瀏覽器工具）",
+      "difficulty": "低～中",
+      "difficulty_detail": "低～中（熟悉基礎 HTML/JS/TypeScript 搭配 AI 寫程式工具即可於 48 小時內做出 Manifest V3 MVP，Chrome 開發者帳號註冊費僅一次性 $5 USD）",
+      "feasibility_score": 4.5,
+      "feasibility_label": "高",
+      "value_summary": "單一利基外掛初期驗證（50–150 名付費用戶，月費 $9–$15 USD）：$450 – $2,250 USD/月",
+      "summary": "- 2026 年底海外獨立開發者（Vibe Coders）驗證出一套高毛利、極低維運成本的變現模式：不開發需要昂貴後端與大量社群行銷的龐大 SaaS 網站，而是用 Cursor／Claude Code 在一個週末打造 Manifest V3「零伺服器（Zero-Server）」Chrome 擴充功能，直接嵌入用戶每天上班必開的高頻網頁（如 GitHub PR…",
+      "sources": [
+        {
+          "label": "Three Zero-Server Utilities Vibe Coders Can Build Over One Weekend and Scale to $10K/Month — Medium",
+          "url": "https://medium.com/@thebruteforceartist/three-zero-server-utilities-vibe-coders-can-build-over-one-weekend-and-scale-to-10k-month-19ff15363767"
+        },
+        {
+          "label": "12 Solo Founder Startup Ideas (2026): Chrome Extension with Freemium Pricing — IdeaProof",
+          "url": "https://ideaproof.io/lists/solo-founder-startup-ideas"
+        }
+      ],
+      "markdown": "## 點子 3：「零伺服器（Zero-Server）」高頻工作流瀏覽器外掛（Chrome Web Store SEO＋Freemium 訂閱變現）\n\n- **類型標籤**：可變現新點子／海外資訊差（週末級 Micro-SaaS 瀏覽器工具）\n- **核心概念與變現邏輯**：\n  - 2026 年底海外獨立開發者（Vibe Coders）驗證出一套高毛利、極低維運成本的變現模式：不開發需要昂貴後端與大量社群行銷的龐大 SaaS 網站，而是用 Cursor／Claude Code 在一個週末打造 **Manifest V3「零伺服器（Zero-Server）」Chrome 擴充功能**，直接嵌入用戶每天上班必開的高頻網頁（如 GitHub PR、Jira/Linear、Shopify、電商賣家後台、財報查詢站），只解決「一個每天重複的煩人痛點」。\n  - **流量與成本雙重套利**：\n    1. **Chrome Web Store SEO 紅利**：相較於已成紅海的 Google 網頁搜尋與 X/社群貼文博流量，Chrome 線上應用程式商店內的長尾功能關鍵字競爭度明顯偏低，上架做好標題與截圖即可持續獲得高意圖自然安裝。\n    2. **近乎零伺服器成本**：所有介面疊加、資料解析或過濾都在用戶瀏覽器本地端執行；若需串接 AI 摘要功能，可直接採 **BYOK（用戶自帶 API Key）**或輕量 Edge Function 代理，毛利率可超過 95%。\n  - **海外驗證案例**：如專為工程師打造的「GitHub / Linear / Jira PR 程式碼複雜度疊加與自動 4 點白話摘要」外掛，移除雜訊 lockfile 差異並標註高風險邏輯改動，以 Freemium 模式（免費基本版＋**$5 – $29 USD/月** Pro 版）即可切入海外 **$4,000 – $10,400 USD/月** 的現金流模型。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：低～中（熟悉基礎 HTML/JS/TypeScript 搭配 AI 寫程式工具即可於 48 小時內做出 Manifest V3 MVP，Chrome 開發者帳號註冊費僅一次性 $5 USD）\n  - **可行性評估**：高（4.5 / 5 — 啟動成本極低、免長期燒伺服器費，可同時鎖定全球英文職場痛點或台灣高頻剛需網頁）\n  - **門檻與條件**：關鍵在於精準挑選「用戶每天會重複執行、且願意為省時付 $9–$19/月」的單點工作流，並通過 Chrome Web Store 權限審核（僅申請必要最小權限）。\n- **潛在價值評估（USD）**：\n  - **預估月收區間**：\n    - 單一利基外掛初期驗證（50–150 名付費用戶，月費 $9–$15 USD）：**$450 – $2,250 USD/月**\n    - 擴張至全球英文職場剛需或 2–3 個外掛矩陣：**$3,000 – $10,000+ USD/月**\n  - **估算依據**：參考 IdeaProof 2026 獨立創業者模型（$5–$29/月 Pro 訂閱、$500M 外掛市場）與 BuildersOfX 2026 年 11 月整理之週末零伺服器外掛實戰框架（$4,000–$12,000/月模型）。\n- **具體執行步驟與台灣落地切入點**：\n  1. **選定兩個高勝率方向之一**：\n     - **全球英文高客單價市場（首推）**：針對 GitHub PR 審查、LinkedIn 招募／陌生開發備註、Google Ads／Meta 廣告後台數據異常高亮、Shopify 賣家訂單批次篩選打造極簡外掛，透過 Lemon Squeezy 或 ExtensionPay 處理全球刷卡訂閱（免美國公司即可收款）。\n     - **台灣在地高頻資訊差市場**：針對「台灣蝦皮賣家中心（訂單批次檢核／聊聊智能草稿）」或「台股 Goodinfo／公開資訊觀測站（一鍵將龐雜表格轉為重點財報紅旗＋AI 摘要）」打造專屬外掛，於 PTT／Threads／臉書社團精準導流。\n  2. 以 **Manifest V3** 開發純前端零伺服器架構，將介面直接注入目標網頁 DOM 中（不讓用戶跳轉分頁），確保打開網頁就能用。\n  3. 優化 **Chrome Web Store 商店頁 SEO**（標題含核心痛點關鍵字、放置 30 秒前後對比 GIF／截圖、提供免登入免費版累積五星評論），並在免費版達到每日次數上限或進階功能時引導升級 Pro（$9–$19 USD/月或 $49–$79 USD 買斷）。\n  4. 追蹤免費轉付費率與卸載回饋，快速迭代或複製相同架構推出第 2、第 3 個同受眾外掛形成組合。\n- **主要風險與注意事項**：\n  - 目標網站（如 GitHub、蝦皮）若大幅改版前端 DOM 結構，可能導致外掛暫時失效，須設計彈性選擇器並定期小幅維護。\n  - Chrome Web Store 對權限與遠端程式碼執行審查嚴格，切勿動態載入外部未審核 JS 腳本，並清楚標示隱私權政策（強調資料留存於本地端）。\n- **驗證來源**：\n  - [Three Zero-Server Utilities Vibe Coders Can Build Over One Weekend and Scale to $10K/Month — Medium](https://medium.com/@thebruteforceartist/three-zero-server-utilities-vibe-coders-can-build-over-one-weekend-and-scale-to-10k-month-19ff15363767)（發布日期：2026-11-24）\n  - [12 Solo Founder Startup Ideas (2026): Chrome Extension with Freemium Pricing — IdeaProof](https://ideaproof.io/lists/solo-founder-startup-ideas)（發布日期：2026-01-01）"
+    },
+    {
+      "id": "2026-12-11_2026-12-11_money_ideas_1",
+      "date": "2026-12-11",
+      "source_file": "2026-12-11_money_ideas.md",
+      "index_in_day": 1,
+      "title": "Arthur Hayes 領銜「FLOP Network」AI 支付公鏈激勵測試網（零成本聊天賺 $FLOP 空投憑證）",
+      "category": "airdrop",
+      "category_label": "空投與早期獎勵",
+      "category_raw": "空投／早期獎勵（AI 原生 Layer 1 測試網＋憑證場外交易預期）",
+      "difficulty": "低",
+      "difficulty_detail": "低（FLOP Chat 支援瀏覽器 Passkey 一鍵開錢包，免裝錢包外掛、零本金投入；若進階跑 GPU 挖礦或驗證節點則難度為中～高）",
+      "feasibility_score": 4.0,
+      "feasibility_label": "高",
+      "value_summary": "一般 FLOP Chat 互動帳號：$100 – $800 USD（單次，視 90 天累積憑證量與上線 FDV 而定）",
+      "summary": "- 由 BitMEX 共同創辦人 Arthur Hayes 領銜推出的 FLOP Network，定位為專為 AI Agent 機器對機器（M2M）支付設計的 AI 原生 Layer 1 區塊鏈，已於 2026 年 11 月 24 日啟動激勵測試網。 根據 Arthur Hayes 於 11 月 28 日曼谷 Binance Blockchain Week …",
+      "sources": [
+        {
+          "label": "FLOP Network Testnet: Earn $FLOP Airdrop Vouchers — AirdropAlert",
+          "url": "https://airdropalert.com/airdrops/flop-network-testnet/"
+        },
+        {
+          "label": "Arthur Hayes FLOP Testnet Airdrop Launches November 24 for AI Agent Payments — OneBullEx",
+          "url": "https://www.onebullex.com/news/articles/arthur-hayes-flop-testnet-airdrop-launches-november-24-for-ai-agent-payments"
+        }
+      ],
+      "markdown": "## 點子 1：Arthur Hayes 領銜「FLOP Network」AI 支付公鏈激勵測試網（零成本聊天賺 $FLOP 空投憑證）\n\n- **類型標籤**：空投／早期獎勵（AI 原生 Layer 1 測試網＋憑證場外交易預期）\n- **核心概念與變現邏輯**：\n  - 由 BitMEX 共同創辦人 **Arthur Hayes** 領銜推出的 **FLOP Network**，定位為專為 AI Agent 機器對機器（M2M）支付設計的 AI 原生 Layer 1 區塊鏈，已於 **2026 年 11 月 24 日**啟動激勵測試網。\n  - 根據 Arthur Hayes 於 11 月 28 日曼谷 Binance Blockchain Week 主題演講公布的創世空投提案，總計分配高達 **36 億顆 `$FLOP`**，平均分為三大池：**AI Agents（12 億顆）**、**GPU Miners（12 億顆）**、**Validators（12 億顆，測試網表現前 1,000 名可取得主網席次）**。\n  - **零硬體門檻＋提前變現機制**：一般用戶無須購買 GPU 或架設節點，直接透過 **FLOP Chat** 以 Passkey 建立錢包，花費官方每日免費發放的測試幣 `$FLOP` 與 AI 模型對話即可累積 **Agent Vouchers（空投憑證）**。官方規劃測試網期間開放 **P2P 憑證點對點交易**，暫定 **2027 年 2 月底快照、2–3 月主網上線與空投**（最長 90 天累積期）。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：低（FLOP Chat 支援瀏覽器 Passkey 一鍵開錢包，免裝錢包外掛、零本金投入；若進階跑 GPU 挖礦或驗證節點則難度為中～高）\n  - **可行性評估**：高（4 / 5 — 名人領銜具高市場關注度與上所預期，零成本且每日僅需數分鐘互動，適合當作長期低耗能埋伏標的）\n  - **門檻與條件**：新錢包自動獲贈 1 顆測試 `$FLOP`；每消耗至少 0.5 顆測試 `$FLOP` 進行付費推理後，每 24 小時可再領取 10 顆測試 `$FLOP`（純囤幣或免錢包模式不計入憑證）。\n- **潛在價值評估（USD）**：\n  - **預估單一帳號收益**：\n    - 一般 FLOP Chat 互動帳號：**$100 – $800 USD**（單次，視 90 天累積憑證量與上線 FDV 而定）\n    - 進階 GPU 礦工／前 1,000 名驗證節點：**$1,000 – $10,000+ USD**（獨立分享另外 24 億顆配額）\n  - **估算依據**：Arthur Hayes 過去背書或顧問之頂級加密項目（如 Ethena 等）往往具備高初始市值與交易所流動性；本次 AI Agents 池獨佔 12 億顆代幣且規劃測試網 P2P 憑證交易，讓早期參與者有機會於主網前即鎖定部分利潤。\n- **具體執行步驟與台灣落地切入點**：\n  1. 前往 FLOP Chat 頁面，選擇「Use a passkey」建立 Passkey 錢包（或連接 Substrate 錢包如 Talisman、SubWallet、Polkadot.js）。\n  2. 領取初始 1 顆測試 `$FLOP` 後，挑選模型進行真實提問與對話，把日常工作或研究中的部分 AI 提問轉移到 FLOP Chat 執行，自然消耗測試幣並累積右上角的 Agent Vouchers。\n  3. 每日花費滿 0.5 測試 `$FLOP` 後，定期觸發 24 小時自動補領（或透過官方 Faucet 領取 10 測試 `$FLOP`），並透過 FLOPScan 確認鏈上紀錄正常。\n  4. 持續追蹤官方公告的 P2P 憑證交易開盤時間與 2027 年 2 月底快照規則；若具備閒置 GPU 或伺服器維運能力，可進一步評估切入 GPU Miner 或 Validator 賽道。\n- **主要風險與注意事項**：\n  - 36 億顆配額與 2027 年 2–3 月主網時程目前仍屬官方提案／暫定規劃，最終兌換比例與解鎖規則須待官方正式公告確認。\n  - 切勿僅領水不互動（官方明訂純持有測試幣不發放憑證），並妥善備份 Passkey／助記詞。\n- **驗證來源**：\n  - [FLOP Network Testnet: Earn $FLOP Airdrop Vouchers — AirdropAlert](https://airdropalert.com/airdrops/flop-network-testnet/)（發布日期：2026-11-24，12 月持續更新）\n  - [Arthur Hayes FLOP Testnet Airdrop Launches November 24 for AI Agent Payments — OneBullEx](https://www.onebullex.com/news/articles/arthur-hayes-flop-testnet-airdrop-launches-november-24-for-ai-agent-payments)（發布日期：2026-11-13）"
+    },
+    {
+      "id": "2026-12-11_2026-12-11_money_ideas_2",
+      "date": "2026-12-11",
+      "source_file": "2026-12-11_money_ideas.md",
+      "index_in_day": 2,
+      "title": "Google Kaggle「Agent Harness on Physical-Engineering's Last Exam」（$400,000 USD 超高獎金、低隊伍密度競賽）",
+      "category": "bounty",
+      "category_label": "獎勵與賞金機會",
+      "category_raw": "獎勵與賞金機會（Google 官方 AI Agent 工程競賽）",
+      "difficulty": "高",
+      "difficulty_detail": "高（需設計多步驟 Agent Harness、驗證器／工具呼叫流程，並完成 29 項開發集任務的失敗分析與架構撰寫）",
+      "feasibility_score": 3.0,
+      "feasibility_label": "中",
+      "value_summary": "- 預估團隊得獎收益：$50,000 – $250,000 USD（現金，第 3 名 $50K、第 2 名 $100K、第 1 名 $250K；若 3–5 人組隊，個人分潤約 $10,000 – $83,000+ USD）",
+      "summary": "- 由 Google 與 Mercor 聯合於 Kaggle 主辦的全球 AI 黑客松，挑戰開發者打造自主運作的 AI Agent Harness（代理執行框架），搭配 Google 贊助模型解決 85 項真實世界的結構、土木、電機與機械工程長程任務（涵蓋技術文件分析、CAD/BIM 相關檔案與工程計算）。 極高獎金隊伍比（資訊差紅利）：總現金獎金高達 $4…",
+      "sources": [
+        {
+          "label": "Google - Agent Harness on Physical-Engineering's Last Exam — Kaggle",
+          "url": "https://www.kaggle.com/competitions/physical-engineerings-last-exam"
+        },
+        {
+          "label": "Competition Rules & Prize Breakdown — Kaggle",
+          "url": "https://www.kaggle.com/competitions/physical-engineerings-last-exam/rules"
+        },
+        {
+          "label": "Google Physical Engineering AI Agent Hackathon Details — Internshala",
+          "url": "https://internshala.com/competitions/google-agent-harness-physical-engineering-last-exam/"
+        }
+      ],
+      "markdown": "## 點子 2：Google Kaggle「Agent Harness on Physical-Engineering's Last Exam」（$400,000 USD 超高獎金、低隊伍密度競賽）\n\n- **類型標籤**：獎勵與賞金機會（Google 官方 AI Agent 工程競賽）\n- **核心概念與變現邏輯**：\n  - 由 **Google** 與 **Mercor** 聯合於 Kaggle 主辦的全球 AI 黑客松，挑戰開發者打造自主運作的 **AI Agent Harness（代理執行框架）**，搭配 Google 贊助模型解決 85 項真實世界的結構、土木、電機與機械工程長程任務（涵蓋技術文件分析、CAD/BIM 相關檔案與工程計算）。\n  - **極高獎金隊伍比（資訊差紅利）**：總現金獎金高達 **$400,000 USD**（第一名 **$250,000**、第二名 **$100,000**、第三名 **$50,000**），但相較於 Kaggle 上動輒 4,000–8,500 隊參與的一般競賽（如 Name That LLM 有 8,575 隊），本賽道目前僅約 **211 隊**參賽！\n  - 免費報名、最多可 5 人組隊，最終提交截止日為 **2027 年 1 月 5–6 日**（尚有約 3.5 週），2027 年 1 月 26 日公布最終測試集評測結果與得獎名單。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：高（需設計多步驟 Agent Harness、驗證器／工具呼叫流程，並完成 29 項開發集任務的失敗分析與架構撰寫）\n  - **可行性評估**：中（3 / 5 — 技術門檻高，但正因門檻高導致參賽隊伍極少，且台灣擁有大量優秀的電機／機械／土木背景工程師與軟體工程師，跨領域 2–5 人組隊具明顯優勢）\n  - **門檻與條件**：需具備 Python、LLM Agent 編排與計算工具整合能力，並須準備 API／算力額度跑完開發集與測試集；得獎程式碼須採 Apache 2.0 開源授權。\n- **潛在價值評估（USD）**：\n  - **預估團隊得獎收益**：**$50,000 – $250,000 USD**（現金，第 3 名 $50K、第 2 名 $100K、第 1 名 $250K；若 3–5 人組隊，個人分潤約 **$10,000 – $83,000+ USD**）\n  - **估算依據**：直接採用 Kaggle 官方競賽規則明訂之獎金分配。即便未進前三名，該競賽產出的開源工程 AI Agent Harness 亦極具 B2B 顧問變現與頂尖 AI 團隊求職背書價值。\n- **具體執行步驟與台灣落地切入點**：\n  1. 立即前往 Kaggle 競賽頁報名下載 29 項 Dev Tasks 與官方評測套件（Evaluation Kit），檢視失敗案例類型與評分標準（Writeup 須包含系統架構圖、Score-vs-Cost 曲線圖與 29 項任務失敗歸因分析）。\n  2. **台灣跨領域組隊策略**：在台灣科技社群或 Kaggle 討論區尋找「AI Agent 開發者＋機械／電機／土木工程背景」夥伴組成 2–5 人小隊——傳統純軟體團隊常看不懂工程規範與公式驗證，這是台灣理工背景團隊最大的差異化優勢。\n  3. 設計具「工具執行＋自我驗證（Verifier Loop）」的 Agent Harness（如掛載 Python SymPy/NumPy 計算器、單位換算檢查器與文件解析工具），針對評分標準中的 Score-vs-Cost 權衡做迭代優化。\n  4. 於 **2027 年 1 月 5 日（請依 Kaggle 頁面精準 UTC 時間為準）**前提交 GitHub 倉庫連結、40 字元 Commit SHA 與完整 Kaggle Writeup。\n- **主要風險與注意事項**：\n  - 僅前三名有現金獎金，屬高投入、高回報的贏家通吃型競賽；須控管實驗期間的 LLM API 消耗成本。\n  - 嚴禁對驗證集或測試集進行人工標註或人工預測，並須遵守 Google 贊助模型與開源授權條款。\n- **驗證來源**：\n  - [Google - Agent Harness on Physical-Engineering's Last Exam — Kaggle](https://www.kaggle.com/competitions/physical-engineerings-last-exam)（進行中，約 211 隊）\n  - [Competition Rules & Prize Breakdown — Kaggle](https://www.kaggle.com/competitions/physical-engineerings-last-exam/rules)（官方規則：$400,000 總獎金）\n  - [Google Physical Engineering AI Agent Hackathon Details — Internshala](https://internshala.com/competitions/google-agent-harness-physical-engineering-last-exam/)（整理時程與截止日）"
+    },
+    {
+      "id": "2026-12-11_2026-12-11_money_ideas_3",
+      "date": "2026-12-11",
+      "source_file": "2026-12-11_money_ideas.md",
+      "index_in_day": 3,
+      "title": "打造「按次計費（Pay-Per-Call）付費 MCP Server」上架 Apify Store 與 x402 賺取 AI Agent 自動付費收入",
+      "category": "arbitrage",
+      "category_label": "海外資訊差與變現",
+      "category_raw": "可變現新點子／海外資訊差（AI Agent 經濟基礎設施變現）",
+      "difficulty": "低～中",
+      "difficulty_detail": "低～中（Apify 提供現成 Python / TypeScript SDK 模板與內建 Proxy，熟練開發者 1–2 天即可上線首個工具；搭配 x402 則須具備基礎 API 與加密錢包收款設定）",
+      "feasibility_score": 4.5,
+      "feasibility_label": "高",
+      "value_summary": "單一利基付費 MCP 工具起步期：$200 – $1,000 USD/月",
+      "summary": "- MCP（Model Context Protocol）已成為 Claude、Cursor、Windsurf、ChatGPT 等主流 AI 客戶端串接外部工具的標準，但 MCP 協議本身並未內建金流。2026 年下半年，海外獨立開發者已建立兩套成熟的 MCP 變現路徑： 上架 Apify Store（最省事分發＋自動收款）：將 Python／TypeScr…",
+      "sources": [
+        {
+          "label": "Publish a tool once. Earn every time it runs. — Apify Actor Developers",
+          "url": "https://apify.com/partners/actor-developers"
+        },
+        {
+          "label": "How to Monetize an MCP Server: 5 Business Models That Work in 2026 — eSEOspace",
+          "url": "https://eseospace.com/blog/how-to-monetize-an-mcp-server/"
+        },
+        {
+          "label": "How to Monetize an MCP Server: Charging for Tool Calls in 2026 — Hypawave",
+          "url": "https://hypawave.com/blog/how-to-monetize-an-mcp-server"
+        },
+        {
+          "label": "How to Monetize an MCP Server: Charge Per Tool Call — Qatom",
+          "url": "https://www.qatom.ai/learn/monetize-mcp-server"
+        }
+      ],
+      "markdown": "## 點子 3：打造「按次計費（Pay-Per-Call）付費 MCP Server」上架 Apify Store 與 x402 賺取 AI Agent 自動付費收入\n\n- **類型標籤**：可變現新點子／海外資訊差（AI Agent 經濟基礎設施變現）\n- **核心概念與變現邏輯**：\n  - **MCP（Model Context Protocol）**已成為 Claude、Cursor、Windsurf、ChatGPT 等主流 AI 客戶端串接外部工具的標準，但 MCP 協議本身並未內建金流。2026 年下半年，海外獨立開發者已建立兩套成熟的 **MCP 變現路徑**：\n    1. **上架 Apify Store（最省事分發＋自動收款）**：將 Python／TypeScript 工具發佈為 Apify Actor，即可同時支援 Web UI、API 與 **MCP Server**，讓全球每日新增超過 10,000 名註冊開發者與 AI Agent 直接按次付費調用。Apify 平台每月向 7,500 名社群開發者發放高達 **$200 萬 USD** 的分潤（平台抽成 20%，包辦無伺服器執行、反爬蟲 Proxy 與帳務），許多獨立開發者單月收入超過 **$3,000 USD**。\n    2. **自架付費端點＋機器微支付（x402 / Stripe MPP / Qatom）**：利用 Cloudflare、Coinbase 與 Linux Foundation 旗下 x402 Foundation 推出的 `@x402/mcp` 封裝（支援 0.01 USDC 起跳的自動化微支付），或上架至 0% 抽成的 Qatom（每次呼叫低至 0.001 USD 起），讓自主 AI Agent 透過錢包自動結算。\n  - **台灣資訊差**：台灣絕大多數開發者仍將 MCP Server 視為免費開源工具，尚未把「台灣與華語圈獨家高價值數據／在地化服務」封裝成可被全球 AI Agent 按次付費呼叫的商業資產（例如：台灣公司統編／董監事與判決書風險快查、台股／法說會結構化財報萃取、蝦皮／Momo 跨境電商價格監控、亞洲供應鏈關稅與物流試算）。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：低～中（Apify 提供現成 Python / TypeScript SDK 模板與內建 Proxy，熟練開發者 1–2 天即可上線首個工具；搭配 x402 則須具備基礎 API 與加密錢包收款設定）\n  - **可行性評估**：高（4.5 / 5 — 免自建金流、免自己找流量，一次開發即可靠長尾調用產生被動現金流，且可同時服務全球英文市場與華語利基需求）\n  - **門檻與條件**：Apify 註冊免費（免信用卡）；核心壁壘不在寫程式，而在於挑選「AI Agent 經常需要、但靠一般搜尋拿不到乾淨結構化資料」的單點高頻痛點。\n- **潛在價值評估（USD）**：\n  - **預估月收區間**：\n    - 單一利基付費 MCP 工具起步期：**$200 – $1,000 USD/月**\n    - 經營 3–10 個高頻商業數據／爬蟲工具組合：**$1,500 – $5,000+ USD/月**（扣除 Apify 20% 抽成後淨收入）\n  - **估算依據**：參考 Apify 官方公布之開發者生態數據（月發放 $2M USD，多位獨立開發者月賺逾 $3,000 USD，如單一開發者憑 19 個公開 Actor 累積 2,800 名月活躍用戶）以及 2026 年 10–11 月海外 MCP 商業化指南。\n- **具體執行步驟與台灣落地切入點**：\n  1. **挑題原則（高頻＋單次呼叫即給結構化答案）**：\n     - **全球剛需題**：針對跨境電商、SaaS 競品價格頁、海外房地產／求職／B2B 採購目錄打造高穩定度結構化擷取工具。\n     - **台灣／亞洲資訊差題**：打造「台灣企業背景與司法／新聞風險盡職調查 MCP」「亞洲（台／日／韓）電子零件與供應商報價聚合 MCP」，鎖定海外投資研究 Agent 與跨境採購團隊。\n  2. 免費註冊 Apify 開發者帳號，使用 Python 或 TypeScript 模板開發 Actor，設定清晰的 Input Schema 與乾淨的 JSON 輸出格式（AI Agent 極度偏好低 Token 雜訊的結構化回傳）。\n  3. 採用「按事件／按次計費（Pay-Per-Event）」定價（例如每 1,000 筆資料 $1–$5 USD，或每次深度查詢 $0.02–$0.10 USD），發佈至 Apify Store 並啟用 MCP 存取，讓 Claude、Cursor、ChatGPT 用戶開箱即用。\n  4. 同步在 GitHub、Reddit（r/mcp、r/LocalLLaMA）與 X 分享「如何用你的 MCP 解決具體工作流」的實測範例；若目標客群為全自動鏈上 Agent，可額外用 `@x402/mcp` 加上 USDC 按次收款端點。\n- **主要風險與注意事項**：\n  - 若工具涉及網頁資料擷取，須嚴格遵守目標網站條款與個資法規，避免抓取受版權或登入牆保護的私人敏感資料。\n  - 若選擇走 Claude 官方目錄或 OpenAI 插件市集，須注意平台限制（如 Claude 目錄不接受直接轉帳或加密貨幣交易類連接器），因此優先透過 Apify Store 或自有 HTTPS + x402 端點彈性最高。\n- **驗證來源**：\n  - [Publish a tool once. Earn every time it runs. — Apify Actor Developers](https://apify.com/partners/actor-developers)（官方分潤數據：月付 $2M USD、支援 MCP 與 API）\n  - [How to Monetize an MCP Server: 5 Business Models That Work in 2026 — eSEOspace](https://eseospace.com/blog/how-to-monetize-an-mcp-server/)（更新日期：2026-11-16）\n  - [How to Monetize an MCP Server: Charging for Tool Calls in 2026 — Hypawave](https://hypawave.com/blog/how-to-monetize-an-mcp-server)（更新日期：2026-10-01）\n  - [How to Monetize an MCP Server: Charge Per Tool Call — Qatom](https://www.qatom.ai/learn/monetize-mcp-server)（更新日期：2026-10-14）"
+    },
+    {
+      "id": "2026-12-10_2026-12-10_money_ideas_1",
+      "date": "2026-12-10",
+      "source_file": "2026-12-10_money_ideas.md",
+      "index_in_day": 1,
+      "title": "Variational（Omni）創世空投最終衝刺與條款註冊",
+      "category": "airdrop",
+      "category_label": "空投與早期獎勵",
+      "category_raw": "空投／早期獎勵（Arbitrum 永續合約與衍生品協議）",
+      "difficulty": "中",
+      "difficulty_detail": "中（需具備 Arbitrum 鏈上錢包操作能力與永續合約倉位風控意識，避免盲目高槓桿爆倉）",
+      "feasibility_score": 4.0,
+      "feasibility_label": "高",
+      "value_summary": "- 預估單一活躍帳戶收益：$200 – $3,000+ USD（單次 TGE 空投）",
+      "summary": "- Variational 是建立在 Arbitrum 上的點對點永續合約與衍生品協議，主打 0 交易手續費的旗艦應用 Omni（支援超過 550 個加密貨幣與 TradFi 市場），並透過虧損退款（Loss Refunds）與點差折扣回饋用戶。 團隊於 2026 年 11 月 18 日完成 1.1 億美元 B 輪融資（估值 15 億美元），由 Bain C…",
+      "sources": [
+        {
+          "label": "Variational Airdrop » 32% of VAR Goes to Genesis Airdrop — Airdrops.io",
+          "url": "https://airdrops.io/variational/"
+        },
+        {
+          "label": "Airdrop Calendar December 2026 — AirdropAlert",
+          "url": "https://airdropalert.com/airdrop-calendar/december-2026/"
+        }
+      ],
+      "markdown": "## 點子 1：Variational（Omni）創世空投最終衝刺與條款註冊\n\n- **類型標籤**：空投／早期獎勵（Arbitrum 永續合約與衍生品協議）\n- **核心概念與變現邏輯**：\n  - Variational 是建立在 Arbitrum 上的點對點永續合約與衍生品協議，主打 **0 交易手續費**的旗艦應用 Omni（支援超過 550 個加密貨幣與 TradFi 市場），並透過虧損退款（Loss Refunds）與點差折扣回饋用戶。\n  - 團隊於 **2026 年 11 月 18 日**完成 **1.1 億美元 B 輪融資（估值 15 億美元）**，由 Bain Capital Crypto 領投，Dragonfly、HSG、Peak XV 等機構參投，累計融資達 1.718 億美元。\n  - 官方已確認創世空投將分配 **$VAR 總供應量的 32%**，且於 **TGE（目標 2026 年 Q4）全額解鎖**。由於美國與加拿大用戶被排除在外，非北美地區（包含台灣）用戶享有較低的競爭密度；此外，官方目前仍進行針對 10,000 個預選鏈上活躍交易地址的「On-Chain Trader Rewards Campaign」，社群追蹤顯示超過 85% 的合格地址尚未領取。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：中（需具備 Arbitrum 鏈上錢包操作能力與永續合約倉位風控意識，避免盲目高槓桿爆倉）\n  - **可行性評估**：高（4 / 5 — 高額融資已落地、公開主網已免邀請碼開放，且官方空投註冊與條款簽署已正式上線）\n  - **門檻與條件**：需準備 Arbitrum 鏈上 USDC 作為保證金（交易本身 0 手續費，但槓桿交易有本金波動與資金費率風險）；至少累積 1 點積分並完成條款簽署才具備空投資格。\n- **潛在價值評估（USD）**：\n  - **預估單一活躍帳戶收益**：**$200 – $3,000+ USD**（單次 TGE 空投）\n  - **估算依據**：以最新 B 輪 15 億美元估值對應 32% 全解鎖創世空投池，理論空投總價值約 **4.8 億美元**。目前每週持續發放 150,000 積分直至 TGE，中小額穩健刷量帳戶若能累積數十至數百積分，具備高性價比期望值；此外，虧損平倉後在 Rewards 頁面約有 1%–5% 機率觸發 Loss Refund 退款，可部分對沖刷量磨損。\n- **具體執行步驟與台灣落地切入點**：\n  1. 前往 `omni.variational.io` 連接自託管 Arbitrum 錢包（如 Rabby 或 MetaMask，切勿使用交易所充幣地址，且**避免開啟 VPN** 以免觸發條款作廢風險）。\n  2. 先使用平台內建查詢工具，檢查自己的常用鏈上地址是否名列「On-Chain Trader Rewards Campaign」10,000 個預選名單中。\n  3. 存入 Arbitrum USDC，挑選主流幣或低波動 TradFi 市場（如 US500、XAU）進行小槓桿、穩健頻率的交易累積交易量與積分（積分看累計交易量而非單筆獲利）；若有虧損平倉，記得至 Rewards 頁面領取 Loss Refund。\n  4. **關鍵動作**：累積至少 1 點積分後，務必立即在 Omni 應用內完成「VAR Airdrop Program Terms and Conditions」註冊與簽署（開放期間為 **2026-12-01 至 2027-02-27 00:00 UTC**；在即將公告的初始截止日前簽署才能於 TGE 第一波領幣，未簽署將視同放棄）。\n- **主要風險與注意事項**：\n  - 需以真實 USDC 進行合約交易，存在市場波動、清算與滑點風險。\n  - 早期測試網草案曾提及可能要求 KYC、嚴打女巫（多開錢包）／對倒刷量／使用 VPN，參與時應以單一真實主帳號操作並詳閱 Omni 內最新正式條款。\n  - 僅透過 `omni.variational.io` 官方介面簽署，慎防釣魚連結。\n- **驗證來源**：\n  - [Variational Airdrop » 32% of VAR Goes to Genesis Airdrop — Airdrops.io](https://airdrops.io/variational/)（更新日期：2026-12-03）\n  - [Airdrop Calendar December 2026 — AirdropAlert](https://airdropalert.com/airdrop-calendar/december-2026/)（發布日期：2026-12-05）"
+    },
+    {
+      "id": "2026-12-10_2026-12-10_money_ideas_0400_1",
+      "date": "2026-12-10",
+      "source_file": "2026-12-10_money_ideas_0400.md",
+      "index_in_day": 1,
+      "title": "Upbit 旗下「GIWA L2」測試網生態零成本一魚多吃（Mulle Protocol、Ammora、Writ Fi、GAMA）",
+      "category": "airdrop",
+      "category_label": "空投與早期獎勵",
+      "category_raw": "空投／早期獎勵（韓國龍頭交易所 L2 測試網生態）",
+      "difficulty": "低",
+      "difficulty_detail": "低（無須投入真金白銀，僅需 EVM 錢包新增 GIWA 測試網、領取免費測試幣並完成協議交互任務）",
+      "feasibility_score": 4.0,
+      "feasibility_label": "高",
+      "value_summary": "- 預估單一活躍錢包收益：$50 – $1,000 USD（單次，視各協議 TGE 分配與 GIWA 主網早期激勵而定）",
+      "summary": "- 韓國最大加密貨幣交易所 Upbit（母公司 Dunamu）採用 Optimism OP Stack 推出自研以太坊 Layer 2 網路 GIWA（Global Infrastructure for Web3 Access），主打 1 秒出塊速度並規劃支援韓元穩定幣生態，測試網區塊數已突破 400 萬。 2026 年 12 月上旬，GIWA L2 測試網…",
+      "sources": [
+        {
+          "label": "Testnet Airdrops – Live List & Farming Guides (December 2026) — AirdropAlert",
+          "url": "https://airdropalert.com/testnet-airdrops/"
+        },
+        {
+          "label": "Potential Airdrops – Live List & Farming Guides (December 2026) — AirdropAlert",
+          "url": "https://airdropalert.com/potential-airdrops/"
+        },
+        {
+          "label": "Upbit Launches Giwa Ethereum L2 Chain on Testnet Platform — CoinMarketCap Academy",
+          "url": "https://coinmarketcap.com/academy/article/upbit-launches-giwa-ethereum-l2-chain-on-testnet-platform"
+        }
+      ],
+      "markdown": "## 點子 1：Upbit 旗下「GIWA L2」測試網生態零成本一魚多吃（Mulle Protocol、Ammora、Writ Fi、GAMA）\n\n- **類型標籤**：空投／早期獎勵（韓國龍頭交易所 L2 測試網生態）\n- **核心概念與變現邏輯**：\n  - 韓國最大加密貨幣交易所 Upbit（母公司 Dunamu）採用 Optimism OP Stack 推出自研以太坊 Layer 2 網路 **GIWA**（Global Infrastructure for Web3 Access），主打 1 秒出塊速度並規劃支援韓元穩定幣生態，測試網區塊數已突破 400 萬。\n  - **2026 年 12 月上旬**，GIWA L2 測試網上集中湧現多個早期原生協議的積分與測試網空投活動：\n    - **Mulle Protocol**（RWA 協議，Early Access 累積積分，12/8–12/9 更新）\n    - **GAMA**（社交交易中心，The First Firing 活動賺取 `$GAMA` 與獎品，12/7 更新）\n    - **Ammora**（流動性協議，Testnet Quests 2,000 萬 `$tAMM`，12/6 更新）\n    - **Writ Fi**（選擇權協議，Early Access 累積 Writ Points，12/2 更新）\n  - **資訊差**：相較於 Coinbase 的 Base 或 Binance 的 BNB Chain，韓國交易所主導的 GIWA 生態在台灣華語幣圈討論度仍偏低，且目前處於**免本金測試網領水階段**，單一錢包交互即可同時布局多個早期協議空投與 GIWA 主網上線後的早期活躍地址紀錄。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：低（無須投入真金白銀，僅需 EVM 錢包新增 GIWA 測試網、領取免費測試幣並完成協議交互任務）\n  - **可行性評估**：高（4 / 5 — 零資金風險，Upbit 交易所背景具備強大上幣與流動性預期，適合利用零碎時間批量累積早期紀錄）\n  - **門檻與條件**：準備獨立的測試網互動錢包（如 Rabby / MetaMask）與社群帳號，每週花費 15–30 分鐘維持鏈上活躍度。\n- **潛在價值評估（USD）**：\n  - **預估單一活躍錢包收益**：**$50 – $1,000 USD**（單次，視各協議 TGE 分配與 GIWA 主網早期激勵而定）\n  - **估算依據**：測試網空投單一協議常落在 $20 – $200 USD 區間，但透過在 GIWA L2 同時交互 4 個以上早期原生協議（Mulle、Ammora、Writ Fi、GAMA）加上潛在的交易所生態激勵，具備「零本金、多項目疊加」的非對稱報酬特性。\n- **具體執行步驟與台灣落地切入點**：\n  1. 建立一個專用交互錢包，新增 GIWA Testnet 網路並透過官方水龍頭領取測試用 ETH。\n  2. 依序完成 2026 年 12 月最新上線的 4 個 GIWA 生態任務：加入 **Mulle Protocol** Early Access 累積積分、參與 **Ammora** 測試網流動性任務（2,000 萬 `$tAMM` 池）、註冊 **Writ Fi** 累積 Writ Points、以及參與 **GAMA** 社交交易測試活動。\n  3. 維持每週至少 1–2 次自然交互（Swap、組 LP、模擬選擇權下單等），保留跨週活躍天數以降低女巫過濾風險。\n  4. 同步關注韓國社群與 Upbit 官方對 GIWA 主網進度與韓元穩定幣試點的公告，搶佔首批主網橋接紅利。\n- **主要風險與注意事項**：\n  - 測試網積分不保證 100% 兌換為主網代幣，存在時間成本與最終空投縮水風險。\n  - 切勿使用存放主網大額資產的錢包進行未經審計的早期測試網合約簽署。\n- **驗證來源**：\n  - [Testnet Airdrops – Live List & Farming Guides (December 2026) — AirdropAlert](https://airdropalert.com/testnet-airdrops/)（更新日期：2026-12-08）\n  - [Potential Airdrops – Live List & Farming Guides (December 2026) — AirdropAlert](https://airdropalert.com/potential-airdrops/)（更新日期：2026-12-09）\n  - [Upbit Launches Giwa Ethereum L2 Chain on Testnet Platform — CoinMarketCap Academy](https://coinmarketcap.com/academy/article/upbit-launches-giwa-ethereum-l2-chain-on-testnet-platform)（發布日期：2025-09-09）"
+    },
+    {
+      "id": "2026-12-10_2026-12-10_money_ideas_2",
+      "date": "2026-12-10",
+      "source_file": "2026-12-10_money_ideas.md",
+      "index_in_day": 2,
+      "title": "Superteam × CoinGecko「Long Tail」線上黑客松 5 日 AI 衝刺",
+      "category": "bounty",
+      "category_label": "獎勵與賞金機會",
+      "category_raw": "獎勵與賞金機會（Web3 / AI Agent 黑客松）",
+      "difficulty": "中～高",
+      "difficulty_detail": "中～高（需在 5 天內交付可實際運行的 Solana 產品與 Demo，不可僅套殼官方範例）",
+      "feasibility_score": 3.5,
+      "feasibility_label": "中高",
+      "value_summary": "- 預估單隊得獎價值：$1,000 – $5,000 USD（USDC 現金） ＋ 約 $1,500 – $5,000+ USD（一年期 CoinGecko 付費 API 方案）",
+      "summary": "- 由 Superteam 與 CoinGecko API 共同主辦的「Long Tail」線上黑客松正在 Superteam Earn 進行中，主題聚焦 Solana 生態上的長尾資產與代幣化股票數據應用（從比特幣到代幣化美股）。 總獎金包含 $25,000 USDC 現金 與 CoinGecko 估值 $84,240 USD 的一年期付費 API 方案，…",
+      "sources": [
+        {
+          "label": "Solana Perps and Prediction Markets Hackathon Offers $51K as Superteam and CoinGecko Open the Long Tail Hackathon — Solana Compass",
+          "url": "https://solanacompass.com/news/solana-perps-and-prediction-markets-hackathon-offers-51k-as-superteam-and-coingecko-open-the-long-tail-hackathon"
+        }
+      ],
+      "markdown": "## 點子 2：Superteam × CoinGecko「Long Tail」線上黑客松 5 日 AI 衝刺\n\n- **類型標籤**：獎勵與賞金機會（Web3 / AI Agent 黑客松）\n- **核心概念與變現邏輯**：\n  - 由 **Superteam** 與 **CoinGecko API** 共同主辦的「Long Tail」線上黑客松正在 **Superteam Earn** 進行中，主題聚焦 Solana 生態上的長尾資產與代幣化股票數據應用（從比特幣到代幣化美股）。\n  - 總獎金包含 **$25,000 USDC 現金** 與 CoinGecko 估值 **$84,240 USD** 的一年期付費 API 方案，由 **20 名得獎者**共享（涵蓋 4 大賽道：數據分析與媒體、AI Agents、消費級應用、交易與金融市場工具）。\n  - **資訊差與時間紅利**：截稿日為 **2026 年 12 月 15 日 23:59 UTC**（剩餘約 5 天），且官方 Builder Kit 已直接配置好 **CoinGecko MCP Server / Agent Skill** 與 **Solana MCP Server / Developer Skill**。對熟悉 AI 輔助寫程式（Vibe Coding / Agent 開發）的台灣開發者或產品人而言，能以極低時間成本在週末衝出具備真實數據的 MVP 搶攻 20 個得獎席次。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：中～高（需在 5 天內交付可實際運行的 Solana 產品與 Demo，不可僅套殼官方範例）\n  - **可行性評估**：中高（3.5 / 5 — 得獎名額多達 20 位、無須實體到場、官方免費開放付費 API 與 MCP 開發套件，個人或 2 人小隊皆可參賽）\n  - **門檻與條件**：需具備基礎前端／全端或 AI 輔助開發能力，能串接 CoinGecko API 與 Solana 生態數據，並確保不洩漏 API Key。\n- **潛在價值評估（USD）**：\n  - **預估單隊得獎價值**：**$1,000 – $5,000 USD（USDC 現金）** ＋ **約 $1,500 – $5,000+ USD（一年期 CoinGecko 付費 API 方案）**\n  - **估算依據**：20 位得獎者平分 $25,000 USDC 現金與估值 $84,240 的 API 方案（平均每名現金約 $1,250 USD、合計平均帳面價值約 $5,462 USD；四個賽道各配額 $27,310 總價值）。此外，所有註冊參賽者皆可**免費獲得原價 $129 USD/月**的 CoinGecko Analyst API 方案使用至 2026 年 12 月 31 日（後續訂閱再享 8 折），即便未得獎亦可藉此打造自有監控工具。\n- **具體執行步驟與台灣落地切入點**：\n  1. 立即前往 Superteam Earn 註冊「Long Tail」黑客松，領取免費的 CoinGecko Analyst API 權限與官方 Builder Kit。\n  2. 挑選競爭相對聚焦且適合快速展示價值的切入題目，例如：\n     - **AI Agents 賽道**：結合 CoinGecko MCP Server 與 Solana MCP Server，打造「代幣化美股（如 NVDAx / SPYx）與傳統美股溢價套利／異常波動監控 Agent」，自動推送研究簡報與風險提示。\n     - **Analytics / Trading 賽道**：針對不同發行商的 Solana 代幣化股票與長尾迷因／AI 代幣，建立流動性深度與跨發行商價差儀表板。\n  3. 務必在所有顯示數據的介面標註 `Data by Coingecko API`，並以環境變數妥善保護 API Key（洩漏金鑰會直接喪失資格）。\n  4. 於 **2026 年 12 月 15 日 23:59 UTC** 前完成專案部署、錄製精簡 Demo 影片並提交至 Superteam Earn（結果將於 12 月 22 日公布）。\n- **主要風險與注意事項**：\n  - 時間緊迫（僅剩約 5 天），須嚴控功能範圍，聚焦單一核心痛點與可實際操作的 Demo。\n  - 官方明訂「僅替官方 Starter Recipe 換皮」不予評獎，且須注意 API 方案估值為 CoinGecko 官方定價，非直接現金收益。\n- **驗證來源**：\n  - [Solana Perps and Prediction Markets Hackathon Offers $51K as Superteam and CoinGecko Open the Long Tail Hackathon — Solana Compass](https://solanacompass.com/news/solana-perps-and-prediction-markets-hackathon-offers-51k-as-superteam-and-coingecko-open-the-long-tail-hackathon)（發布日期：2026-12-01）"
+    },
+    {
+      "id": "2026-12-10_2026-12-10_money_ideas_0400_2",
+      "date": "2026-12-10",
+      "source_file": "2026-12-10_money_ideas_0400.md",
+      "index_in_day": 2,
+      "title": "Cognizant × MIT NANDA × Mozilla「Open Agentic Web Challenge」全球 AI 黑客松",
+      "category": "bounty",
+      "category_label": "獎勵與賞金機會",
+      "category_raw": "獎勵與賞金機會（瀏覽器端開源 AI Agent 基礎設施競賽）",
+      "difficulty": "中～高",
+      "difficulty_detail": "中～高（需依照 Open Agentic Web 最小可行規格實作可在瀏覽器運行的代理網站，且須自行錄製 2 分鐘內真人解說英文 Demo 影片）",
+      "feasibility_score": 3.0,
+      "feasibility_label": "中",
+      "value_summary": "- 預估得獎價值：$2,000 – $5,000 USD（現金） ＋ $500 – $1,500 USD（Mozilla Otari 額度）",
+      "summary": "- 由 Cognizant AI Lab 聯合 MIT Media Lab NANDA 計畫、Mozilla（Otari） 與 AWS 共同發起，於 2026 年 11 月 12 日里斯本 Web Summit 啟動，目標是建立「開放代理網路（Open Agentic Web）」的開源基礎元件——讓 AI Agent 能直接在瀏覽器中運行、彼此發現並跨平台協…",
+      "sources": [
+        {
+          "label": "Open Agentic Web Challenge — Devpost",
+          "url": "https://cognizant-agenticweb.devpost.com/"
+        },
+        {
+          "label": "Open Agentic Web Challenge: $13K AI Competition — Cognizant AI Lab",
+          "url": "https://www.cognizant.com/us/en/ai-lab/blog/open-agentic-web-challenge"
+        }
+      ],
+      "markdown": "## 點子 2：Cognizant × MIT NANDA × Mozilla「Open Agentic Web Challenge」全球 AI 黑客松\n\n- **類型標籤**：獎勵與賞金機會（瀏覽器端開源 AI Agent 基礎設施競賽）\n- **核心概念與變現邏輯**：\n  - 由 **Cognizant AI Lab** 聯合 **MIT Media Lab NANDA 計畫**、**Mozilla（Otari）** 與 **AWS** 共同發起，於 2026 年 11 月 12 日里斯本 Web Summit 啟動，目標是建立「開放代理網路（Open Agentic Web）」的開源基礎元件——讓 AI Agent 能直接在瀏覽器中運行、彼此發現並跨平台協作。\n  - **獎金與曝光紅利**：Devpost 公開賽道提供 **$10,000 USD 現金**（第一名 $5,000、第二名 $3,000、第三名 $2,000）外加最高 **$1,500 USD 的 Mozilla Otari 額度**（Cognizant 官方公告總獎金基金為 $13,000 USD），得獎者將於 **2027 年 1 月達沃斯世界經濟論壇（WEF）年會期間**公布，具備極高的國際履歷與技術曝光價值。\n  - **時間充裕**：截稿日為 **2027 年 1 月 11 日 16:00 UTC**（尚有超過 30 天），且全球年滿法定成年年齡者皆可參加，報名即可領取 Mozilla Otari 開發額度。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：中～高（需依照 Open Agentic Web 最小可行規格實作可在瀏覽器運行的代理網站，且須自行錄製 2 分鐘內真人解說英文 Demo 影片）\n  - **可行性評估**：中（3 / 5 — 參賽人數已接近 4,900 人、現金名額僅前 3 名競爭較激烈，但評分高度重視「真實場景落地與社群可複用元件」，適合有前瞻技術題目者博取高額獎金與開源影響力）\n  - **門檻與條件**：需具備前端／Web 開發與 LLM API 串接能力，產出物須採開源授權。\n- **潛在價值評估（USD）**：\n  - **預估得獎價值**：**$2,000 – $5,000 USD（現金）** ＋ **$500 – $1,500 USD（Mozilla Otari 額度）**\n  - **估算依據**：直接依 Devpost 官方獎項定額（第 1 名 $5,000 現金＋$1,500 Otari 額度；第 2 名 $3,000 現金＋$750 額度；第 3 名 $2,000 現金＋$500 額度）。除獎金外，若開源元件被 MIT NANDA／Mozilla 生態採用，具備極高的海外遠端職缺或顧問變現外溢價值。\n- **具體執行步驟與台灣落地切入點**：\n  1. 前往 Devpost 註冊「Open Agentic Web Challenge」，研讀官方 GitHub 的 Open Agentic Web 最小可行規格書，並領取報名附帶的 Otari 測試額度。\n  2. 打造符合規格的瀏覽器端 Agentic 網站，必備項目包含：公開可存取的能力描述 `.json` 檔、瀏覽器端 `runtime` 執行檔、人類／其他 Agent 互動介面，以及可選的 BYOK（自帶 LLM Key）設定頁。\n  3. **差異化切入點**：善用評審團重視的「Potential Impact（社群共享工具與真實痛點）」，例如打造「跨語言跨境電商／旅遊比價與議價 Agentic 網頁」，或開發一套讓現有中小企業靜態網站一鍵生成 Agentic `.json`＋瀏覽器 Runtime 的開源 CLI 工具。\n  4. 錄製 **2 分鐘以內**的公開 YouTube 演示影片（官方明訂須由參賽者本人親自解說，不可使用 AI 生成配音），並於 **2027 年 1 月 11 日 16:00 UTC** 前完成 Devpost 提交。\n- **主要風險與注意事項**：\n  - 全球參賽人數眾多（4,898+ 人報名），奪獎需靠高度完成度的產品體驗與清晰的跨 Agent 互動展示，不可只交概念驗證（PoC）。\n  - 影片若超過 2 分鐘評審可不觀看，且嚴禁使用未授權商標或版權音樂。\n- **驗證來源**：\n  - [Open Agentic Web Challenge — Devpost](https://cognizant-agenticweb.devpost.com/)（截止日期：2027-01-11）\n  - [Open Agentic Web Challenge: $13K AI Competition — Cognizant AI Lab](https://www.cognizant.com/us/en/ai-lab/blog/open-agentic-web-challenge)（發布日期：2026-11-12）"
+    },
+    {
+      "id": "2026-12-10_2026-12-10_money_ideas_3",
+      "date": "2026-12-10",
+      "source_file": "2026-12-10_money_ideas.md",
+      "index_in_day": 3,
+      "title": "產品化「中小企業 GEO（生成式引擎優化）與 AI 搜尋能見度健檢／月費維運」服務",
+      "category": "arbitrage",
+      "category_label": "海外資訊差與變現",
+      "category_raw": "海外資訊差／可變現服務（AI 搜尋優化產品化代理）",
+      "difficulty": "低～中",
+      "difficulty_detail": "低～中（不需重度寫程式，核心能力為技術 SEO 檢核、JSON-LD 結構化資料、Bing/GSC 設定、事實型文案改寫與 30 組固定提詞追蹤報表）",
+      "feasibility_score": 4.5,
+      "feasibility_label": "高",
+      "value_summary": "台灣本土化定價：單次健檢 $300 – $600 USD、基礎建置 $600 – $1,200 USD、月費維運 $400 – $800 USD/月。",
+      "summary": "- 隨著用戶改用 ChatGPT、Perplexity、Gemini、Microsoft Copilot 與 Google AI Overviews 尋找廠商與報價，海外已快速興起 GEO（Generative Engine Optimization，生成式引擎優化） 的產品化服務市場。根據 Pew Research Center 於 2025 年 7 月發…",
+      "sources": [
+        {
+          "label": "AI search optimization services: GEO and AEO for small businesses — FastLanding",
+          "url": "https://fastlanding.io/en/ai-search-optimization"
+        },
+        {
+          "label": "Generative Engine Optimization (GEO) Cost Breakdown In 2026 — PageTraffic",
+          "url": "https://www.pagetraffic.com/blog/generative-engine-optimization-geo-cost/"
+        }
+      ],
+      "markdown": "## 點子 3：產品化「中小企業 GEO（生成式引擎優化）與 AI 搜尋能見度健檢／月費維運」服務\n\n- **類型標籤**：海外資訊差／可變現服務（AI 搜尋優化產品化代理）\n- **核心概念與變現邏輯**：\n  - 隨著用戶改用 ChatGPT、Perplexity、Gemini、Microsoft Copilot 與 Google AI Overviews 尋找廠商與報價，海外已快速興起 **GEO（Generative Engine Optimization，生成式引擎優化）** 的產品化服務市場。根據 Pew Research Center 於 2025 年 7 月發布的分析，當 Google 顯示 AI 摘要時，用戶點擊傳統搜尋結果的比例由 15% 掉到 8%，企業「被 AI 答案直接點名與引用」的重要性大幅上升。\n  - 波蘭 2 人遠端工作室 **FastLanding** 已驗證此模式：無須美國辦公室，直接以透明固定價格向中小企業販售三階服務——**SEO + AI 能見度健檢（$990 USD）**、**GEO/AEO 基礎建置（$1,490 USD 一次性）**、以及**每月 SEO + GEO 維運（$990 USD/月起，3 個月起跳）**；美國大型代理商收費更落在 **$1,500 – $10,000 USD/月**（如 WebFX $3,000+/月、OutreachBloom $3,400–$4,900/月、Verticality $2,500–$7,500/月）。\n  - **台灣資訊差**：台灣多數中小企業、高客單價診所（牙醫、醫美）、留學／移民顧問與外銷 B2B 製造廠，仍只做傳統 Google 關鍵字 SEO，普遍忽略 **Bing Webmaster Tools + IndexNow**（ChatGPT 與 Copilot 重要資料來源）、AI 爬蟲政策（`OAI-SearchBot`、`PerplexityBot`）、跨平台商業資訊一致性、結構化資料與固定提詞引用追蹤。底層追蹤軟體（如 Otterly.AI $29/月起、Peec AI $95/月起）成本極低，套利與毛利空間明確。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：低～中（不需重度寫程式，核心能力為技術 SEO 檢核、JSON-LD 結構化資料、Bing/GSC 設定、事實型文案改寫與 30 組固定提詞追蹤報表）\n  - **可行性評估**：高（4.5 / 5 — 海外 2 人團隊已公開完整交付清單、定價與測試方法，可快速複製並針對台灣高客單價產業或英文外銷廠商落地）\n  - **門檻與條件**：初期工具成本約 $30–$150 USD/月；關鍵門檻在於取得前 2–3 個實測案例與精準開發高客單價客戶。\n- **潛在價值評估（USD）**：\n  - **預估收益區間**：\n    - 台灣本土化定價：單次健檢 **$300 – $600 USD**、基礎建置 **$600 – $1,200 USD**、月費維運 **$400 – $800 USD/月**。\n    - 跨境承接歐美中小企業：可對標 FastLanding 價位（建置 **$1,490 USD**、月費 **$990+ USD/月**）。\n    - **穩定月收潛力**：累積 3–5 家月費客戶即可達 **$1,500 – $5,000 USD/月**（扣除工具成本後毛利率可達 85% 以上）。\n  - **估算依據**：參考 FastLanding（2026 年 10 月公開定價）與 WebFX／OutreachBloom／PageTraffic 2026 年市場行情，按台灣客單價折算 40%–60% 推估。\n- **具體執行步驟與台灣落地切入點**：\n  1. **選定高客單價利基市場**：優先鎖定客戶終身價值高且高度依賴搜尋比價的產業，例如台灣「植牙／隱適美診所」、「醫美診所」、「外銷歐美的台灣 B2B 精密製造／代工廠（英文官網）」、「高階裝修／律師會計事務所」。\n  2. **製作「免費前測鉤子」開發客戶**：針對目標名單，先用 10–15 個真實買家提詞（例如「台北大安區植牙推薦與費用」「Taiwan CNC machining supplier ISO certified」）在 ChatGPT、Perplexity、Gemini、Google AI 實測，截圖呈現「AI 正在推薦你的競爭對手，卻沒提到你或報錯你的價格」，以此切入成交付費健檢（$300–$600 USD，並提供 50% 費用可折抵後續建置）。\n  3. **標準化交付清單（SOP）**：\n     - 檢查 `robots.txt`、CDN 與防火牆是否放行 `Googlebot`、`Bingbot`、`OAI-SearchBot`、`PerplexityBot`。\n     - 驗證並串接 **Google Search Console**（確認生成式 AI 設定為 Include）與 **Bing Webmaster Tools + IndexNow**。\n     - 統一官網、Google 商家檔案、Bing Places、LinkedIn 與產業目錄的名稱、服務與價格，部署 `Organization` / `Service` / `LocalBusiness` JSON-LD、機器可讀 `facts.json` 與 `llms.txt`。\n     - 改寫核心服務頁，加入明確價格區間、流程、第一手案例數據（AI 回答價格與選商問題時高度偏好具明確數字的來源）。\n     - 建立 **30 組固定買家提詞面板**，每月重跑一次並產出「AI 引用率變化月報」轉化為長期月費客戶。\n- **主要風險與注意事項**：\n  - **切勿承諾「保證排進 ChatGPT 第一名」**：Google 官方指南與各 AI 引擎皆表明無外部工具可操控排名，應仿效海外合規做法，主打「建立基準線、修正可讀性與事實一致性、每月透明追蹤趨勢」。\n  - `llms.txt` 目前僅為輔助工具（Google 搜尋本身不以其作為排名因子），不可過度誇大為單一神奇解法，核心仍是網站可爬取性、第一手事實數據與真實外部提及。\n- **驗證來源**：\n  - [AI search optimization services: GEO and AEO for small businesses — FastLanding](https://fastlanding.io/en/ai-search-optimization)（內含 2026-10-02 實測與 2026-10-29 市場價格查核）\n  - [Generative Engine Optimization (GEO) Cost Breakdown In 2026 — PageTraffic](https://www.pagetraffic.com/blog/generative-engine-optimization-geo-cost/)（2026 年市場費用彙整）"
+    },
+    {
+      "id": "2026-12-10_2026-12-10_money_ideas_0400_3",
+      "date": "2026-12-10",
+      "source_file": "2026-12-10_money_ideas_0400.md",
+      "index_in_day": 3,
+      "title": "白牌「24/7 AI 語音接線員（AI Receptionist）」在地中小企業月費訂閱服務",
+      "category": "arbitrage",
+      "category_label": "海外資訊差與變現",
+      "category_raw": "海外資訊差／可變現服務（白牌 Voice AI 訂閱代理）",
+      "difficulty": "中",
+      "difficulty_detail": "中（無須從零訓練語音模型，核心在於串接現成 Voice AI API／白牌平台、調校台灣繁中口語提詞與在地電信轉接／SIP 門號，並對接 Google Calendar 與 LINE Notify／Messaging API）",
+      "feasibility_score": 4.0,
+      "feasibility_label": "高",
+      "value_summary": "單一台灣中小企業客戶：建置費 $200 – $500 USD（一次性）＋ 月費 $100 – $250 USD/月（內含 150–300 分鐘通話，相當於台幣 3,000–8,000 元，遠低於聘請工讀生或漏接訂單成本）。",
+      "summary": "- 在歐美市場，傳統真人電話代接服務（如 Ruby）收費高達每分鐘 $3.45 – $5.00 USD（月費 $250 – $1,725 USD）。到了 2026 年底，AI 語音接線員（AI Receptionist）已在美國實體服務業（診所、水電裝修、美髮沙龍、事務所）快速普及，主流終端 SaaS 月費落在 $49 – $299 USD/月（如 Cent…",
+      "sources": [
+        {
+          "label": "AI Voice Agent & AI Receptionist Pricing 2026: Plans From $49 — Centricall",
+          "url": "https://www.centricallai.com/pricing"
+        },
+        {
+          "label": "AI Receptionist for Small Business: 6 Tools, Real Prices (2026) — PURIST",
+          "url": "https://www.purist.online/pages/ai-receptionist"
+        }
+      ],
+      "markdown": "## 點子 3：白牌「24/7 AI 語音接線員（AI Receptionist）」在地中小企業月費訂閱服務\n\n- **類型標籤**：海外資訊差／可變現服務（白牌 Voice AI 訂閱代理）\n- **核心概念與變現邏輯**：\n  - 在歐美市場，傳統真人電話代接服務（如 Ruby）收費高達每分鐘 **$3.45 – $5.00 USD**（月費 **$250 – $1,725 USD**）。到了 2026 年底，**AI 語音接線員（AI Receptionist）**已在美國實體服務業（診所、水電裝修、美髮沙龍、事務所）快速普及，主流終端 SaaS 月費落在 **$49 – $299 USD/月**（如 Centricall $49/$149/$299、Rosie $49/$149/$299、Upfirst $59.95–$299、Smith.ai $270/月）。\n  - **高毛利批發價差**：底層白牌與開發者語音平台成本已大幅下降——例如 **Trillet** 的 Agency 白牌方案僅 **$299 USD/月**即包含 3,000 分鐘（超額 $0.12/分）、**Autocalls** $355–$419 USD/月含 3,500 分鐘（超額 $0.09/分）、**Bland** 開發者平台最低 **$0.11–$0.14 USD/分**且免月費起步。換言之，單一中小企業客戶每月 100–200 分鐘通話的底層成本僅約 **$12 – $30 USD**，卻能以 **$100 – $300 USD/月**（另收一次性建置費）銷售。\n  - **台灣資訊差**：台灣大量實體高客單價門市（牙醫、醫美、獸醫、汽修廠、冷氣水電維修、熱門餐飲）在尖峰或下班時段極易漏接電話，錯失一通高單價預約（如植牙、冷氣清洗或包廂訂位）損失動輒數百美元，但台灣市場目前仍停留在傳統總機語音或陽春 LINE 選單，幾乎尚未普及「AI 語音 24 小時自然對話接聽＋直接寫入 Google 行事曆預約＋掛斷後自動補發 LINE／簡訊確認」的整合服務。\n- **實現難易度與可行性評估**：\n  - **實現難易度**：中（無須從零訓練語音模型，核心在於串接現成 Voice AI API／白牌平台、調校台灣繁中口語提詞與在地電信轉接／SIP 門號，並對接 Google Calendar 與 LINE Notify／Messaging API）\n  - **可行性評估**：高（4 / 5 — 商業痛點極為直觀、ROI 容易向老闆量化，且海外已有完整收費模型驗證，台灣市場競爭者仍稀少）\n  - **門檻與條件**：初期測試與 API 成本低於 $50–$100 USD；須特別測試繁體中文／台灣腔語音自然度與低延遲反應，並解決本地市話無人接聽自動轉接至 SIP／AI 門號的流程。\n- **潛在價值評估（USD）**：\n  - **預估收益區間**：\n    - 單一台灣中小企業客戶：建置費 **$200 – $500 USD**（一次性）＋ 月費 **$100 – $250 USD/月**（內含 150–300 分鐘通話，相當於台幣 3,000–8,000 元，遠低於聘請工讀生或漏接訂單成本）。\n    - **穩定月收潛力**：簽下 10 家在地診所或服務業門市，即可創造 **$1,000 – $2,500 USD/月**的經常性月收入（MRR），扣除底層語音 API 成本（約 $150 – $350 USD/月）後毛利率可達 **75% – 85%**；若搭配 Trillet／Autocalls 遠端切入北美英文市場，單客月費更可達 **$199 – $399 USD/月**。\n  - **估算依據**：對照 Centricall、PURIST（2026 年 11–12 月查核之美國市場定價）與 Trillet／Bland／Autocalls 批發費率折算台灣中小企業付費意願推估。\n- **具體執行步驟與台灣落地切入點**：\n  1. **打造「一通電話就成交」的實測 Demo**：利用 Bland、Retell AI 或白牌平台（支援 Gemini / 繁中自然語音），針對單一垂直產業（例如「牙醫診所」或「冷氣清洗／水電急修」）建立專屬語音劇本，串接 Google Calendar 查詢空檔並自動發送簡訊／LINE 預約確認。\n  2. **鎖定漏接率最高的名單陌生開發**：挑選 Google 地圖評價多但常忙線的診所、寵物美容或水電行，於下班後致電測試是否漏接，隔日直接把 Demo 電話號碼傳給老闆：「請你現在撥打這支號碼試試看，你的診所下班後漏接的預約，AI 只要 30 秒就能幫你接起來並自動排進行事曆。」\n  3. **用「無痛轉接」降低導入阻力**：初期不要求店家更換原本電話號碼，僅設定「市話響 4 聲無人接聽／下班時段自動轉接」至 AI 接線員，讓老闆零風險試用 7 天。\n  4. **收費與續約設計**：收取一次性劇本與行事曆串接建置費（$200–$500 USD）＋ 月費訂閱（$100–$250 USD/月），每月提供「成功攔截漏接電話數與預約清單月報」強化續約率。\n- **主要風險與注意事項**：\n  - 台灣消費者的台語／中英夾雜口音與專有名詞（路名、療程名）可能造成辨識誤差，須設定「遇複雜或緊急狀況即時轉接真人或留電回撥」的安全防線。\n  - 須遵守台灣個資法規範，通話開頭應明確告知為 AI 語音助理並取得錄音／預約資訊紀錄同意；醫療診所端須避免 AI 進行任何醫療診斷建議（僅限預約與基本營業時間／交通諮詢）。\n- **驗證來源**：\n  - [AI Voice Agent & AI Receptionist Pricing 2026: Plans From $49 — Centricall](https://www.centricallai.com/pricing)（含 2026-12-02 查核之 Trillet、Bland 等批發費率對照）\n  - [AI Receptionist for Small Business: 6 Tools, Real Prices (2026) — PURIST](https://www.purist.online/pages/ai-receptionist)（查核日期：2026-11-11）"
+    }
+  ]
+}

@@ -6,25 +6,27 @@ import {
   Calendar,
   Globe2,
   Landmark,
+  Lightbulb,
   Moon,
   Sun,
 } from "lucide-react";
-import type { DaySummary, DomainTab } from "../types/dashboard";
+import type { DaySummary, NavTab } from "../types/dashboard";
 import { RiskBadge, riskDotClass } from "./RiskBadge";
 
 interface TopNavProps {
-  activeTab: DomainTab;
-  onTabChange: (tab: DomainTab) => void;
+  activeTab: NavTab;
+  onTabChange: (tab: NavTab) => void;
   dates: DaySummary[];
   selectedDate: string;
   onDateChange: (date: string) => void;
   currentSummary: DaySummary | undefined;
+  ideasCount?: number;
   onOpenHealth: () => void;
   darkMode: boolean;
   onToggleTheme: () => void;
 }
 
-const TABS: Array<{ id: DomainTab; label: string; shortLabel: string; icon: React.ReactNode }> = [
+const TABS: Array<{ id: NavTab; label: string; shortLabel: string; icon: React.ReactNode }> = [
   { id: "all", label: "跨市場總覽", shortLabel: "總覽", icon: <Globe2 className="h-4 w-4" /> },
   {
     id: "crypto_onchain",
@@ -44,6 +46,12 @@ const TABS: Array<{ id: DomainTab; label: string; shortLabel: string; icon: Reac
     shortLabel: "台股",
     icon: <Landmark className="h-4 w-4" />,
   },
+  {
+    id: "ideas",
+    label: "商機點子庫",
+    shortLabel: "商機點子",
+    icon: <Lightbulb className="h-4 w-4" />,
+  },
 ];
 
 export const TopNav: React.FC<TopNavProps> = ({
@@ -53,6 +61,7 @@ export const TopNav: React.FC<TopNavProps> = ({
   selectedDate,
   onDateChange,
   currentSummary,
+  ideasCount,
   onOpenHealth,
   darkMode,
   onToggleTheme,
@@ -132,11 +141,13 @@ export const TopNav: React.FC<TopNavProps> = ({
         </div>
 
         {/* Tabs */}
-        <nav className="flex items-center gap-1 overflow-x-auto pb-0.5 -mb-px">
+        <nav className="flex items-center gap-1 overflow-x-auto pb-0.5 -mb-px no-scrollbar">
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id;
             const domainRisk =
-              tab.id === "all"
+              tab.id === "ideas"
+                ? undefined
+                : tab.id === "all"
                 ? currentSummary?.risk_level
                 : currentSummary?.domain_risks[tab.id];
             return (
@@ -157,6 +168,11 @@ export const TopNav: React.FC<TopNavProps> = ({
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${riskDotClass(domainRisk)}`}
                   />
+                )}
+                {tab.id === "ideas" && typeof ideasCount === "number" && ideasCount > 0 && (
+                  <span className="font-num rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300 px-1.5 py-0.5 text-[10px] font-bold">
+                    {ideasCount}
+                  </span>
                 )}
               </button>
             );

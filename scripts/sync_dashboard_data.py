@@ -21,6 +21,7 @@ from autofetch_mkt.dashboard_builder import (  # noqa: E402
     build_dashboard_data,
 )
 from autofetch_mkt.gdrive_sync import sync_from_gdrive  # noqa: E402
+from autofetch_mkt.ideas_builder import build_ideas_data  # noqa: E402
 
 
 def _configure_stdio() -> None:
@@ -56,6 +57,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--briefs-dir",
         default=str(PROJECT_ROOT / "output" / "briefs"),
         help="本機 briefs 目錄路徑（預設：output/briefs）",
+    )
+    parser.add_argument(
+        "--ideas-dir",
+        default=str(PROJECT_ROOT / "output" / "idea_money"),
+        help="本機 idea_money 目錄路徑（預設：output/idea_money）",
     )
     parser.add_argument(
         "--out-dir",
@@ -99,6 +105,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         gdrive_summary = None
+        ideas_summary = None
         if args.from_gdrive:
             with tempfile.TemporaryDirectory(prefix="autofetch_gdrive_") as tmp:
                 staging = Path(tmp)
@@ -114,6 +121,13 @@ def main(argv: list[str] | None = None) -> int:
                     retention_days=args.retention_days,
                     clean=args.clean,
                 )
+                ideas_dir = Path(gdrive_summary["ideas_dir"])
+                if ideas_dir.exists() and any(ideas_dir.iterdir()):
+                    ideas_summary = build_ideas_data(
+                        ideas_dir=ideas_dir,
+                        out_path=out_dir / "ideas.json",
+                        clean=args.clean,
+                    )
         else:
             result = build_dashboard_data(
                 llm_daily_dir=Path(args.llm_dir),
@@ -123,12 +137,21 @@ def main(argv: list[str] | None = None) -> int:
                 retention_days=args.retention_days,
                 clean=args.clean,
             )
+            local_ideas_dir = Path(args.ideas_dir)
+            if local_ideas_dir.exists() and any(local_ideas_dir.iterdir()):
+                ideas_summary = build_ideas_data(
+                    ideas_dir=local_ideas_dir,
+                    out_path=out_dir / "ideas.json",
+                    clean=args.clean,
+                )
     except Exception as exc:  # noqa: BLE001
         print(f"儀表板資料同步失敗：{exc}", file=sys.stderr)
         return 1
 
     if gdrive_summary is not None:
         result["gdrive_sync"] = gdrive_summary
+    if ideas_summary is not None:
+        result["ideas"] = ideas_summary
 
     if args.backfill_etf:
         result["etf_backfill"] = backfill_missing_etf_flows(out_dir)
@@ -141,9 +164,12 @@ def main(argv: list[str] | None = None) -> int:
         if "etf_backfill" in result:
             bf = result["etf_backfill"]
             etf_note = f"；ETF 補齊：{bf.get('status')} ({','.join(bf.get('filled', [])) or '無'})"
+        ideas_note = ""
+        if ideas_summary is not None:
+            ideas_note = f"；商機點子庫：共 {ideas_summary['total_ideas']} 筆（{ideas_summary['total_dates']} 天）"
         print(
             f"儀表板資料同步完成：本次建置 {built_cnt} 天，共收錄 {result['total_dates']} 天，"
-            f"最新日期 {result['latest_date']}，輸出於 {result['out_dir']}{etf_note}"
+            f"最新日期 {result['latest_date']}，輸出於 {result['out_dir']}{etf_note}{ideas_note}"
         )
     return 0
 

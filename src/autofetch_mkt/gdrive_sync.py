@@ -22,12 +22,13 @@ GOOGLE_DOC_MIME = "application/vnd.google-apps.document"
 GOOGLE_FOLDER_MIME = "application/vnd.google-apps.folder"
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
-# 預設對應 prompts/README.md 規範之 AI_Daily_Financial_Analysis 目錄 ID
+# 預設對應 prompts/README.md 規範之 AI_Daily_Financial_Analysis 目錄 ID 與 idea_money 點子庫 ID
 DEFAULT_GDRIVE_FOLDERS = {
     "llm_latest": "18jeuAIUR9w13dnTHIvv9906mdE-JS1-8",
     "llm_archive": "1DhrxbUCVUTSaDTKsJu2SsSLJ0QuvZO9E",
     "briefs_latest": "14mkGsWWllVupVeN0pE7k7AKJ1GsxP_du",
     "briefs_archive": "1vY7CJRyTLlqY9AI2iFcHB8ZYT4ch4ziR",
+    "ideas": "1czNcgsnV82rz19jyGuC9i_0o8Sstsk8j",
 }
 
 
@@ -37,6 +38,7 @@ class GDriveFolderConfig:
     llm_archive_id: str
     briefs_latest_id: str
     briefs_archive_id: str
+    ideas_folder_id: str = DEFAULT_GDRIVE_FOLDERS["ideas"]
 
     @classmethod
     def from_env(cls) -> GDriveFolderConfig:
@@ -48,6 +50,7 @@ class GDriveFolderConfig:
             or DEFAULT_GDRIVE_FOLDERS["briefs_latest"],
             briefs_archive_id=os.getenv("GDRIVE_BRIEFS_ARCHIVE_ID")
             or DEFAULT_GDRIVE_FOLDERS["briefs_archive"],
+            ideas_folder_id=os.getenv("GDRIVE_IDEAS_FOLDER_ID") or DEFAULT_GDRIVE_FOLDERS["ideas"],
         )
 
 
@@ -157,17 +160,25 @@ class GoogleDriveReadonlyClient:
                 break
         return items
 
-    def download_file_bytes(self, file_id: str, mime_type: str) -> bytes:
-        """下載一般檔案，或將 Google Docs 匯出為純文字（避免 Markdown 匯出跳脫 YAML Frontmatter 底線）。"""
+    def download_file_bytes(
+        self,
+        file_id: str,
+        mime_type: str,
+        *,
+        prefer_markdown: bool = False,
+    ) -> bytes:
+        """下載一般檔案，或將 Google Docs 匯出為純文字／Markdown。"""
         if mime_type == GOOGLE_DOC_MIME:
+            primary = "text/markdown" if prefer_markdown else "text/plain"
+            secondary = "text/plain" if prefer_markdown else "text/markdown"
             resp = self._get_with_retry(
                 f"/files/{file_id}/export",
-                params={"mimeType": "text/plain"},
+                params={"mimeType": primary},
             )
             if resp.status_code >= 400:
                 resp = self._get_with_retry(
                     f"/files/{file_id}/export",
-                    params={"mimeType": "text/markdown"},
+                    params={"mimeType": secondary},
                 )
             resp.raise_for_status()
             return resp.content
@@ -193,6 +204,8 @@ def _download_folder_files(
     client: GoogleDriveReadonlyClient,
     folder_id: str,
     target_dir: Path,
+    *,
+    prefer_markdown: bool = False,
 ) -> int:
     if not folder_id:
         return 0
@@ -205,7 +218,11 @@ def _download_folder_files(
         filename = _normalize_target_filename(str(item.get("name", "")), mime)
         if not filename:
             continue
-        content = client.download_file_bytes(str(item["id"]), mime)
+        content = client.download_file_bytes(
+            str(item["id"]),
+            mime,
+            prefer_markdown=prefer_markdown,
+        )
         (target_dir / filename).write_bytes(content)
         downloaded += 1
     return downloaded
@@ -252,6 +269,9 @@ def sync_from_gdrive(
 
     llm_root = staging_dir / "llm_daily"
     briefs_root = staging_dir / "briefs"
+    ideas_root = staging_dir / "idea_money"
+    ideas_cnt = 0
+    ideas_warning: str | None = None
 
     with GoogleDriveReadonlyClient(token) as client:
         llm_latest_cnt = _download_folder_files(client, cfg.llm_latest_id, llm_root / "latest")
@@ -264,11 +284,25 @@ def sync_from_gdrive(
         briefs_arch_cnt, briefs_dates = _download_archive_dates(
             client, cfg.briefs_archive_id, briefs_root / "archive", max_archive_days
         )
+        # idea_money 採獨立容錯下載（以 text/markdown 匯出保留所有官方連結；若尚未分享資料夾不中斷主站同步）
+        if cfg.ideas_folder_id:
+            try:
+                ideas_cnt = _download_folder_files(
+                    client,
+                    cfg.ideas_folder_id,
+                    ideas_root,
+                    prefer_markdown=True,
+                )
+            except Exception as exc:  # noqa: BLE001
+                ideas_warning = str(exc)
 
     return {
         "llm_daily_dir": str(llm_root),
         "briefs_dir": str(briefs_root),
-        "files_downloaded": llm_latest_cnt + llm_arch_cnt + briefs_latest_cnt + briefs_arch_cnt,
+        "ideas_dir": str(ideas_root),
+        "files_downloaded": llm_latest_cnt + llm_arch_cnt + briefs_latest_cnt + briefs_arch_cnt + ideas_cnt,
+        "ideas_files_downloaded": ideas_cnt,
+        "ideas_warning": ideas_warning,
         "llm_archive_dates": llm_dates,
         "briefs_archive_dates": briefs_dates,
     }
