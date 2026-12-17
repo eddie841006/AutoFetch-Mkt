@@ -10,9 +10,10 @@ on:
       - "scripts/sync_dashboard_data.py"
       - ".github/workflows/deploy-dashboard.yml"
   schedule:
-    # 每日台北時間 08:40（美股、加密與早報更新後）與 16:40（台股三大法人盤後更新後）
-    - cron: "40 0 * * *"
-    - cron: "40 8 * * *"
+    # 避開整點/半點擁塞：台北時間 09:17（美股/加密早報後）、12:17（中午補齊）、17:17（台股盤後）
+    - cron: "17 1 * * *"
+    - cron: "17 4 * * *"
+    - cron: "17 9 * * *"
   workflow_dispatch:
 
 permissions:

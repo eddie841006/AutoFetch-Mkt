@@ -378,7 +378,11 @@ export const CryptoPage: React.FC<CryptoPageProps> = ({ bundle, darkMode }) => {
                 美國現貨 ETF 每日資金流（{etfSourceLabel}）
               </h3>
               <p className="font-num text-xs text-slate-500 dark:text-slate-400">
-                近 5 日累計{" "}
+                最新交易日{" "}
+                <span className="font-semibold text-slate-700 dark:text-slate-200">
+                  {activeEtf?.latest?.date ?? "—"}
+                </span>{" "}
+                ｜ 近 5 日累計{" "}
                 <span className={`font-semibold ${trendTextClass(activeEtf?.sum_last_5_sessions_m)}`}>
                   {formatEtfFlowM(activeEtf?.sum_last_5_sessions_m)}
                 </span>{" "}

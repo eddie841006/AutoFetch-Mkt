@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -36,23 +36,68 @@ DOMAIN_JSON_FILES: dict[str, str] = {
 }
 
 
+_DOC_DATE_FIELD_RE = re.compile(r'\bdate\s*:\s*["\']?(\d{4}-\d{2}-\d{2})["\']?')
+_DOC_TITLE_DATE_RE = re.compile(r"[（(](\d{4}-\d{2}-\d{2})[）)]")
+
+
+def _extract_doc_date(frontmatter: dict[str, Any], raw_text: str) -> str | None:
+    """從 Frontmatter 或文件前段標題／欄位安全萃取該文件真實所屬日期（YYYY-MM-DD）。"""
+    fm_date = str(frontmatter.get("date") or "").strip()
+    if _DATE_RE.match(fm_date):
+        return fm_date
+    head = raw_text.lstrip("\ufeff")[:1500]
+    m_field = _DOC_DATE_FIELD_RE.search(head)
+    if m_field:
+        return m_field.group(1)
+    m_title = _DOC_TITLE_DATE_RE.search(head)
+    if m_title:
+        return m_title.group(1)
+    return None
+
+
+def _parse_google_docs_flattened_frontmatter(block: str) -> dict[str, Any]:
+    """容錯解析 Google Docs 匯出時將多行 YAML 壓扁或轉成底線分隔的常見欄位。"""
+    result: dict[str, Any] = {}
+    for key in ("report_type", "domain", "title", "date", "generated_at_taipei", "muse_data_timestamp", "risk_level", "risk_label"):
+        m = re.search(rf'\b{key}\s*:\s*"([^"]+)"', block)
+        if not m:
+            m = re.search(rf"\b{key}\s*:\s*'([^']+)'", block)
+        if not m and key in {"report_type", "domain", "date", "risk_level"}:
+            m = re.search(rf"\b{key}\s*:\s*([A-Za-z0-9_-]+)", block)
+        if m:
+            result[key] = m.group(1).strip()
+    return result
+
+
 def parse_markdown_with_frontmatter(text: str) -> tuple[dict[str, Any], str]:
-    """解析帶 YAML Frontmatter 的 Markdown 文字，回傳 (frontmatter_dict, body_markdown)。"""
+    """解析帶 YAML Frontmatter 的 Markdown 文字（相容 Google Docs 匯出底線分隔），回傳 (frontmatter_dict, body_markdown)。"""
     cleaned = text.lstrip("\ufeff")
     match = re.match(r"^---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|$)", cleaned, re.DOTALL)
-    if not match:
-        return {}, cleaned.strip()
-
-    raw_yaml = match.group(1)
-    body = cleaned[match.end() :].lstrip("\r\n")
-    try:
-        parsed = yaml.safe_load(raw_yaml)
-    except yaml.YAMLError:
-        return {}, cleaned.strip()
-
-    if not isinstance(parsed, dict):
+    if match:
+        raw_yaml = match.group(1)
+        body = cleaned[match.end() :].lstrip("\r\n")
+        try:
+            parsed = yaml.safe_load(raw_yaml)
+        except yaml.YAMLError:
+            return _parse_google_docs_flattened_frontmatter(raw_yaml), body
+        if isinstance(parsed, dict):
+            return parsed, body
         return {}, body
-    return parsed, body
+
+    # 相容 Google Docs 將 `---` 轉為水平線 `________________` 匯出的情境
+    gdoc_match = re.match(r"^_{5,}[ \t]*\r?\n(.*?)\r?\n_{5,}[ \t]*(?:\r?\n|$)", cleaned, re.DOTALL)
+    if gdoc_match:
+        raw_block = gdoc_match.group(1)
+        body = cleaned[gdoc_match.end() :].lstrip("\r\n")
+        try:
+            parsed = yaml.safe_load(raw_block)
+            if isinstance(parsed, dict):
+                return parsed, body
+        except yaml.YAMLError:
+            pass
+        return _parse_google_docs_flattened_frontmatter(raw_block), body
+
+    return {}, cleaned.strip()
 
 
 def _read_json_safe(path: Path | None) -> dict[str, Any] | None:
@@ -107,44 +152,86 @@ def discover_available_dates(
     return sorted(dates, reverse=True)
 
 
-def _resolve_date_dir(
-    root: Path | None,
+def _resolve_llm_date_dir(
+    llm_daily_dir: Path | None,
     date_str: str,
     latest_date: str | None,
 ) -> Path | None:
-    if root is None or not root.exists():
+    if llm_daily_dir is None or not llm_daily_dir.exists():
         return None
-    for candidate in (root / date_str, root / "archive" / date_str):
+    for candidate in (llm_daily_dir / date_str, llm_daily_dir / "archive" / date_str):
         if candidate.is_dir():
             return candidate
-    if latest_date == date_str and (root / "latest").is_dir():
-        return root / "latest"
+    if latest_date == date_str and (llm_daily_dir / "latest").is_dir():
+        manifest = _read_json_safe(llm_daily_dir / "latest" / "manifest.json")
+        if manifest is None or manifest.get("date_taipei") == date_str:
+            return llm_daily_dir / "latest"
+    return None
+
+
+def _find_matching_brief_file(
+    briefs_dir: Path | None,
+    date_str: str,
+    brief_file: str,
+) -> tuple[dict[str, Any], str] | None:
+    """嚴格依日期尋找對應 Gemini 簡報；使用 briefs/latest/ 時強制校驗檔內真實日期相符，杜絕跨日錯置。"""
+    if briefs_dir is None or not briefs_dir.exists():
+        return None
+
+    # 1. 優先讀取具明確日期資料夾（briefs/YYYY-MM-DD/ 或 briefs/archive/YYYY-MM-DD/）
+    for dated_dir in (briefs_dir / date_str, briefs_dir / "archive" / date_str):
+        p = dated_dir / brief_file
+        if p.exists():
+            raw = p.read_text(encoding="utf-8")
+            fm, body = parse_markdown_with_frontmatter(raw)
+            doc_date = _extract_doc_date(fm, raw)
+            if doc_date and doc_date != date_str:
+                continue
+            if doc_date and "date" not in fm:
+                fm["date"] = doc_date
+            return fm, body
+
+    # 2. 次之檢查 briefs/latest/，但僅當簡報內文日期明確吻合 date_str 時才採用
+    latest_p = briefs_dir / "latest" / brief_file
+    if latest_p.exists():
+        raw = latest_p.read_text(encoding="utf-8")
+        fm, body = parse_markdown_with_frontmatter(raw)
+        doc_date = _extract_doc_date(fm, raw)
+        if doc_date == date_str:
+            if "date" not in fm:
+                fm["date"] = doc_date
+            return fm, body
+
     return None
 
 
 def _load_brief_slot(
     domain_key: str,
-    briefs_date_dir: Path | None,
+    date_str: str,
+    briefs_dir: Path | None,
     llm_date_dir: Path | None,
 ) -> dict[str, Any]:
     brief_file, fallback_file = BRIEF_SPECS[domain_key]
 
-    if briefs_date_dir is not None:
-        p = briefs_date_dir / brief_file
-        if p.exists():
-            fm, body = parse_markdown_with_frontmatter(p.read_text(encoding="utf-8"))
-            return {
-                "available": True,
-                "source_type": "gemini_brief",
-                "filename": brief_file,
-                "frontmatter": fm,
-                "markdown": body,
-            }
+    matched_brief = _find_matching_brief_file(briefs_dir, date_str, brief_file)
+    if matched_brief is not None:
+        fm, body = matched_brief
+        return {
+            "available": True,
+            "source_type": "gemini_brief",
+            "filename": brief_file,
+            "frontmatter": fm,
+            "markdown": body,
+        }
 
     if llm_date_dir is not None:
         p = llm_date_dir / fallback_file
         if p.exists():
-            fm, body = parse_markdown_with_frontmatter(p.read_text(encoding="utf-8"))
+            raw = p.read_text(encoding="utf-8")
+            fm, body = parse_markdown_with_frontmatter(raw)
+            doc_date = _extract_doc_date(fm, raw)
+            if doc_date and "date" not in fm:
+                fm["date"] = doc_date
             return {
                 "available": True,
                 "source_type": "muse_fallback",
@@ -301,8 +388,7 @@ def build_daily_bundle(
 ) -> dict[str, Any]:
     """建構單日完整儀表板 JSON Bundle。"""
     resolved_latest = latest_date or _detect_latest_date(llm_daily_dir, briefs_dir)
-    llm_date_dir = _resolve_date_dir(llm_daily_dir, date_str, resolved_latest)
-    briefs_date_dir = _resolve_date_dir(briefs_dir, date_str, resolved_latest)
+    llm_date_dir = _resolve_llm_date_dir(llm_daily_dir, date_str, resolved_latest)
 
     manifest = _read_json_safe(llm_date_dir / "manifest.json") if llm_date_dir else None
     domains: dict[str, dict[str, Any] | None] = {}
@@ -311,7 +397,7 @@ def build_daily_bundle(
 
     briefs: dict[str, dict[str, Any]] = {}
     for domain_key in BRIEF_SPECS:
-        briefs[domain_key] = _load_brief_slot(domain_key, briefs_date_dir, llm_date_dir)
+        briefs[domain_key] = _load_brief_slot(domain_key, date_str, briefs_dir, llm_date_dir)
 
     summary = _extract_summary(date_str, manifest, domains, briefs)
 
@@ -476,36 +562,61 @@ def backfill_missing_etf_flows(
         etf_flows = {}
         mod_b["us_spot_etf_flows"] = etf_flows
 
-    missing: list[str] = []
-    for asset in ("BTC", "ETH"):
-        cur = etf_flows.get(asset)
-        if not isinstance(cur, dict) or not cur.get("recent_sessions"):
-            missing.append(asset)
+    def _is_etf_stale(cur_asset: Any, ref_date_str: str) -> tuple[bool, str | None]:
+        if not isinstance(cur_asset, dict) or not cur_asset.get("recent_sessions"):
+            return True, None
+        cur_latest = str(((cur_asset.get("latest") or {}).get("date")) or "").strip()
+        if not _DATE_RE.match(cur_latest):
+            return True, None
+        try:
+            gap_days = (date.fromisoformat(ref_date_str) - date.fromisoformat(cur_latest)).days
+        except ValueError:
+            return True, cur_latest
+        # 美股現貨 ETF 正常會落後台北時間 1 天（遇週末最多 3 天）；若落後 >= 2 天即嘗試刷新檢查有無新交易日
+        return gap_days >= 2, cur_latest
 
-    if not missing:
-        return {"status": "already_complete", "date": latest_date, "filled": []}
+    candidates: list[str] = []
+    current_dates: dict[str, str | None] = {}
+    for asset in ("BTC", "ETH"):
+        needs_refresh, cur_dt = _is_etf_stale(etf_flows.get(asset), latest_date)
+        current_dates[asset] = cur_dt
+        if needs_refresh:
+            candidates.append(asset)
+
+    if not candidates:
+        return {"status": "already_fresh", "date": latest_date, "filled": []}
 
     fetch_fn = fetcher or _fetch_live_etf_flows
     try:
-        fetched = fetch_fn(missing)
+        fetched = fetch_fn(candidates)
     except Exception as exc:  # noqa: BLE001
         return {
             "status": "failed",
             "date": latest_date,
-            "missing": missing,
+            "missing": candidates,
             "filled": [],
             "error": str(exc),
         }
 
     filled: list[str] = []
-    for asset in missing:
+    for asset in candidates:
         payload = fetched.get(asset)
-        if isinstance(payload, dict) and payload.get("recent_sessions"):
+        if not isinstance(payload, dict) or not payload.get("recent_sessions"):
+            continue
+        new_dt = str(((payload.get("latest") or {}).get("date")) or "").strip()
+        old_dt = current_dates.get(asset)
+        # 僅在原本缺資料，或新抓到的最新交易日嚴格比原本更新時才覆寫（絕不倒退）
+        if old_dt is None or (new_dt and new_dt > old_dt):
             etf_flows[asset] = payload
             filled.append(asset)
 
     if not filled:
-        return {"status": "no_data_fetched", "date": latest_date, "missing": missing, "filled": []}
+        return {
+            "status": "no_newer_data",
+            "date": latest_date,
+            "checked": candidates,
+            "filled": [],
+        }
 
     etf_flows["status"] = "available"
     etf_flows.setdefault("source", "farside_etf")

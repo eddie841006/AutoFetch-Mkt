@@ -291,3 +291,75 @@ def test_parse_tftc_btc_etf_json_and_backfill_missing_eth(tmp_path: Path) -> Non
     latest = json.loads((out_dir / "latest.json").read_text(encoding="utf-8"))
     assert latest["summary"]["key_metrics"]["eth_etf_latest_m"] == -3.0
     assert latest["domains"]["crypto_onchain"]["module_b_institutional_liquidity"]["us_spot_etf_flows"]["ETH"]["latest"]["total_net_flow_m"] == -3.0
+
+
+def test_stale_brief_in_latest_never_attaches_to_newer_date_and_stale_etf_refreshes(
+    tmp_path: Path,
+) -> None:
+    llm_root = tmp_path / "llm_daily"
+    briefs_root = tmp_path / "briefs"
+    out_dir = tmp_path / "public_data"
+
+    # 12/11 與 12/16 兩天都有 llm_daily
+    _write_sample_day(llm_root, None, "2026-12-11", with_briefs=False)
+    _write_sample_day(llm_root, None, "2026-12-16", with_briefs=False)
+
+    # 模擬 Google Drive briefs/latest/ 裡面只有舊的 2026-12-11 Google Docs 匯出簡報（含底線分隔）
+    latest_briefs = briefs_root / "latest"
+    latest_briefs.mkdir(parents=True, exist_ok=True)
+    (latest_briefs / "crypto_onchain_brief.md").write_text(
+        '________________\n'
+        'report_type: "daily_brief" domain: "crypto_onchain" title: "區塊鏈簡報" date: "2026-12-11"\n'
+        '________________\n\n'
+        '# 區塊鏈每日情報（2026-12-11）\n舊日簡報內容\n',
+        encoding="utf-8",
+    )
+
+    # 模擬 12/16 的 BTC ETF 還停在 12/11（過期 5 天）
+    c16_path = llm_root / "2026-12-16" / "crypto_onchain_daily.json"
+    c16 = json.loads(c16_path.read_text(encoding="utf-8"))
+    c16["module_b_institutional_liquidity"]["us_spot_etf_flows"]["BTC"] = {
+        "latest": {"date": "2026-12-11", "total_net_flow_m": -197.2},
+        "recent_sessions": [{"date": "2026-12-11", "total_net_flow_m": -197.2}],
+    }
+    c16["module_b_institutional_liquidity"]["us_spot_etf_flows"]["ETH"] = {
+        "latest": {"date": "2026-12-14", "total_net_flow_m": -46.5},
+        "recent_sessions": [{"date": "2026-12-14", "total_net_flow_m": -46.5}],
+    }
+    c16_path.write_text(json.dumps(c16), encoding="utf-8")
+
+    build_dashboard_data(llm_daily_dir=llm_root, briefs_dir=briefs_root, out_dir=out_dir)
+
+    day11 = json.loads((out_dir / "dates" / "2026-12-11.json").read_text(encoding="utf-8"))
+    day16 = json.loads((out_dir / "dates" / "2026-12-16.json").read_text(encoding="utf-8"))
+
+    # 12/11 應收到該份 12/11 Gemini 簡報且清除底線雜訊
+    assert day11["briefs"]["crypto_onchain"]["source_type"] == "gemini_brief"
+    assert day11["briefs"]["crypto_onchain"]["frontmatter"]["date"] == "2026-12-11"
+    assert day11["briefs"]["crypto_onchain"]["markdown"].startswith("# 區塊鏈每日情報")
+
+    # 12/16 絕不可錯掛 12/11 簡報，必須正確降級顯示 12/16 的 Muse 數據卡
+    assert day16["briefs"]["crypto_onchain"]["source_type"] == "muse_fallback"
+    assert "2026-12-16" in day16["briefs"]["crypto_onchain"]["markdown"]
+
+    # 驗證過期 ETF 自動刷新：只更新比原本更新的 BTC (12/15 > 12/11)，不倒退 ETH (12/11 < 12/14)
+    bf = backfill_missing_etf_flows(
+        out_dir,
+        fetcher=lambda assets: {
+            "BTC": {
+                "latest": {"date": "2026-12-15", "total_net_flow_m": 120.5},
+                "recent_sessions": [{"date": "2026-12-15", "total_net_flow_m": 120.5}],
+                "source": "tftc_open_json",
+            },
+            "ETH": {
+                "latest": {"date": "2026-12-11", "total_net_flow_m": -3.0},
+                "recent_sessions": [{"date": "2026-12-11", "total_net_flow_m": -3.0}],
+                "source": "farside_etf",
+            },
+        },
+    )
+    assert bf["status"] == "backfilled"
+    assert bf["filled"] == ["BTC"]
+    latest16 = json.loads((out_dir / "latest.json").read_text(encoding="utf-8"))
+    assert latest16["domains"]["crypto_onchain"]["module_b_institutional_liquidity"]["us_spot_etf_flows"]["BTC"]["latest"]["date"] == "2026-12-15"
+    assert latest16["domains"]["crypto_onchain"]["module_b_institutional_liquidity"]["us_spot_etf_flows"]["ETH"]["latest"]["date"] == "2026-12-14"

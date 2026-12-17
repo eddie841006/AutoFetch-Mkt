@@ -59,6 +59,11 @@ export const BriefReader: React.FC<BriefReaderProps> = ({
         </div>
 
         <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+          {slot.frontmatter.date && (
+            <span className="font-num rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              {slot.frontmatter.date}
+            </span>
+          )}
           {slot.frontmatter.generated_at_taipei && (
             <span className="font-num hidden sm:inline">
               更新：{formatShortTaipeiTime(slot.frontmatter.generated_at_taipei)}
